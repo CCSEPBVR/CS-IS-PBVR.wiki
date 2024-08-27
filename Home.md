@@ -1,208 +1,98 @@
-# Introduction
-CS-IS-PBVR is a remote visualization application developed by CCSE@JAEA and is available from [CCSE's Web page](https://ccse.jaea.go.jp/software/).
-There are two types of CS-IS-PBVR: one is [CS-PBVR](https://ccse.jaea.go.jp/software/PBVR/), which works in a client-server fashion to visualize data on remote storage.
-The other is the In-Situ type [IS-PBVR](https://ccse.jaea.go.jp/software/In-Situ_PBVR/), which visualizes simultaneously with computation on a supercomputer by coupling the visualization code to a large-scale simulation.
-In the following, we describe how to build CS-PBVR and IS-PBVR.
-A manual describing the build and usage details is available for download, along with the source code.
+| 版数     | 改定日        |改版内容|
+|---------|--------------|----------------------------------------------------------------------------------------------------------------------------|
+| 1.04    | 2015.3.31    |新規|
+| 1.05    | 2015.5.18    |サーバの可視化パラメータファイル読み込み機能と粒子データ出力機能を追加|
+|         |              |メインパネルにFileボタンを追加|
+|         |              |粒子データ保存機能を追加|
+| 1.06a   | 2015.10.30   |Mac版の特徴領域抽出機能を追加|
+|         |              |伝達関数エディタにヒストグラムを追加|
+|         |              |画像ファイル作成機能を拡張（ファイル出力ディレクトリ、キーフレーム機能）|
+| 1.07    | 2016.2.1     |動作環境にICEXを追加。ライブラリにVTKを追加。|
+|         |              |逐次版を含めてパッケージ更新。VTK用フィルタを追加。|
+|         |              |入力データ形式にSTL、PLOT3D、VTKを追加し、パラメータファイルを拡張。|
+|         |              |コマンドラインにオプションに-pdを追加し、-plimitの定義を修正。これに伴い、-slオプションを廃止。|
+|         |              |コマンドラインにオプションに-pdを追加し、-plimitの定義を修正。これに伴い、-slオプションを廃止。-pinオプションを-pin10まで拡張。|
+|         |              |粒子統合エディタを追加|
+|         |              |粒子統合エディタの使用事例を追加|
+| 1.08    | 2016.4.25    |ソースコードパッケージを更新。コンパイル・インストール方法を変更|
+|         |              |伝達関数エディタ・粒子統合エディタ・動画作成用パネルをサブパネル化し、メインパネルにボタンを追加。|
+| 1.09    | 2017.3.2     |コマンドラインオプションに-Bs、-Be、-Bdを追加。|
+|         |              |-vinでの複数pfiファイルの指定方法を追加。|
+|         |              |分散ファイルの処理方法について追記。|
+|         |              |・-vinでの複数pfiファイルの指定方法を追加。・クライアント起動時に開くパネルの数を変更。|
+|         |              |・メインパネルに以下3つのボタンを追加。<br>Transfer Function Panel、Particle Panel、Animation Control Panel<br>・メインパネルにno-repeat sampling until Transfer Functions be edited.チェックボックスを追加。<br>・メインパネルに以下３つのボタンを追加。Legend Panel、Coordinate Panel,Viewer Control Panel.<br>・メインパネルに表示されている粒子数を表示するDisplay Particle Numberを追加。|
+|         |              |伝達関数エディタを有効化する方法を変更し、Closeボタンを追加。|
+|         |              |関数エディタの演算処理でNaNが現れた場合の処理を追加。|
+|         |              |粒子統合エディタを有効化する方法を変更し、Closeボタンを追加。|
+|         |              |動画作成用パネルを有効化する方法を変更し、Closeボタンを追加。|
+|         |              |レジェンドパネルを追加。|
+|         |              |座標エディタによる座標軸変換機能を追加。|
+|         |              |ビューワ制御パネルを追加。|
+| 1.10    | 2017.3.15    |フィルタ削除<br>フィルタプログラムとサーバプログラム結合による削除|
+|         |              |入出力ファイル追加|
+|         |              |メインパネル変更|
+|         |              |伝達関数エディタ変更<br>TFS の機能拡張作業による機能変更、GUI変更|
+|         |              |起動方法：プログラム引数：pin削除、fin追加<br>フィルタプログラムとサーバプログラム結合による変更|
+|         |              |起動方法：プログラム引数：pin削除、fin追加<br>フィルタプログラムとサーバプログラム結合による変更|
+|         |              |プログラム起動：プログラム引数：pin削除、fin追加<br>フィルタプログラムとサーバプログラム結合による変更|
+|         |              |バッチモード処理：プログラム引数：pin削除、fin追加<br>フィルタプログラムとサーバプログラム結合による変更|
+| 1.11    | 2019.3.30    |フィルタ有りプログラムに関する記述を追加|
+| 1.12    | 2020.6.01    |クライアントのGUIを変更し、関連する画像・記述を更新|
+| 1.13    | 2020.9.17    |内蔵した可視化ライブラリの替わりに、ユーザがインストールする可視化ライブラリKVSを利用するように機能を変更|
+| 1.13.1  | 2020.10.16   |伝達関数およびヒストグラムにおける最大最小値の表示を変更|
+| 1.14    | 2020.11.05   |Microsoft Visual Studio 2019における2017環境を利用したWindows上のビルド手順をアップデート|
+| 1.15    | 2020.5.1     |軽微な不具合の修正|
+| 1.17    | 2022.1.30    |ポリゴン合成機能を追加|
+| 1.171   | 2022.2.1     |時系列ポリゴンの合成機能を追加|
+| 1.172   | 2022.5.23    |描画時のバグに関する修正<br>CPUレンダリングモードを追加|
+| 2.0     | 2023.01.01   |クライアントのソースコードをCS-PBVRと統合<br>伝達関数で利用できるカラーマップを変更|
+| 2.1     | 2023.03.10   |Mac版をAppleシリコンに対応|
+| 2.2     | 2023.11.01   |テクスチャ付きポリゴンと３次元点群データに対応|
+| 3.0     | 2024.7.xx   |クライアントアプリケーション刷新|
 
-## CS-PBVR
-PBVR provides high-speed remote visualization of large-scale volume data by making use of a visualization library [KVS](https://github.com/CCSEPBVR/KVS). PBVR consists of the following three components.
-1. PBVR Filter
-PBVR Filter reads volume data and divides it into sub-volumes, each of which becomes the unit to be processed in parallel visualization.
-2. PBVR Server 
-PBVR Server receives the sub-volumes and applies parallel visualization with PBVR’s particle generation method.
-3. PBVR Client
-PBVR Client renders the particle data with Open GL using CPU/GPU.
+# はじめに
+## 概要
+本Wikiは、日本原子力研究開発機構システム計算科学計算センターで開発した遠隔可視化システムPBVRのマニュアルである。本、システムは京都大学小山田研究室で開発されたPBVR(Particle Based Volume Renderring)法、および可視化ライブラリ[KVS]( https://github.com/naohisas/KVS)をベースにして開発されたものであり、遠隔地にあるサーバ上の大規模ボリュームデータの高速な遠隔可視化を実現している。システムは以下の3つのコンポーネントで構成されている。
 
-The filter and server programs are implemented in C++ and can be built by switching between a sequential processing version, an OpenMP version for threaded parallel processing, and an MPI+OpenMP version for massively parallel processing. The client program is implemented in C++, Qt5 and OpenGL, and can be built by switching between CPU and GPU renderers using a config file. 
+1. フィルタ
+フィルタはPBVRの前処理プログラムである。これはPBVRで大規模データを効率よく並列処理するためにボリュームデータをサブボリュームデータに領域分割する。独自のKVSML形式のボリュームデータを処理可能である。
+1. サーバ
+ボリュームデータを入力してPBVR法による並列可視化を行い、粒子データを出力する。独自のKVSML形式のボリュームデータを処理可能である。
+1. クライアント
+クライアントはGPUを用いてOpenGLで粒子データをレンダリングする。
 
-### Build of Filter and Server Program
-The filter and the server program are compiled by pbvr.conf and Makefile under the PBVR/ directory in the source code package. pbvr.conf specifies the settings for making and compiling PBVR Filter and PBVR Server.
-The parameters in pbvr.conf are used to specify which functions are installed.
+上記のコンポーネントだけでなく、AVS、 VTK、 Ensight Gold、 CGNSなどの形式のボリュームデータをKVSML形式に変換するためのライブラリKVSMLコンバータが別途用意されている。
 
-<html xmlns:o="urn:schemas-microsoft-com:office:office"
-xmlns:w="urn:schemas-microsoft-com:office:word"
-xmlns:m="http://schemas.microsoft.com/office/2004/12/omml"
-xmlns="http://www.w3.org/TR/REC-html40"><div align="center" style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: auto; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; text-decoration: none;">
+<p align="center">
+<img src="./summary/summary_1.png" alt="workload" style="width:80%;">
+</p>
 
-parameter | Value | Detail
--- | -- | --
-PBVR_MACHINE | String | Compilation setting files under arch/
-PBVR_MAKE_CLIENT | 0 or 1 | Support of Open GL ver. PBVR Client
-PBVR_MAKE_FILTER | 0 or 1 | Support of PBVR Filter
-PBVR_MAKE_SERVER | 0 or 1 | Support of PBVR Server
-PBVR_SUPPORT_KMATH | 0 or 1 | Support of KMATH (Server only)
-PBVR_SUPPORT_VTK | 0 or 1 | Support of PBVR VTK (Filter only)
+粒子クライアントには、様々なシミュレーションに汎用的に対応可能な多変量可視化機能が実装されている。３次元データの可視化ではボリュームデータに色・不透明度を割り当てる。そして、その関係を記述する関数を伝達関数と呼ぶ。従来の可視化では一つの物理値に対して、色・不透明度を割り当てる１次元伝達関数が利用されていた。しかし従来の可視化手法では多変量向けの多次元伝達関数を設計することが困難であった。粒子Clientは代数式により多次元伝達関数を設計できる伝達関数エディタを提供している。伝達関数エディタでは各変量の１次元伝達関数を編集し、それらを変数として任意の代数式による多次元伝達関数を記述できる。この代数式では基本的な演算子や初等関数、微分演算子が利用可能である。
 
-</div></html>
+３次元シミュレーションの可視化では、境界条件のポリゴンデータと計算結果のボリュームデータを合成して表示することで複雑な形状や位置関係の把握に役立つ。粒子Clientは粒子ベースのボリュームレンダリングと手元のポリゴンデータを合成して表示できる。従来のレンダリング手法では、アルファブレンディングに伴う順序計算がボトルネックとなり、ポリゴンとボリュームの合成レンダリングは困難であった。しかし本アプリでは、ポリゴンのレンダリングを粒子ベースのレンダリングと同じ枠組みで処理するSthochastic Rendering Compositorにより、効率的なポリゴンとボリュームの合成レンダリングが可能である。
 
-For PBVR_MACHINE, specify the compilation setting file in directory arch/ from those listed in the following table.
+## 動作環境
+遠隔可視化システムPBVRはクロスプラットフォームのプログラムであり、Linux、Mac、Windowsで動作する。また超並列環境に関して、フィルタ/サーバプログラムは富岳や機構所有のスーパーコンピュータSGI8600等、様々な環境で動作する。本プログラムはC++コンパイラに加えてライブラリとしてOpenGLとQtを利用する。本システムの動作確認を行った環境を示す。
 
-<html xmlns:o="urn:schemas-microsoft-com:office:office"
-xmlns:w="urn:schemas-microsoft-com:office:word"
-xmlns:m="http://schemas.microsoft.com/office/2004/12/omml"
-xmlns="http://www.w3.org/TR/REC-html40"><div align="center" style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: auto; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; text-decoration: none;">
+スーパーコンピュータ
 
-Filename | Use
--- | --
-Makefile_machine_gcc | Serial compilation using gcc
-Makefile_machine_gcc_omp | OpenMP compilation using gcc
-Makefile_machine_gcc_mpi_omp | MPI+OpenMP compilation using gcc
-Makefile_machine_intel | Serial compilation using intel
-Makefile_machine_intel_omp | OpenMP compilation using intel
-Makefile_machine_intel_mpi_omp | MPI+OpenMP compilation using intel
-Makefile_machine_s86_mpi_omp | MPI+OpenMP compilation using JAEA’s supercomputerFor Intel compiler and mpt lib.
-Makefile_machine_fugaku_clang | FUGAKU clang mode compilation
-Makefile_machine_fugaku_trad | FUGAKU trad mode compilation
+| プラットフォーム | CPU（アーキテクチャ） | コンパイラ         |
+|------------------|------------------------|---------------------|
+| SGI8600          | Intel Xeon Gold        | Intelコンパイラ     |
+| 富岳             | A64FX（ARM）           | 富士通コンパイラ    |
 
-</div></html>
+フィルタ/サーバ/クライアント
 
-On a Linux or Mac system, build the source code and install it as follows.
-1. Edit pbvr.conf in directory PBVR/ depending on your environment.
-The following example shows the parameters for building OpenMP versions of PBVR Client, PBVR Filter, and PBVR Server using gcc compiler.
-```
-PBVR_MACHINE=Makefile_machine_gcc_omp
-PBVR_MAKE_CLIENT=1
-PBVR_MAKE_FILTER=1
-PBVR_MAKE_SERVER=1
-PBVR_SUPPORT_KMATH=0
-```
-2. Compile in directory PBVR/ as follows.
+| プラットフォーム | OS                         | コンパイラ      | ライブラリ            |
+|------------------|----------------------------|------------------|-----------------------|
+| Linux 64bit      | Kubuntu 22.04.04           | g++ 11.4.0       | OpenGL、 Qt6.2.4      |
+| Mac 64bit        | OSX12(Appleシリコン)       | clang 14.0.0     | OpenGL、 Qt6.2.4      |
+| Windows 64bit    | Windows11                  | MSVC2022         | OpenGL、 Qt6.2.4      |
 
-$make
+KVSMLコンバータ
 
-Following load modules are generated under PBVR/ directory.
-* PBVR Filter:	Filter/pbvr_filter
-* PBVR Server:	Server/pbvr_server
-* PBVR Client:	Client/pbvr_client
-
-3. Copy the generated load modules to an arbitrary directory that is specified in the PATH environment parameter.
-
-### Build of Client Program
-The client program is built using the visualization library [KVS](https://github.com/naohisas/KVS) and the integrated development environment Qt Creator.
-
-As environment variables for installation, specify the KVS installation path in KVS_DIR and add the commands for KVS in PATH. Set the following environment variables from a terminal.
-```
-export KVS_DIR=~/local/kvs
-export PATH=$KVS_DIR/bin:$PATH
-```
-In addition, for Macs with the M1 chip, it is necessary to switch the architecture. arm64 architecture is used on M1 Macs, but Qt5.12, on which the client program was developed, does not support arm64. On the M1 Mac, please install Rosetta beforehand and switch the architecture to x86-64 by executing the following command in the terminal before the build of KVS.
-```
-arch -x86_64 bash
-```
-Set configuration by specifying kvs.conf as following.
-```
-KVS_ENABLE_OPENGL     = 1
-KVS_ENABLE_GLU        = 0
-KVS_ENABLE_GLEW       = 0    # Linux/Windowsのみ１とする
-KVS_ENABLE_OPENMP     = 0
-KVS_ENABLE_DEPRECATED = 0
-
-KVS_SUPPORT_CUDA      = 0
-KVS_SUPPORT_GLUT      = 0    # Linux/Windowsのみ１とする
-KVS_SUPPORT_OPENCV    = 0
-KVS_SUPPORT_QT        = 0
-KVS_SUPPORT_PYTHON    = 0
-KVS_SUPPORT_EGL       = 0
-KVS_SUPPORT_OSMESA    = 0
-```
-The Mac environment does not use GLUT and GLEW for KVS installation. However, the Linux/Windows environment uses GLUT and GLEW, and you need to install and set the path accordingly.
-
-The client program is conﬁgured in qtpbvr.conf. Edit qtpbvr.conf as follows to enable PBVR_MODE=CS.
-```
-#PBVR_MODE - Either CS (ClientServer), or IS (Insitu) - Needed on all platforms
-PBVR_MODE = CS
-#PBVR_MODE = IS
-```
-Open the project file QtClient.pro included in the source code with Qt Creator to configure and build the client program.
-
-1.	Select “File” -> “Open File or Project”.
-2.	Select the QtClient.pro file from the QTPBVR/QtClient directory.
-PBVRClient/QtClient/QtClient.pro
-3.	Select “QtClient” from Active Project.
-4.	Select “Build Settings” and check “Shadow Build”.
-5.	Set “../build” in “Build Directory”.
-
-Next, set KVS environment variables in your project. In "Build Settings", press "Detail" in "Build Environment" to expand the section, and the environment variables KVS_DIR (where KVS is installed), KVS_SOURCE (where KVS source code is installed), and GLEW_DIR (where GLEW is installed) is added. 
-
-The project will build default with GPU renderer. The GPU renderer is built by default setting. But CPU renderer can be built for non GPU environment such as supercomputer.
-To build the CPU renderer, open pbvr_client -> QtClient -> qtpbvr.conf and change the variable specifying the build mode From "REND_MODE = GPU" to "REND_MODE = CPU".
-
-## IS-PBVR
-In today's supercomputers, the computation speed greatly exceeds the I/O speed, making it difficult to output computation results. As a result, it has become difficult to apply the conventional visualization method, in which calculation results on a remote storage are transferred to a PC at hand for visualization. In-Situ visualization avoids large-scale data I/O by having the visualization program coupled to the simulation and processed simultaneously in the same environment as the simulation to reliably generate visualization images. In-Situ PBVR is a framework that enables interactive visualization through particle-based visualization and interactive in-situ control technology, whereas interactive in-situ visualization is difficult to achieve with conventional polygon-based methods. In-Situ PBVR is a C++ library built using the Particle Based Volume Rendering (PBVR) method. The framework consists of three components: a particle sampler, a daemon, and a PBVR client.
-
-1. Particle Sampler
-The particle sampler is a visualization library that is coupled to a simulation code to generate particles in the same environment as the calculation. To build a simulation + in-situ visualization code, an array of calculation results is passed to the visualization functions provided by the particle sampler and inserted into the simulation code. The particle sampler refers to the visualization parameter file on the storage, converts the calculation results of each time step into compressed particles for visualization, and outputs them on the storage. The particle files are output from each process in a distributed manner.
-2. Daemon
-The daemon runs on the login node or the interactive job and mediates between the particle files on the storage and the visualization parameters sent from the PBVR client. The daemon monitors the files on the storage, aggregates the distributed output particle files, and transfers them to the user PC via the network. The daemon also receives the visualization parameters sent from the PBVR client and outputs them as a visualization parameter file to be referenced by the particle sampler. Since this operation is executed asynchronously with the simulation, interactive control is possible without interfering with the simulation.
-3. PBVR Client
-The PBVR Client runs on the user's PC and provides a viewer to display the visualization results and a GUI to edit the visualization parameters. PBVR Client communicates with the daemon using port forwarding. The PBVR client receives the particle data from the daemon, displays the volume rendered image on the viewer, and sends the visualization parameters edited by the user on the GUI to the daemon.
-
-### Build of Daemon and Particle Sampler
-The compiler used for the build is controlled by editing the variable "PBVR_MACHINE = **" in pbvr.conf file. Following table lists the compilation configuration files that can be used as variable values.
-
-<html xmlns:o="urn:schemas-microsoft-com:office:office"
-xmlns:w="urn:schemas-microsoft-com:office:word"
-xmlns:m="http://schemas.microsoft.com/office/2004/12/omml"
-xmlns="http://www.w3.org/TR/REC-html40">
-
-Filename | Explanation
--- | --
-Makefile_machine_gcc | Setting of sequential version compilation with gcc
-Makefile_machine_gcc_omp | Setting of OpenMP version compilation with gcc
-Makefile_machine_gcc_mpi_omp | Setting of MPI+OpenMP version compilation with gcc
-Makefile_machine_intel | Setting of sequential version compilation with intel
-Makefile_machine_intel_omp | Setting of OpenMP version compilation with intel
-Makefile_machine_intel_mpi_omp | Setting of MPI+OpenMP version compilation with intel
-Makefile_machine_fugaku_clang | Setting of compilation on FUGAKU (clang-mode)
-Makefile_machine_fugaku_trad | Setting of compilation on FUGAKU (trad-mode)
-Makefile_machine_s86_mpi_omp | Setting of compilation on SGI8600Intel compiler and mpt library.
-
-</html>
-
-```
-$ cd $HOME/is_pbvr
-$ cat pbvr.conf
-PBVR_MACHINE=Makefile_machine_gcc_mpi_omp
-PBVR_MAKE_CLIENT=0
-```
-
-The daemon and the particle sampler libralies are built by make.
-```
-$ cd $HOME/is_pbvr
-$ make all_clean
-$ make
-```
-
-Following table shows the load modules of daemon and particle sampler.
-<html xmlns:o="urn:schemas-microsoft-com:office:office"
-xmlns:w="urn:schemas-microsoft-com:office:word"
-xmlns:m="http://schemas.microsoft.com/office/2004/12/omml"
-xmlns="http://www.w3.org/TR/REC-html40">
-
-Directory | Load module | Explanation
--- | -- | --
-KVS | libkvsCore.a | KVS library providing particle format and visualization functions
-Common | libpbvrCommon.a | Communication library providing protocol for socket communication
-Daemon | pbvr_daemon | Daemon
-FuctionParser | libpbvrFunc.a | Computer algebra library
-InsituLib/struct | libInSituPBVR.a | Particle sampler
-InsituLib/unstruct | libInSituPBVR.a | Particle sampler
-InsituLib/AMR | libInSituPBVR.a | Particle sampler
-
-</html>
-
-This completes the building of the daemon and particle sampler, and we will continue with the building of the test code under Example.
-
-```
-$ cd $HOME/is_pbvr/Example/C/Hydrogen_struct
-$ make
-```
-
-### Build of PBVR Client
-The PBVR client is built with the same code as the CS-PBVR. To build the PBVR client for In-Situ, edit qtpbvr.conf as follows to enable PBVR_MODE=IS.
-```
-#PBVR_MODE - Either CS (ClientServer), or IS (Insitu) - Needed on all platforms
-#PBVR_MODE = CS
-PBVR_MODE = IS
-```
+| プラットフォーム | OS          | コンパイラ | ライブラリ |
+|------------------|-------------|------------|------------|
+| Linux 64bit      |             |            |            |
+| Mac 64bit        |             |            |            |
+| Windows 64bit    |             |            |            |
