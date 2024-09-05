@@ -86,7 +86,7 @@
 | プラットフォーム | OS                         | コンパイラ      | ライブラリ            |
 |------------------|----------------------------|------------------|-----------------------|
 | Linux 64bit      | Kubuntu 22.04.04           | g++ 11.4.0       | OpenGL、 Qt6.2.4      |
-| Mac 64bit        | OSX12(Appleシリコン)       | clang 14.0.0     | OpenGL、 Qt6.2.4      |
+| Mac 64bit        | OSX14.4.1(Appleシリコン)       | Apple clang 15.0.0     | OpenGL、 Qt6.2.4      |
 | Windows 64bit    | Windows11                  | MSVC2022         | OpenGL、 Qt6.2.4      |
 
 KVSMLコンバータ

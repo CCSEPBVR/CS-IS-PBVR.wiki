@@ -2,7 +2,7 @@
 - [Binary](Binary)
 - [Setup Linux](SetupLinux)
 - [Setup Windows](SetupWindows)
-- [Setup Mac(unimplemented)](SetupMac)
+- [Setup Mac](SetupMac)
 - [Build](build)
 - [Server](server_program)
 - [Filter](filter_program)

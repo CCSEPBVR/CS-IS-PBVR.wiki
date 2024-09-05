@@ -247,7 +247,7 @@ git clone git@github.com:CCSEPBVR/CS-IS-PBVR.git
 cd CS-IS-PBVR
 git checkout release/v3.0.0 
 ```
-クローン後、CS-IS-PBVR/QTPBVR¥QTPBVR.proをQtCreatorで開く。開いた際に「有効な設定が見つかりませんと表示された場合は、「OK」ボタンをクリックする。プロジェクトの設定画面で「Desktop Qt 6.2.4 GCC 64bit」のキットにチェックを入れ、「Configure Project」のボタンをクリックする。
+クローン後、CS-IS-PBVR/QTPBVR¥QTPBVR.proをQtCreatorで開く。開いた際に「有効な設定が見つかりません」と表示された場合は、「OK」ボタンをクリックする。プロジェクトの設定画面で「Desktop Qt 6.2.4 GCC 64bit」のキットにチェックを入れ、「Configure Project」のボタンをクリックする。
 
 ![Local Image](./setup_for_linux/linux2.png "workload")
 
@@ -374,7 +374,7 @@ cd CS-IS-PBVR
 git checkout release/v3.0.0
 ```
 
-クローン後、CS-IS-PBVR¥QTPBVR¥QTPBVR.proをQtCreatorで開く。開いた際に「有効な設定が見つかりませんと表示された場合は、「OK」ボタンをクリックする。プロジェクトの設定画面で「Desktop Qt 6.2.4 MSVC2019 64bit」のキットにチェックを入れ、「Configure Project」のボタンをクリックする。
+クローン後、CS-IS-PBVR¥QTPBVR¥QTPBVR.proをQtCreatorで開く。開いた際に「有効な設定が見つかりません」と表示された場合は、「OK」ボタンをクリックする。プロジェクトの設定画面で「Desktop Qt 6.2.4 MSVC2019 64bit」のキットにチェックを入れ、「Configure Project」のボタンをクリックする。
 
 ![Local Image](./setup_for_windows/windows5.png "workload")
 
@@ -404,4 +404,78 @@ qmake完了後、プロジェクトを右クリックし、「ビルド」をク
 
 
 #### Mac環境
-未整備
+* KVSライブラリのインストール
+ターミナルから以下のコマンドを実行し、QTPBVR用KVSライブラリをクローンする。
+```
+git clone git@github.com:TO0603/KVS.git
+cd KVS
+git checkout issueFix/Linux
+```
+
+KVS/kvs.confを以下の通りに編集する。
+```
+#=============================================================================
+#  KVS enable/support flags
+#  $Id: kvs.conf 1525 2013-04-11 02:58:08Z naohisa.sakamoto@gmail.com $
+#=============================================================================
+KVS_ENABLE_OPENGL     = 1
+KVS_ENABLE_GLU        = 1
+KVS_ENABLE_GLEW       = 0
+KVS_ENABLE_OPENMP     = 0
+KVS_ENABLE_DEPRECATED = 0
+
+KVS_SUPPORT_CUDA      = 0
+KVS_SUPPORT_GLUT      = 1
+KVS_SUPPORT_GLFW      = 0
+KVS_SUPPORT_FFMPEG    = 0
+KVS_SUPPORT_OPENCV    = 0
+KVS_SUPPORT_QT        = 1
+KVS_SUPPORT_PYTHON    = 0
+KVS_SUPPORT_MPI       = 0
+KVS_SUPPORT_EGL       = 0
+KVS_SUPPORT_OSMESA    = 0
+```
+
+編集後の、「~/.zshrc」に以下のコマンドを追記する。
+
+```
+export KVS_DIR=<BASE_DIR>/KVS/install
+```
+
+追記後、以下のコマンドを実行しインストールを行う。
+
+```
+source ~/.zshrc
+make -j 16
+~~ビルドが完了するのを待つ~~
+make install
+```
+
+クローン後、CS-IS-PBVR/QTPBVR/QTPBVR.proをQtCreatorで開く、開いた際に「有効な設定が見つかりません」と表示された場合は、「OK」ボタンをクリックする。
+プロジェクトの設定画面で「Qt 6.2.4 for macOS」のキットにチェックを入れ「Configure Project」ボタンをクリックする。
+
+![Local Image](./setup_for_mac/mac2.png "workload")
+
+ビルド設定をReleaseに切り替える。
+
+![Local Image](./setup_for_mac/mac3.png "workload")
+
+下にスクロールし環境変数KVS_DIRが設定されていることを確認する。もし設定されていない場合は手動で設定を行う。
+
+![Local Image](./setup_for_mac/mac4.png "workload")
+
+編集からqtpbvr.confの設定を確認する。.fbx, .3dsフォーマットを読み込ませる場合は別途FBXSDK、 Assimpライブラリをインストールする必要がある。(後述)
+
+![Local Image](./setup_for_mac/mac5.png "workload")
+
+プロジェクトを右クリックし「qmakeの実行」をクリックする。
+
+![Local Image](./setup_for_mac/mac6.png "workload")
+
+qmake完了後、プロジェクトを右クリックし「ビルド」をクリックする。
+
+![Local Image](./setup_for_mac/mac7.png "workload")
+
+ビルド完了後、画面左下の再生マークまたはCommand+RでQTPBVRの実行ができることを確認する。
+
+![Local Image](./setup_for_mac/mac8.png "workload")
