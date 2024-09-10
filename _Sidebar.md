@@ -7,7 +7,7 @@
 - [Setup Mac](SetupForMac)
 - [Build Mac](BuildForMac)
 - [Filter](Filter)
-- [Server](server_program)
+- [Server](Server)
 - [Client](client_program)
 - [KVSML Converter(unimplemented)](KVSML_Converter)
 - [Tutorial(unimplemented)](turorial)
