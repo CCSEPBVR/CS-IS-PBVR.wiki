@@ -55,7 +55,7 @@
 
 ### プリファレンス
 <p align="center">
-<img src="./Client/Client_3.png" alt="workload" width=60%>
+<img src="./Client/Client_3.png" alt="workload" width=30%>
 </p>
 
 - **ColorMapBar(チェックボックス)**:カラーマップバーの表示/非表示を指定する
