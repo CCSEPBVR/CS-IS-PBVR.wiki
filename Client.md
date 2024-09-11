@@ -98,3 +98,29 @@
 <p align="center">
 <img src="./Client/Client_5.png" alt="workload" width=100%>
 </p>
+
+- **Number of Transfer Functions**:作成可能な伝達関数の制限数を指定する。
+
+#### Color Functionカテゴリ
+- **Synthesizer**:色関数C1~C[N]による合成式を指定する※1
+- **Function**:編集する色関数C1~C[N]を選択する
+- **...ボタン**:Color Function Editorを表示して選択中の色関数C1~C[N]の引数となる合成変量を作成する
+
+#### Color Mapカテゴリ
+- **C[N] Min:Max**: 合成変量に対して、色関数を割り当てる最小最大値を指定する
+- **C[N] Server side Range Min:Max**: 合成変量の最小最大値を表示する
+- **Edit Color Map**:選択中の色関数に対するカラーマップを作成するためのColor Map Editorを開く
+
+#### Opacity Functionカテゴリ
+- **Synthesizer**:不透明度関数O1~O[N]による合成式を指定する※1
+- **Function**:編集する不透明度関数O1~O[N]を選択する
+- **...ボタン**:Opacity Function Editorを表示して選択中の不透明度関数O1~O[N]の引数となる合成変量を作成する
+
+#### Opacity Mapカテゴリ
+- **O[N] Min:Max**: 合成変量に対して、不透明度関数を割り当てる最小最大値を指定する
+- **O[N] Server side Range Min:Max**: 合成変量の最小最大値を表示する
+- **Edit Opacity Map**:選択中の不透明度関数に対するオパシティマップを作成するためのOpacity Map Editorを開く
+
+
+
+
