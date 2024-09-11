@@ -229,3 +229,25 @@ Control PointsではO1~O[N]に対応するオパシティマップバーを制�
 <p align="center">
 <img src="./Client/Client_14.svg" alt="workload" width=70%>
 </p>
+
+### 関数エディタ
+伝達関数エディタにおける伝達関数合成、変量合成、カラーマップ曲線、不透明度曲線の入力に使用される関数エディタで使用できる組み込み関数は以下の通り。
+
+|演算|書式|
+|:--|:--|
+|+|+|
+|×|*|
+|/|/|
+|Sin|sin(x)|
+|Cos|cos(x)|
+|Tan|tan(x)|
+|Log|log(x)|
+|Exp|exp(x)|
+|平方根|sqrt(x)|
+|冪乗|x^y|
+
+### マージパネル
+<p align="center">
+<img src="./Client/Client_15.svg" alt="workload" width=70%>
+</p>
+
