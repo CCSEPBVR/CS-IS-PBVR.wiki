@@ -138,10 +138,34 @@ Color Function Editorではユーザが指定した代数式を使用して物�
 合成した物理量は色関数C1~C[N]の引数となる。
 代数式で使用できる変量の名称は以下に示される。
 
+- **物理量**:q1、q2、q3、...q[N]
+- **座標値**:X、Y、Z
+
 <p align="center">
 <img src="./Client/Client_6.png" alt="workload" width=50%>
 </p>
 
+- **Color Function List**:作成されている伝達関数を表示する
+- **f(algebraic formula)**:伝達関数C[N]に対応するf(変数)を入力する
+- **Cancel**:設定を反映せず本パネルを閉じる
+- **OK**:設定を反映して本パネルを閉じる
+
+### Opacity Function Editor
+Opacity Function Editorではユーザが指定した代数式を使用して物理量を合成できる。
+合成した物理量は色関数O1~O[N]の引数となる。
+代数式で使用できる変量の名称は以下に示される。
+
+- **物理量**:q1、q2、q3、...q[N]
+- **座標値**:X、Y、Z
+
+<p align="center">
+<img src="./Client/Client_6.png" alt="workload" width=50%>
+</p>
+
+- **Opacity Function List**:作成されている伝達関数を表示する
+- **f(algebraic formula)**:伝達関数C[N]に対応するf(変数)を入力する
+- **Cancel**:設定を反映せず本パネルを閉じる
+- **OK**:設定を反映して本パネルを閉じる
 
 
 
