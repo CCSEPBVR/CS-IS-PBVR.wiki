@@ -77,3 +77,11 @@
 <p align="center">
 <img src="./Client/Client_4.png" alt="workload" width=60%>
 </p>
+
+- **Mode**:CS/ISの通信を指定する
+- **Sampling Type**:サンプリングタイプを指定する
+- **Port**:ポート番号を指定する
+- **Volume Data Dile Path**:ボリュームデータを指定する
+- **Transfer Function File Path**:伝達関数ファイルを指定する
+- **Cancel**:通信せずパネルを閉じる
+- **Connect**:設定した内容で通信を開始する
