@@ -13,7 +13,7 @@
 可視化結果が表示される。
 
 <p align="center">
-<img src="./Client/Client_1.png" alt="workload" width=60%>
+<img src="./Client/Client_1.svg" alt="workload" width=60%>
 </p>
 
 
@@ -31,7 +31,7 @@
 
 ### ツールバー
 <p align="center">
-<img src="./Client/Client_2.png" alt="workload" width=100%>
+<img src="./Client/Client_2.svg" alt="workload" width=100%>
 </p>
 
 【表示内容】
@@ -55,7 +55,7 @@
 
 ### プリファレンス
 <p align="center">
-<img src="./Client/Client_3.png" alt="workload" width=30%>
+<img src="./Client/Client_3.svg" alt="workload" width=30%>
 </p>
 
 - **ColorMapBar(チェックボックス)**:カラーマップバーの表示/非表示を指定する
@@ -210,3 +210,5 @@ Control PointsではC1~C[N]に対応するカラーマップバーを制御点�
 - **Blue**:制御点の値に対応する色のB成分を指定する
 
 各制御点は区分線形関数で補間される、また定義域は0から1の範囲である。
+
+### Opacity Map Editor
