@@ -75,5 +75,5 @@
 
 ### コネクト
 <p align="center">
-<img src="./Client/Client_4.png" alt="workload" width=30%>
+<img src="./Client/Client_4.png" alt="workload" width=60%>
 </p>
