@@ -139,7 +139,7 @@ Color Function Editorではユーザが指定した代数式を使用して物�
 代数式で使用できる変量の名称は以下に示される。
 
 <p align="center">
-<img src="./Client/Client_6.png" alt="workload" width=80%>
+<img src="./Client/Client_6.png" alt="workload" width=50%>
 </p>
 
 
