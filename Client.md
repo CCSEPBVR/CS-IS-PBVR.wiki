@@ -212,3 +212,20 @@ Control PointsではC1~C[N]に対応するカラーマップバーを制御点�
 各制御点は区分線形関数で補間される、また定義域は0から1の範囲である。
 
 ### Opacity Map Editor
+#### Freeform Curve
+Freeform CurveタブではO1~O[N]に対応するオパシティマップをマウスによる自由曲線入力で作成できる。
+<p align="center">
+<img src="./Client/Client_12.svg" alt="workload" width=70%>
+</p>
+
+#### Expression
+ExpressionではO1~O[N]に対応するオパシティマップを数式記述で作成できる
+<p align="center">
+<img src="./Client/Client_13.svg" alt="workload" width=70%>
+</p>
+
+#### Control Points
+Control PointsではO1~O[N]に対応するオパシティマップバーを制御点指定で作成できる
+<p align="center">
+<img src="./Client/Client_14.svg" alt="workload" width=70%>
+</p>
