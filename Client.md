@@ -159,7 +159,7 @@ Opacity Function Editorではユーザが指定した代数式を使用して物
 - **座標値**:X、Y、Z
 
 <p align="center">
-<img src="./Client/Client_7.svg" alt="workload" width=50%>
+<img src="./Client/Client_7.svg" alt="workload" width=70%>
 </p>
 
 - **Opacity Function List**:作成されている伝達関数を表示する
@@ -171,13 +171,13 @@ Opacity Function Editorではユーザが指定した代数式を使用して物
 #### Presets
 PresetsではC1~C[N]に対応するカラーマップをあらかじめ用意されているカラーマップから選択できる
 <p align="center">
-<img src="./Client/Client_8.svg" alt="workload" width=50%>
+<img src="./Client/Client_8.svg" alt="workload" width=70%>
 </p>
 
 #### Freeform Curve
 Freeform CurveではC1~C[N]に対応するカラーマップをマウスによる自由曲線入力で作成できる。
 <p align="center">
-<img src="./Client/Client_9.svg" alt="workload" width=50%>
+<img src="./Client/Client_9.svg" alt="workload" width=70%>
 </p>
 
 - **Selected Drawing Color**:上塗りする色を選択できる
@@ -188,7 +188,7 @@ Freeform CurveではC1~C[N]に対応するカラーマップをマウスによ�
 #### Expression
 ExpressionではC1~C[N]に対応するカラーマップを数式記述で作成できる
 <p align="center">
-<img src="./Client/Client_10.svg" alt="workload" width=50%>
+<img src="./Client/Client_10.svg" alt="workload" width=70%>
 </p>
 
 - **R**:色のR成分の色関数式を代数式で記述する
