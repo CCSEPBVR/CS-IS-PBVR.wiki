@@ -85,3 +85,5 @@
 - **Transfer Function File Path**:伝達関数ファイルを指定する
 - **Cancel**:通信せずパネルを閉じる
 - **Connect**:設定した内容で通信を開始する
+
+### 伝達関数エディタ
