@@ -87,3 +87,7 @@
 - **Connect**:設定した内容で通信を開始する
 
 ### 伝達関数エディタ
+
+<p align="center">
+<img src="./Client/Client_4.png" alt="workload" width=60%>
+</p>
