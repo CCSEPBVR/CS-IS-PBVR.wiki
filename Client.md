@@ -135,12 +135,13 @@
 
 ### Color Function Editor
 Color Function Editorではユーザが指定した代数式を使用して物理量を合成できる。
+合成した物理量は色関数C1~C[N]の引数となる。
+代数式で使用できる変量の名称は以下に示される。
+
 <p align="center">
 <img src="./Client/Client_6.png" alt="workload" width=80%>
 </p>
 
-合成した物理量は色関数C1~C[N]の引数となる。
-代数式で使用できる変量の名称は以下に示される。
 
 
 
