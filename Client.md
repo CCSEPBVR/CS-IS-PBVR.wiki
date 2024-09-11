@@ -112,7 +112,9 @@
 #### Color Mapカテゴリ
 - **C[N] Min:Max**: 合成変量に対して、色関数を割り当てる最小最大値を指定する
 - **C[N] Server side Range Min:Max**: 合成変量の最小最大値を表示する
+- **同期ボタン**:有効時、強制的にC[N]Server side Range Min:Maxの値が採用される。
 - **Edit Color Map**:選択中の色関数に対するカラーマップを作成するためのColor Map Editorを開く
+- **ヒストグラム**:C[N]Min:Maxで指定した最小最大値の範囲のヒストグラムが表示される
 
 #### Opacity Functionカテゴリ
 - **Synthesizer**:不透明度関数O1~O[N]による合成式を指定する※1
@@ -122,7 +124,11 @@
 #### Opacity Mapカテゴリ
 - **O[N] Min:Max**: 合成変量に対して、不透明度関数を割り当てる最小最大値を指定する
 - **O[N] Server side Range Min:Max**: 合成変量の最小最大値を表示する
+- **同期ボタン**:有効時、強制的にO[N]Server side Range Min:Maxの値が採用される。
 - **Edit Opacity Map**:選択中の不透明度関数に対するオパシティマップを作成するためのOpacity Map Editorを開く
+- **ヒストグラム**:O[N]Min:Maxで指定した最小最大値の範囲のヒストグラムが表示される
+
+※1:[N]はNumber of Transfer Functionsで指定した伝達関数の制限数の値である。
 
 
 
