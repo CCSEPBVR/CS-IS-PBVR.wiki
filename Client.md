@@ -10,4 +10,41 @@
 起動後のクライアントプログラムは可視化結果を表示するだけでなく、可視化パラメータを対話的に制御できるGUIを提供する。
 
 ### スクリーン
-以下に示す図にはデータの描画結果が表示される。
+可視化結果が表示される。
+
+<p align="center">
+<img src="./Client/Client_1.png" alt="workload" width=60%>
+</p>
+
+
+【操作方法】
+- **回転**:マウスで左ドラッグ
+- **移動**:マウスで右ドラッグ
+- **拡大・縮小**:マウスでShift + 左ドラッグもしくはマウスホイール押下 + ドラッグ
+- **リセット**:Homeボタン(Macでは fn + left arrow)
+
+【表示内容】
+- **ColorMapBar**:指定されている色伝達関数を表示する
+- **FPS**:フレームレート(frame/sec)
+- **Time Step**:現在表示中のタイムステップ
+- **Orientation Axis**
+
+### ツールバー
+<p align="center">
+<img src="./Client/Client_2.png" alt="workload" width=100%>
+</p>
+
+【表示内容】
+- **Current Time Step**:現在表示中のタイムステップ
+- **Next Time Step**:次に表示する予定のタイムステップを指定する
+- **Min**:タイムステップの区間(最小タイムステップ)を指定する
+- **Max**:タイムステップの区間(最大タイムステップ)を指定する
+- **(Min:,Max)**:登録されているオブジェクトの最小最大タイムステップ
+- **Step Interval**:再生時の更新間隔を指定する
+- **Total Particles**:表示されている粒子オブジェクトの総粒子数を表示する
+- **Color Function**:スクリーンに表示する
+
+<p align="left">
+<img src="./Client/first.svg" alt="workload" width="8%" style="vertical-align: middle;">
+最小タイムステップを表示
+</p>
