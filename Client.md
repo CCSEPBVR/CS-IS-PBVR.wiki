@@ -163,10 +163,38 @@ Opacity Function Editorではユーザが指定した代数式を使用して物
 </p>
 
 - **Opacity Function List**:作成されている伝達関数を表示する
-- **f(algebraic formula)**:伝達関数C[N]に対応するf(変数)を入力する
+- **f(algebraic formula)**:伝達関数O[N]に対応するf(変数)を入力する
 - **Cancel**:設定を反映せず本パネルを閉じる
 - **OK**:設定を反映して本パネルを閉じる
 
+### Color Map Editor
+#### Presets
+PresetsではC1~C[N]に対応するカラーマップをあらかじめ用意されているカラーマップから選択できる
+<p align="center">
+<img src="./Client/Client_8.svg" alt="workload" width=50%>
+</p>
 
+#### Freeform Curve
+Freeform CurveではC1~C[N]に対応するカラーマップをマウスによる自由曲線入力で作成できる。
+<p align="center">
+<img src="./Client/Client_9.svg" alt="workload" width=50%>
+</p>
+
+- **Selected Drawing Color**:上塗りする色を選択できる
+- **Resetボタン**:編集前のカラーマップバーに戻す
+- **Undoボタン**:マウスの操作を一つ取り消す
+- **Redoボタン**:取り消したマウス操作を再実行する
+
+#### Expression
+ExpressionではC1~C[N]に対応するカラーマップを数式記述で作成できる
+<p align="center">
+<img src="./Client/Client_10.svg" alt="workload" width=50%>
+</p>
+
+- **R**:色のR成分の色関数式を代数式で記述する
+- **G**:色のG成分の色関数式を代数式で記述する
+- **B**:色のB成分の色関数式を代数式で記述する
+
+色関数の変数はxであり色関数の定義域は0から1である。
 
 
