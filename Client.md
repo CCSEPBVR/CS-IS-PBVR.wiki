@@ -96,7 +96,7 @@
 
 という、新たな伝達関数設計を可能にしたことで、極めて自由度の高い可視化処理を実現した。
 <p align="center">
-<img src="./Client/Client_5.png" alt="workload" width=100%>
+<img src="./Client/Client_5.svg" alt="workload" width=100%>
 </p>
 
 - **Number of Transfer Functions**:作成可能な伝達関数の制限数を指定する。
