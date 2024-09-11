@@ -142,7 +142,7 @@ Color Function Editorではユーザが指定した代数式を使用して物�
 - **座標値**:X、Y、Z
 
 <p align="center">
-<img src="./Client/Client_6.png" alt="workload" width=50%>
+<img src="./Client/Client_6.svg" alt="workload" width=50%>
 </p>
 
 - **Color Function List**:作成されている伝達関数を表示する
