@@ -44,7 +44,7 @@
 - **Total Particles**:表示されている粒子オブジェクトの総粒子数を表示する
 - **Color Function**:スクリーンに表示する
 
-- 
+- <img src="./Client/first.svg" alt="workload" width="8%" style="vertical-align: middle;">
 <p align="left">
-<img src="./Client/first.svg" alt="workload" width="8%" style="vertical-align: middle;">
+
 </p>
