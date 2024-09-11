@@ -100,6 +100,9 @@
 </p>
 
 - **Number of Transfer Functions**:作成可能な伝達関数の制限数を指定する。
+- **Exportボタン**:作成した伝達関数をファイルに保存する
+- **Importボタン**:作成した伝達関数ファイルを読み込む
+- **Applyボタン**:作成した伝達関数ファイルを適用する
 
 #### Color Functionカテゴリ
 - **Synthesizer**:色関数C1~C[N]による合成式を指定する※1
