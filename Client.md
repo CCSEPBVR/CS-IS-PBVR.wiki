@@ -89,5 +89,5 @@
 ### 伝達関数エディタ
 
 <p align="center">
-<img src="./Client/Client_5.png" alt="workload" width=60%>
+<img src="./Client/Client_5.png" alt="workload" width=100%>
 </p>
