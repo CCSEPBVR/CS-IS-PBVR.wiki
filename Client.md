@@ -129,9 +129,18 @@
 - **ヒストグラム**:O[N]Min:Maxで指定した最小最大値の範囲のヒストグラムが表示される
 
 【代数式で使用可能な演算子】  
-+, -, , /, ^, sqrt(), cbrt(), log(), log10(), exp(), abs(), floor(), ceil(), sin(), cos(), tan(), asin(), sinh(), cosh(), tanh(), asinh(), acosh(), atanh(), heavi(), rectfunc() Binary functions: sigmoid(,), gauss(,), min(,), max(,*)
++, -, , /, ^, sqrt(), cbrt(), log(), log10(), exp(), abs(), floor(), ceil(), sin(), cos(), tan(), asin(), sinh(), cosh(), tanh(), asinh(), acosh(), atanh(), heavi(), rectfunc() Binary functions: sigmoid(,), gauss(,), min(,), max(,)
 
 ※1:[N]はNumber of Transfer Functionsで指定した伝達関数の制限数の値である。
+
+### Color Function Editor
+Color Function Editorではユーザが指定した代数式を使用して物理量を合成できる。
+<p align="center">
+<img src="./Client/Client_6.png" alt="workload" width=80%>
+</p>
+
+合成した物理量は色関数C1~C[N]の引数となる。
+代数式で使用できる変量の名称は以下に示される。
 
 
 
