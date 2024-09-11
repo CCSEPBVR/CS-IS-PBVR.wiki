@@ -248,6 +248,6 @@ Control PointsではO1~O[N]に対応するオパシティマップバーを制�
 
 ### マージパネル
 <p align="center">
-<img src="./Client/Client_15.svg" alt="workload" width=70%>
+<img src="./Client/Client_15.svg" alt="workload" width=90%>
 </p>
 
