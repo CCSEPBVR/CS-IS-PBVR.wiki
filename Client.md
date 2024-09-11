@@ -44,7 +44,5 @@
 - **Total Particles**:表示されている粒子オブジェクトの総粒子数を表示する
 - **Color Function**:スクリーンに表示する
 
-<p align="left">
-<img src="./Client/first.svg" alt="workload" width="8%" style="vertical-align: middle;">
-最小タイムステップを表示
-</p>
+![Local Image](./Client/first.svg "workload")
+
