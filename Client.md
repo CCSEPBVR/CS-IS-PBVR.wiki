@@ -72,3 +72,8 @@
 - **Apply**:内容を適用する
 - **Cancel**:内容を破棄してパネルを閉じる
 - **OK**:内容を適用してパネルを閉じる
+
+### コネクト
+<p align="center">
+<img src="./Client/Client_4.png" alt="workload" width=30%>
+</p>
