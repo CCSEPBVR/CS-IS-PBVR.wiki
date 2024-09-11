@@ -52,3 +52,20 @@
 - **最大ステップの表示**:区間内の最小ステップを表示する(長押しで最新ステップで更新し続ける)
 - **任意のステップの表示**:Next Time Stepに入力されているタイムステップを表示する
 - **ループ**:ループの有効を切り替える
+
+### プリファレンス
+<p align="center">
+<img src="./Client/Client_3.png" alt="workload" width=60%>
+</p>
+
+- **ColorMapBar(チェックボックス)**:カラーマップバーの表示/非表示を指定する
+- **ColorMapBar(Caption)**:カラーマップバーのキャプションを指定する
+- **OrientationAxis(チェックボックス)**:オリエンテーションボックスの表示/非表示を指定する
+- **OrientationAxis(AxisType)**:オリエンテーションボックスの軸タイプを指定する
+- **OrientationAxis(BoxType)**:オリエンテーションボックスのボックスタイプを指定する
+- **BackGroundColor**:スクリーンの背景色を指定する
+- **Width**:スクリーンの解像度(横)を指定する
+- **Height**:スクリーンの解像度(縦)を指定する
+- **Show FPS**:FPSの表示/非表示を指定する
+- **Show TimeStep**:TimeStepの表示/非表示を指定する
+- **Font**:フォントの色を指定する
