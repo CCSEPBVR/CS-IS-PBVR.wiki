@@ -8,6 +8,6 @@
 - [Build Mac](BuildForMac)
 - [Filter](Filter)
 - [Server](Server)
-- [Client](client_program)
+- [Client](Client)
 - [KVSML Converter(unimplemented)](KVSML_Converter)
 - [Tutorial(unimplemented)](turorial)
