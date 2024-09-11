@@ -128,6 +128,9 @@
 - **Edit Opacity Map**:選択中の不透明度関数に対するオパシティマップを作成するためのOpacity Map Editorを開く
 - **ヒストグラム**:O[N]Min:Maxで指定した最小最大値の範囲のヒストグラムが表示される
 
+【代数式で使用可能な演算子】  
++, -, , /, ^, sqrt(), cbrt(), log(), log10(), exp(), abs(), floor(), ceil(), sin(), cos(), tan(), asin(), sinh(), cosh(), tanh(), asinh(), acosh(), atanh(), heavi(), rectfunc() Binary functions: sigmoid(,), gauss(,), min(,), max(,*)
+
 ※1:[N]はNumber of Transfer Functionsで指定した伝達関数の制限数の値である。
 
 
