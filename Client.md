@@ -75,7 +75,7 @@
 
 ### コネクト
 <p align="center">
-<img src="./Client/Client_4.png" alt="workload" width=60%>
+<img src="./Client/Client_4.svg" alt="workload" width=60%>
 </p>
 
 - **Mode**:CS/ISの通信を指定する
