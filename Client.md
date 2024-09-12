@@ -379,6 +379,18 @@ prefix_XXXXX.format ※1
 | float | 4             | scaling.y          |
 | float | 4             | scaling.z          |
 
+### レンダーオプション
+<p align="center">
+<img src="./Client/Client_18.svg" alt="workload" width=50%>
+</p>
+
+- **Density**:画像の濃さに影響する粒子密度を指定する。
+- **Limit**:伝達関数誤指定による粒子数の爆発を避けるため、サーバプログラム側で生成する粒子データサイズの上限値を指定する。
+粒子数がこの上限を超える場合、サーバプログラムは自動的に画質を下げて粒子数が指定した上限に収まるように調整する。
+
+
+
+
 
 
 
