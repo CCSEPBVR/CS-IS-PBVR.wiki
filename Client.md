@@ -322,7 +322,7 @@ prefix_XXXXX.format ※1
 保存した一連のキーフレームは動画して再生される。
 
 <p align="center">
-<img src="./Client/Client_17.svg" alt="workload" width=50%>
+<img src="./Client/Client_17.svg" alt="workload" width=30%>
 </p>
 
 【キーフレームをキャプチャし、ファイルを保存する】
