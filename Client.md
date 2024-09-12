@@ -408,9 +408,35 @@ X、Y、Z、Tについては、大文字/小文字を区別しない。
 
 Coordinate 1~3のテキストボックスは変換式を記述後、Applyボタンを押すと変換が反映される。
 
+### リピテーションレベルコントロール
+<p align="center">
+<img src="./Client/Client_20.svg" alt="workload" width=30%>
+</p>
 
+- **Current Repetition Level**:現在設定されているリピートレベルが表示される
+- **Next Repetition Level**:設定する予定のリピートレベルを指定する
+- **Apply**:指定したリピートレベルを反映する
 
+### ポイントサイズコントロール
+<p align="center">
+<img src="./Client/Client_21.svg" alt="workload" width=30%>
+</p>
 
+- **Size**:ポイントオブジェクトの粒子サイズを指定する
 
+### シェーディングコントロール
+<p align="center">
+<img src="./Client/Client_22.svg" alt="workload" width=30%>
+</p>
 
+* Type
+- **None**:シェーディングを無効にする
+- **Lambert**:ランバートシェーディングを適用する
+- **Phong**:フォンシェーディングを適用する
+- **BlinnPhong**:ブリン・フォンシェーディングを適用する
 
+* Parameter
+- **Ambient(Ka)**:環境反射係数を指定する
+- **Diffuse(Kd)**:拡散反射係数を指定する
+- **Specular(Ks)**:鏡面反射係数を指定する(Phong、BlinnPhongのみ)
+- **Shininess(S):**:光沢度を指定する(Phong、BlinnPhongのみ)
