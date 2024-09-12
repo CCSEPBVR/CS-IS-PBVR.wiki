@@ -76,19 +76,19 @@ pbvr.confの変数一覧を以下に示す。
     
     ServerプロジェクトファイルのOpenMPのサポートを有効化する例を示す。
     1. Serverを右クリックする。
-    ![Local Image](./BuildForWindows/BuildForWindows_1.png "workload")
+    ![Local Image](./BuildWindows/BuildWindows_1.png "workload")
     
     1. プロパティを選択する。
-    ![Local Image](./BuildForWindows/BuildForWindows_2.png "workload")
+    ![Local Image](./BuildWindows/BuildWindows_2.png "workload")
     
     1. C/C++ -> 言語からOpenMPのサポートを「はい(/openmp)」にする。
-    ![Local Image](./BuildForWindows/BuildForWindows_3.png "workload")
+    ![Local Image](./BuildWindows/BuildWindows_3.png "workload")
 
 1. ビルドの構成がRelease x64であることを確認する。
-![Local Image](./BuildForWindows/BuildForWindows_4.png "workload")
+![Local Image](./BuildWindows/BuildWindows_4.png "workload")
 
 1. ビルド -> ソリューションのビルドを選択してビルドを開始する。
-![Local Image](./BuildForWindows/BuildForWindows_5.png "workload")
+![Local Image](./BuildWindows/BuildWindows_5.png "workload")
 
 1. ビルド完了後、CS-IS-PBVR¥CS_server¥x64¥Release配下に、pbvr_filter.exe(フィルタ)、pbvr_server.exe(サーバ)の実行モジュールが生成されることを確認する。
 
@@ -197,22 +197,22 @@ c:¥>cd <BASE_DIR>¥lib¥KVS
 1. CS-IS-PBVR/QTPBVR/ディレクトリ配下のQTPBVR.proをQtCreatorで開く。  
     開いた際に「有効な設定が見つかりません」と表示された場合は、「OK」ボタンをクリックする。
     プロジェクトの設定画面で「Desktop Qt 6.2.4 MSVC2019 64bit」のキットにチェックを入れ、「Configure Project」のボタンをクリックする。
-    ![Local Image](./BuildForWindows/BuildForWindows_6.png "workload")
+    ![Local Image](./BuildWindows/BuildWindows_6.png "workload")
 
 1. ビルド設定をReleaseに切り替える。
-    ![Local Image](./BuildForWindows/BuildForWindows_7.png "workload")
+    ![Local Image](./BuildWindows/BuildWindows_7.png "workload")
 
 1. 下にスクロールし、環境変数KVS_DIRが設定されていることを確認する。
-    ![Local Image](./BuildForWindows/BuildForWindows_8.png "workload")
+    ![Local Image](./BuildWindows/BuildWindows_8.png "workload")
     
 1. 編集からqtpbvr.confの設定を確認します。.fbx, .3dsフォーマットを読み込ませる場合は別途FBXSDK、Assimpライブラリをインストールする必要があります。(後述)
-    ![Local Image](./BuildForWindows/BuildForWindows_9.png "workload")
+    ![Local Image](./BuildWindows/BuildWindows_9.png "workload")
 
 1. プロジェクトを右クリックし、「qmakeの実行」をクリックする。
-    ![Local Image](./BuildForWindows/BuildForWindows_10.png "workload")
+    ![Local Image](./BuildWindows/BuildWindows_10.png "workload")
     
 1. qmake完了後、プロジェクトを右クリックし、「ビルド」をクリックする。
-    ![Local Image](./BuildForWindows/BuildForWindows_11.png "workload")
+    ![Local Image](./BuildWindows/BuildWindows_11.png "workload")
     
 1. ビルド完了後、画面左下の再生マークまたはCtrl+RでQTPBVRの実行ができることを確認する。
-    ![Local Image](./BuildForWindows/BuildForWindows_12.png "workload")
+    ![Local Image](./BuildWindows/BuildWindows_12.png "workload")

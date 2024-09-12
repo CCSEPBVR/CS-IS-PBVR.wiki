@@ -9,7 +9,7 @@ xcode-select --install
 
 App StoreよりXcodeのダウンロード、並びにインストールを行う。
 
-![Local Image](./SetupForMac/SetupForMac_1.png "workload")
+![Local Image](./SetupMac/SetupMac_1.png "workload")
 
 ## Qt & QtCreatorのインストール
 Qtの[公式Webサイト](https://www.qt.io/ja-jp/download-open-source)からQtのオープンソース版のインストーラをダウンロードして実行する。
@@ -23,7 +23,7 @@ Qtインストールするディレクトリほ選択し、カスタムインス
 * Developer and Designer Tools > CMake 
 * Developer and Designer Tools > Ninja 1.12.0
 
-![Local Image](./SetupForMac/SetupForMac_2.png "workload")
+![Local Image](./SetupMac/SetupMac_2.png "workload")
 
 コンポーネント選択後、使用許諾の許可やショートカット登録の設定を進めてインストールを開始する。
 インストールが完了したら「~/.zshrc」に以下のコマンドを追記する。

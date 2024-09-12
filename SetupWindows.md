@@ -10,9 +10,9 @@ Windows環境でPBVRをビルドする場合、Visual Studio 2022を利用する
     * 最新のv143ビルドツール用 C++ ATL (x86 および x64)
     * Windows用 C++ CMakeツール
 
-![Local Image](./SetupForWindows/SetupForWindows_1.png "workload")
-![Local Image](./SetupForWindows/SetupForWindows_2.png "workload")
-![Local Image](./SetupForWindows/SetupForWindows_3.png "workload")
+![Local Image](./SetupWindows/SetupWindows_1.png "workload")
+![Local Image](./SetupWindows/SetupWindows_2.png "workload")
+![Local Image](./SetupWindows/SetupWindows_3.png "workload")
 
 コンポーネント選択後、右下の「インストール」ボタンをクリックしてインストールを開始する。
 インストールが完了したら「x64 Native Tools Prompt for VS 2022」が起動できることを確認する。
@@ -29,7 +29,7 @@ Qtインストールするディレクトリほ選択し、カスタムインス
 * Developer and Designer Tools > CMake 
 * Developer and Designer Tools > Ninja 1.10.0
 
-![Local Image](./SetupForWindows/SetupForWindows_4.png "workload")
+![Local Image](./SetupWindows/SetupWindows_4.png "workload")
 
 コンポーネント選択後、使用許諾契約の許可やショートカット登録の設定を進めてインストールを開始する。  
 インストールが完了したら、以下のユーザ環境変数を設定する。
