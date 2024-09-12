@@ -89,7 +89,7 @@
 ### データプロパティ
 データプロパティでは、入力されたフィルタ処理済みのボリュームデータの情報を表示する。
 <p align="center">
-<img src="./Client/Client_5.svg" alt="workload" width=60%>
+<img src="./Client/Client_5.svg" alt="workload" width=50%>
 </p>
 
 - **Filter Parameter File**:ボリュームデータのパスを表示する(pfiまたはpflファイル)
