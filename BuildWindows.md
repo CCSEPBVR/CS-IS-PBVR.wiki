@@ -103,9 +103,6 @@ pbvr.confの変数一覧を以下に示す。
 
 ここで、n.nには使用するVTKのバージョンを入力し、パスはVTKライブラリのインストール環境に合わせて書き換えること。
 
-## KVSMLコンバータのビルド
-未整備
-
 ## クライアントのビルド
 本クライアントプログラムは、オリジナルのKVSではなく改良した[独自バージョンのKVS](https://github.com/TO0603/KVS)を利用してビルドされる。
 * GLUTのインストール  
@@ -216,3 +213,6 @@ c:¥>cd <BASE_DIR>¥lib¥KVS
     
 1. ビルド完了後、画面左下の再生マークまたはCtrl+RでQTPBVRの実行ができることを確認する。
     ![Local Image](./BuildWindows/BuildWindows_12.png "workload")
+    
+## KVSMLコンバータのビルド
+未整備

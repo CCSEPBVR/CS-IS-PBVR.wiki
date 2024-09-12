@@ -104,9 +104,6 @@ export VTK_INCLUDE_PATH=/usr/local/include/vtk-n.n
 
 ここで、n.nには使用するVTKのバージョンを入力し、PATHはVTKライブラリのインストール環境に合わせて書き換えること。
 
-## KVSMLコンバータのビルド
-未整備
-
 ## クライアントのビルド
 クライアントプログラムは可視化ライブラリ[KVS](https://github.com/naohisas/KVS)と統合開発環境Qt Creatorを利用してビルドする。
 
@@ -203,3 +200,6 @@ KVSは描画基盤ソフトウェアとしてOpenGLを利用する。
     
 1. ビルド完了後、画面左下の再生マークまたはCtrl+RでQTPBVRの実行ができることを確認する。
     ![Local Image](./BuildLinux/BuildLinux_7.png "workload")
+    
+## KVSMLコンバータのビルド
+未整備
