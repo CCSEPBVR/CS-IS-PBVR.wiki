@@ -42,8 +42,8 @@ PBVRのフィルタ、サーバ、クライアントはLinux、Mac、Windows環�
 各環境のロードモジュールをPATHの通った適当なディレクトリにコピーすることにより利用することができる。
 ロードモジュールの構成は以下の通りである。
 
-| 機種          | 並列化        | ロードモジュール名            |
-|---------------|---------------|------------------------------|
-| Linux 64bit   | pthread       | pbvr_client_linux            |
-| Mac 64bit     | pthread       | pbvr_client_mac              |
-| Windows 64bit | pthread       | pbvr_client_win              |
+| 機種          | ロードモジュール名            |
+|---------------|------------------------------|
+| Linux 64bit   | pbvr_client_linux            |
+| Mac 64bit     | pbvr_client_mac              |
+| Windows 64bit | pbvr_client_win              |

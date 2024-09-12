@@ -322,7 +322,7 @@ prefix_XXXXX.format ※1
 保存した一連のキーフレームは動画して再生される。
 
 <p align="center">
-<img src="./Client/Client_17.svg" alt="workload" width=90%>
+<img src="./Client/Client_17.svg" alt="workload" width=50%>
 </p>
 
 【キーフレームをキャプチャし、ファイルを保存する】
@@ -355,8 +355,11 @@ prefix_XXXXX.format ※1
 |ファイルフォーマット|
 |-----|
 |キーフレームデータ1|
-|キーフレームデータ1|
+|キーフレームデータ2|
 |:|
+
+|型|サイズ(byte)|用途|
+|int|4|タイムステップ|
 
 
 
