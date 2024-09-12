@@ -441,7 +441,7 @@ Coordinate 1~3のテキストボックスは変換式を記述後、Applyボタ�
 
 ### ボリュームトランスフォーム
 <p align="center">
-<img src="./Client/Client_23.svg" alt="workload" width=20%>
+<img src="./Client/Client_23.svg" alt="workload" width=30%>
 </p>
 
 - **Translation**:オブジェクトのX、Y、Z方向の並行移動を指定する
