@@ -410,7 +410,7 @@ Coordinate 1~3のテキストボックスは変換式を記述後、Applyボタ�
 
 ### リピテーションレベルコントロール
 <p align="center">
-<img src="./Client/Client_20.svg" alt="workload" width=30%>
+<img src="./Client/Client_20.svg" alt="workload" width=40%>
 </p>
 
 - **Current Repetition Level**:現在設定されているリピートレベルが表示される
@@ -426,7 +426,7 @@ Coordinate 1~3のテキストボックスは変換式を記述後、Applyボタ�
 
 ### シェーディングコントロール
 <p align="center">
-<img src="./Client/Client_22.svg" alt="workload" width=30%>
+<img src="./Client/Client_22.svg" alt="workload" width=60%>
 </p>
 
 - **None**:シェーディングを無効にする
