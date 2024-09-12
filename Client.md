@@ -429,13 +429,11 @@ Coordinate 1~3のテキストボックスは変換式を記述後、Applyボタ�
 <img src="./Client/Client_22.svg" alt="workload" width=30%>
 </p>
 
-* Type
 - **None**:シェーディングを無効にする
 - **Lambert**:ランバートシェーディングを適用する
 - **Phong**:フォンシェーディングを適用する
 - **BlinnPhong**:ブリン・フォンシェーディングを適用する
 
-* Parameter
 - **Ambient(Ka)**:環境反射係数を指定する
 - **Diffuse(Kd)**:拡散反射係数を指定する
 - **Specular(Ks)**:鏡面反射係数を指定する(Phong、BlinnPhongのみ)
