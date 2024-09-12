@@ -438,3 +438,13 @@ Coordinate 1~3のテキストボックスは変換式を記述後、Applyボタ�
 - **Diffuse(Kd)**:拡散反射係数を指定する
 - **Specular(Ks)**:鏡面反射係数を指定する(Phong、BlinnPhongのみ)
 - **Shininess(S):**:光沢度を指定する(Phong、BlinnPhongのみ)
+
+### ボリュームトランスフォーム
+<p align="center">
+<img src="./Client/Client_23.svg" alt="workload" width=40%>
+</p>
+
+- **Translation**:オブジェクトのX、Y、Z方向の並行移動を指定する
+- **Scale**:オブジェクトの拡大率を指定する
+- **Rotation**:オブジェクトのX軸、Y軸、Z軸それぞれに関する回転角(度数)を指定する
+- **Apply**:入力されている値を適用する
