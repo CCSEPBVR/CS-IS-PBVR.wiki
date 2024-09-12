@@ -358,8 +358,24 @@ prefix_XXXXX.format ※1
 |キーフレームデータ2|
 |:|
 
-|型|サイズ(byte)|用途|
-|int|4|タイムステップ|
+| 型    | サイズ (byte) | 用途               |
+|-------|---------------|--------------------|
+| int   | 4             | タイムステップ      |
+| float | 4             | rotation[0].x      |
+| float | 4             | rotation[0].y      |
+| float | 4             | rotation[0].z      |
+| float | 4             | rotation[1].x      |
+| float | 4             | rotation[1].y      |
+| float | 4             | rotation[1].z      |
+| float | 4             | rotation[2].x      |
+| float | 4             | rotation[2].y      |
+| float | 4             | rotation[2].z      |
+| float | 4             | translation.x      |
+| float | 4             | translation.y      |
+| float | 4             | translation.z      |
+| float | 4             | scaling.x          |
+| float | 4             | scaling.y          |
+| float | 4             | scaling.z          |
 
 
 
