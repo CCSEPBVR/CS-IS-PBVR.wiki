@@ -128,7 +128,7 @@ sshポートフォワードを用いてmachineAの50000番ポートをmachineB�
     この例では、伝達関数ファイルdemo.tfを接続時に読み込み、粒子生成処理にメトロポリスサンプリングを使用している。
     
     <p align="center">
-    <img src="./Tutorial/Tutorial_2.svg" alt="workload" style="width:50%;">
+    <img src="./Tutorial/Tutorial_2.svg" alt="workload" style="width:80%;">
     </p>
     
 
