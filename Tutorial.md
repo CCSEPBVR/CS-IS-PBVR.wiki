@@ -141,6 +141,28 @@ sshポートフォワードを用いてmachineAの50000番ポートをmachineB�
     <p align="center">
     <img src="./Tutorial/Tutorial_3.svg" alt="workload" style="width:50%;">
     </p>
+    赤枠のいずれかのボタンを押し粒子生成と表示が行われることを確認する。(図の例では右側のボタンを押している。)
+    
+### 伝達関数の設計
+2変数の構造格子ボリュームデータであるgt5d.fldに対してPBVRの高度な伝達関数設計機能を適用した可視化事例を紹介する。
+
+### 単変量のボリュームレンダリング
+<p align="center">
+<img src="./Tutorial/Tutorial_4.svg" alt="workload" style="width:50%;">
+</p>
+
+<p align="center">
+<img src="./Tutorial/Tutorial_5.svg" alt="workload" style="width:50%;">
+</p>
+
+<p align="center">
+<img src="./Tutorial/Tutorial_6.svg" alt="workload" style="width:50%;">
+</p>
+
+<p align="center">
+<img src="./Tutorial/Tutorial_7.svg" alt="workload" style="width:50%;">
+</p>
+
 
 
 
