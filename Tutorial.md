@@ -46,4 +46,4 @@
 手元のマシン(machineA)と遠隔地のマシン(machineB)をsshポートフォワードで接続し、machineA上でクライアントプログラムを、machineB上でサーバプログラムを起動する例を示す。
 基本的にsshポートフォワードが確立した後の起動方法はスタンドアロンと同じである。
 
-![Local Image](./Tutorial/Tutorial_1.png "workload")
+![Local Image](./Tutorial/Tutorial_1.svg "workload")
