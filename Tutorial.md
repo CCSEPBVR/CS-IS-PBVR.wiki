@@ -48,3 +48,31 @@
 <p align="center">
 <img src="./Tutorial/Tutorial_1.svg" alt="workload" style="width:50%;">
 </p>
+
+sshローカルフォワードのコマンド
+```
+クライアントPC> ssh -L 50000:ターゲットのアドレス:60000 遠隔サーバのアドレス
+```
+
+sshローカルフォワードのコマンドにおいて、遠隔サーバとターゲットが一致している場合、ターゲットのアドレスは"localhost"となる。
+また、この例ではポート番号として50000番と60000番が利用されているが、TCPやUDPに割り当てられているポート番号をのぞいて任意のポート番号が利用可能である。
+sshポートフォワードを用いてmachineAの50000番ポートをmachineBの60000番ポートに接続し、各マシンでクライアントプログラムとサーバプログラムを起動する例を示す。
+
+1. sshポートフォワード
+    machineAの50000番ポートをmachineBの60000番ポートに接続する。
+    machineB自身がターゲットであるので、ターゲットのアドレスはlocalhostとなる。
+    ```
+    machineA $ ssh -L 50000:localhost:60000 username@machineB
+    ```
+    
+1. サーバ起動
+    ```
+    machineB $ ./pbvr_server
+    ```
+    
+1. クライアント起動
+    ```
+    machineA $ ,/QTPBVR
+    ```
+
+
