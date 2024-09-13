@@ -10,6 +10,17 @@
 
 1. **サーバ起動**
 ターミナル上で以下のコマンドを実行する。
+- Linux
+```
+machineA $ ./pbvr_server
+```
+
+- Windows
+```
+machineA >pbvr_server.exe
+```
+
+- Mac
 ```
 machineA % ./pbvr_server
 ```
@@ -23,15 +34,12 @@ machineA % ./pbvr_server
 machineA $ ./QTPBVR
 ```
 
-- Mac
-```
-machineA % open QTPBVR.app
-```
-
 - Windows
 ```
 machineA >QTPBVR.exe
 ```
 
-
-
+- Mac
+```
+machineA % open QTPBVR.app
+```
