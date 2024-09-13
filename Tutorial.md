@@ -128,8 +128,15 @@ sshポートフォワードを用いてmachineAの50000番ポートをmachineB�
     この例では、伝達関数ファイルdemo.tfを接続時に読み込み、粒子生成処理にメトロポリスサンプリングを使用している。
     
     <p align="center">
-    <img src="./Tutorial/Tutorial_2.svg" alt="workload" style="width:80%;">
+    <img src="./Tutorial/Tutorial_2.svg" alt="workload" style="width:50%;">
     </p>
+    
+    1. Client Serverにチェックをつける
+    1. Metropolisにチェックをつける
+    1. ポート番号を指定する
+    1. 遠隔サーバに存在するgt5d.pfiのフルパスをに指定する
+    1. ローカルサーバに存在するdemo.tfeを指定する
+    1. 接続を開始する
     
 
 
