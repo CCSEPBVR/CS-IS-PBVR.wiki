@@ -138,6 +138,9 @@ sshポートフォワードを用いてmachineAの50000番ポートをmachineB�
     1. ローカルサーバに存在するdemo.tfeを指定する
     1. 接続を開始する
     
+    <p align="center">
+    <img src="./Tutorial/Tutorial_3.svg" alt="workload" style="width:50%;">
+    </p>
 
 
 
