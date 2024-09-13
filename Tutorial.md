@@ -72,7 +72,43 @@ sshポートフォワードを用いてmachineAの50000番ポートをmachineB�
     
 1. クライアント起動
     ```
-    machineA $ ,/QTPBVR
+    machineA $ ./QTPBVR
     ```
+    
+## サンプルデータを用いた可視化事例
+sample_data.tar.gzに格納されているfldデータを用いた可視化処理例を以下に示す。  
+
+### フィルタ処理
+sample_data/fldに格納されているparam.txtを以下のように編集する。
+```
+#
+in_dir=/sample_data/fld
+out_dir=/sample_data/fld/out #指定したディレクトリが存在していない場合は手動で作成すること。
+out_prefix=gt5d
+field_file=gt5d.fld
+start_step=0
+end_step=4
+```
+
+
+フィルタプログラムを実行する。
+```
+pbvr_filter param.txt
+```
+
+上記の例ではデフォルトのSPLITファイル形式、領域分割数1としている。
+この処理によって指定ディレクトリに以下のファイルが生成される。
+
+```
+gt5d.pfi                                - pfiファイル
+gt5d_YYYYYYY_ZZZZZZZ_connect.dat        - 要素構成ファイル
+gt5d_YYYYYYY_ZZZZZZZ_coord.dat          - ノード座標ファイル
+gt5d_XXXXX_YYYYYYY_ZZZZZZZ.kvsml        - kvsmlファイル
+gt5d_XXXXX_YYYYYYY_ZZZZZZZ_value.dat    - 成分ファイル
+```
+
+
+
+
 
 
