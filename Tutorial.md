@@ -107,6 +107,30 @@ gt5d_XXXXX_YYYYYYY_ZZZZZZZ.kvsml        - kvsmlファイル
 gt5d_XXXXX_YYYYYYY_ZZZZZZZ_value.dat    - 成分ファイル
 ```
 
+### プログラム起動
+sshポートフォワードを用いてmachineAの50000番ポートをmachineBの60000番ポートに接続し、各マシンでクライアントプログラムとサーバプログラムを起動する例を示す。
+
+1. sshポートフォワード
+    ```
+    machineA % ssh -L 50000:localhost:60000 username@machineB
+    ```
+
+1. サーバ起動
+    ```
+    machineB % pbvr_server
+    Server initialize done
+    Server bind done
+    Server listen done
+    Waiting for connection ...
+    ```
+    
+1. クライアント起動
+    この例では、伝達関数ファイルdemo.tfを接続時に読み込み、粒子生成処理にメトロポリスサンプリングを使用している。
+    
+    <p align="center">
+    <img src="./Tutorial/Tutorial_2.svg" alt="workload" style="width:50%;">
+    </p>
+    
 
 
 
