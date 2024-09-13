@@ -10,4 +10,4 @@
 - [Server](Server)
 - [Client](Client)
 - [KVSML Converter(unimplemented)](KVSML_Converter)
-- [Tutorial](Turorial)
+- [Tutorial](Tutorial)
