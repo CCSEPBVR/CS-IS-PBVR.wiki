@@ -7,39 +7,37 @@
 1台のマシン上でクライアントプログラムとサーバプログラムをスタンドアロンで起動する例を示す。
 この例ではクライアントプログラムとサーバプログラムの両方がマシンAにおけるデフォルトのポート番号60000を用いて連携する。
 
-
 1. **サーバ起動**
 ターミナル上で以下のコマンドを実行する。
-- Linux
-```
-machineA $ ./pbvr_server
-```
-
-- Windows
-```
-machineA >pbvr_server.exe
-```
-
-- Mac
-```
-machineA % ./pbvr_server
-```
+    - Linux
+    ```
+    machineA $ ./pbvr_server
+    ```
+    
+    - Windows
+    ```
+    machineA >pbvr_server.exe
+    ```
+    
+    - Mac
+    ```
+    machineA % ./pbvr_server
+    ```
 
 1. **クライアント起動**
 クライアントプログラムの実行可能ファイルをダブルクリックする。
 (ターミナルから実行する場合は以下を参考にすること。)
-
-- Linux
-```
-machineA $ ./QTPBVR
-```
-
-- Windows
-```
-machineA >QTPBVR.exe
-```
-
-- Mac
-```
-machineA % open QTPBVR.app
-```
+    - Linux
+    ```
+    machineA $ ./QTPBVR
+    ```
+    
+    - Windows
+    ```
+    machineA >QTPBVR.exe
+    ```
+    
+    - Mac
+    ```
+    machineA % open QTPBVR.app
+    ```
