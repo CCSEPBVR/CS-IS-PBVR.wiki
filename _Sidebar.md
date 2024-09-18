@@ -13,14 +13,14 @@
     - [KVSML Converter(unimplemented)]
     - [Tutorial]
 * JP
-    - [Home](Home)
-    - [Binary](Binary)
-    - [Setup Linux](SetupLinux)
-    - [Build Linux](BuildLinux)
-    - [Setup Windows](SetupWindows)
-    - [Build Windows](BuildWindows)
-    - [Setup Mac](SetupMac)
-    - [Build Mac](BuildMac)
+    - [ホーム](Home)
+    - [バイナリ](Binary)
+    - [Linux 環境設定](SetupLinux)
+    - [Linux ビルド方法](BuildLinux)
+    - [Windows 環境設定](SetupWindows)
+    - [Windows ビルド方法](BuildWindows)
+    - [Mac 環境設定](SetupMac)
+    - [Mac ビルド方法](BuildMac)
     - [Filter](Filter)
     - [Server](Server)
     - [Client](Client)
