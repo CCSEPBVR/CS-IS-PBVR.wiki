@@ -7,6 +7,28 @@ Linux環境でPBVRをビルドする場合、gcc(g++)およびmakeを利用す�
 sudo apt install build-essential
 ```
 
+## FBXSDKのインストール(任意)
+クライアントプログラムで.fbx形式のファイルを可視化したい場合はFBXSDKライブラリをインストールする必要がある。以下に手順を示す。
+- [公式サイト](https://aps.autodesk.com/developer/overview/fbx-sdk)からDownload SDK for Linuxを選択しfbx2XXXXX_fbxsdk_gcc_linux.tar.gzをダウンロードし展開する。
+- ターミナルからfbx2XXXXX_fbxsdk_linuxを実行する。
+    ```
+    ./fbx202037_fbxsdk_linux
+    Please confirm[y/n] ? y
+    Type "yes" to agree and continue the installation. Agree [yes/no] ? yes
+    Do you want to read the ReadMd file [y/n] ? y
+    ```
+
+## Assimpのインストール(任意)
+クライアントプログラムで.3ds形式のファイルを可視化したい場合はAssimpライブラリをインストールする必要がある。以下に手順を示す。
+- [公式サイト](https://github.com/assimp/assimp/releases/tag/v5.0.0)からソースコードをダウンロードし展開する。
+- ターミナルでassimp/に移動し以下のコマンドを実行する。
+    ```
+    cmake -DCMAKE_BUILD_TYPE=Release -DASSIMP_BUILD_ZLIB=on -DBUILD_SHARED_LIBS=off CMakeLists.txt
+    make -j 16
+    ```
+
+ビルド完了後assimp/libにlibassimp.a、libIrXML.a、libzlibstatic.aが生成されていることを確認する。
+
 ## Qt & QtCreatorのインストール
 Qtの[公式Webサイト](https://www.qt.io/ja-jp/download-open-source)からQtのオープンソース版のインストーラをダウンロードして実行する。
 Qtインストールするディレクトリほ選択し、カスタムインストールにチェックを入れ、コンポーネント選択画面で以下のコンポーネントにチェックを入れる。

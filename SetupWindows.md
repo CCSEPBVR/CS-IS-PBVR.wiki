@@ -17,6 +17,23 @@ Windows環境でPBVRをビルドする場合、Visual Studio 2022を利用する
 コンポーネント選択後、右下の「インストール」ボタンをクリックしてインストールを開始する。
 インストールが完了したら「x64 Native Tools Prompt for VS 2022」が起動できることを確認する。
 
+## FBXSDKのインストール(任意)
+クライアントプログラムで.fbx形式のファイルを可視化したい場合はFBXSDKライブラリをインストールする必要がある。以下に手順を示す。
+- [公式サイト](https://aps.autodesk.com/developer/overview/fbx-sdk)からDownload SDK for Windowsを選択しfbx2XXXXX_fbxsdk_vs2022_win.exeをダウンロードする。
+- fbx2XXXXX_fbxsdk_vs2022_win.exeを実行しインストーラーに従いインストールを完了する。
+
+## Assimpのインストール(任意)
+クライアントプログラムで.3ds形式のファイルを可視化したい場合はAssimpライブラリをインストールする必要がある。以下に手順を示す。
+- [公式サイト](https://github.com/assimp/assimp/releases/tag/v5.0.0)からソースコードをダウンロードし展開する。
+- 「x64 Native Tools Command Prompt for VS 2022」でassimp¥に移動し以下のコマンドを実行する。
+    ```
+    cmake .. -G "Visual Studio 17 2022“
+    MSBuild Assimp.sln /t:clean;rebuild /p:Configuration=Release;Platoform="x64“
+    MSBuild Assimp.sln /t:clean;rebuild /p:Configuration=Debug;Platoform="x64“
+    ```
+
+ビルド完了後assimp¥lib¥(Release/Debug)に(assimp-vc143-mt.lib/assimp-vc143-mtd.lib)が生成されていることを確認する。
+
 ## Qt & QtCreatorのインストール
 Qtの[公式Webサイト](https://www.qt.io/ja-jp/download-open-source)からQtのオープンソース版のインストーラをダウンロードして実行する。
 Qtインストールするディレクトリほ選択し、カスタムインストールにチェックを入れ、コンポーネント選択画面で以下のコンポーネントにチェックを入れる。
