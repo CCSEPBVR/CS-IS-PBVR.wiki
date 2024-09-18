@@ -25,7 +25,7 @@ Windows環境でPBVRをビルドする場合、Visual Studio 2022を利用する
 ## Assimpのインストール(任意)
 クライアントプログラムで.3ds形式のファイルを可視化したい場合はAssimpライブラリをインストールする必要がある。以下に手順を示す。
 - [公式サイト](https://github.com/assimp/assimp/releases/tag/v5.0.0)からソースコードをダウンロードし展開する。
-- 「x64 Native Tools Command Prompt for VS 2022」でassimp¥に移動し以下のコマンドを実行する。
+- 「x64 Native Tools Command Prompt for VS 2022」でassimp-5.0.0¥に移動し以下のコマンドを実行する。
     ```
     cmake .. -G "Visual Studio 17 2022“
     MSBuild Assimp.sln /t:clean;rebuild /p:Configuration=Release;Platoform="x64“
