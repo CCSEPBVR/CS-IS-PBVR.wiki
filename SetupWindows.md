@@ -32,7 +32,13 @@ Windows環境でPBVRをビルドする場合、Visual Studio 2022を利用する
     MSBuild Assimp.sln /t:clean;rebuild /p:Configuration=Debug;Platoform="x64“
     ```
 
-ビルド完了後assimp¥lib¥(Release/Debug)に(assimp-vc143-mt.lib/assimp-vc143-mtd.lib)が生成されていることを確認する。
+- ビルド完了後assimp-5.0.0¥lib¥(Release/Debug)に(assimp-vc143-mt.lib/assimp-vc143-mtd.lib)が生成されていることを確認し、以下の環境変数を設定する。
+
+    |変数|値|
+    |:--|:--|
+    |Path|&lt;BASE_DIR&gt;¥assimp-5.0.0¥bin¥Release|
+    |Path|&lt;BASE_DIR&gt;¥assimp-5.0.0¥bin¥Debug|
+
 
 ## Qt & QtCreatorのインストール
 Qtの[公式Webサイト](https://www.qt.io/ja-jp/download-open-source)からQtのオープンソース版のインストーラをダウンロードして実行する。

@@ -21,13 +21,13 @@ sudo apt install build-essential
 ## Assimpのインストール(任意)
 クライアントプログラムで.3ds形式のファイルを可視化したい場合はAssimpライブラリをインストールする必要がある。以下に手順を示す。
 - [公式サイト](https://github.com/assimp/assimp/releases/tag/v5.0.0)からソースコードをダウンロードし展開する。
-- ターミナルでassimp/に移動し以下のコマンドを実行する。
+- ターミナルでassimp-5.0.0/に移動し以下のコマンドを実行する。
     ```
     cmake -DCMAKE_BUILD_TYPE=Release -DASSIMP_BUILD_ZLIB=on -DBUILD_SHARED_LIBS=off CMakeLists.txt
     make -j 16
     ```
 
-ビルド完了後assimp/libにlibassimp.a、libIrXML.a、libzlibstatic.aが生成されていることを確認する。
+ビルド完了後assimp-5.0.0/libにlibassimp.a、libIrXML.a、libzlibstatic.aが生成されていることを確認する。
 
 ## Qt & QtCreatorのインストール
 Qtの[公式Webサイト](https://www.qt.io/ja-jp/download-open-source)からQtのオープンソース版のインストーラをダウンロードして実行する。
