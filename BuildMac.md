@@ -169,7 +169,7 @@ export VTK_INCLUDE_PATH=/usr/local/include/vtk-n.n
 1. 下にスクロールし、環境変数KVS_DIRが設定されていることを確認する。もし設定されていない場合は手動で設定する。
     ![Local Image](./BuildMac/BuildMac_3.png "workload")
     
-1. 編集からqtpbvr.confの設定を確認します。.fbx, .3dsフォーマットを読み込ませる場合は別途FBXSDK、Assimpライブラリをインストールする必要があります。(後述)
+1. 編集からqtpbvr.confの設定を確認します。.fbx、 .3dsフォーマットを読み込ませる場合はPBVR_SUPPORT_FBX、 PBVR_SUPPORT_3DSを1にし、FBXSDK、 Assimpライブラリのinclude、libディレクトリのフルパスを入力する。
     ![Local Image](./BuildMac/BuildMac_4.png "workload")
 
 1. プロジェクトを右クリックし、「qmakeの実行」をクリックする。
