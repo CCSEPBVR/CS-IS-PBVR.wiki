@@ -41,7 +41,7 @@ Qtインストールするディレクトリほ選択し、カスタムインス
 * Developer and Designer Tools > CMake 
 * Developer and Designer Tools > Ninja 1.12.0
 
-![Local Image](img/Setup for Linux/Setup for Linux_1.png "workload")
+![Local Image]("img/Setup for Linux/Setup for Linux_1.png" "workload")
 
 コンポーネント選択後、使用許諾の許可やショートカット登録の設定を進めてインストールを開始する。
 インストールが完了後、「~/.bashrc」に以下のコマンドを追記する。
