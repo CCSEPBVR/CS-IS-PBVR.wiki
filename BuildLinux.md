@@ -19,19 +19,20 @@ CS-IS-PBVR/CS_server/ディレクトリの構成は以下の通りである。
 ```
 CS-IS-PBVR
 └── CS_server
-    ├── arch/           -各コンパイルの設定ファイル
-    ├── Client/         -OpenGL版クライアントプログラム
-    ├── Common/         -プロトコル、通信、共通のライブラリ
-    ├── Filter/         -フィルタプログラム
-    ├── FunctionParser  -関数エディタライブラリ
-    ├── glui/           -GUI用ウィジェットライブラリ
-    ├── KMATH/          -並列乱数生成ライブラリKMATH
-    ├── KVS/            -KVS(サーバプログラム用) ※1
-    ├── Makefile        -CS_server/配下のソースコードをコンパイルする
-    ├── pbvr.conf       -make設定ファイル
+    ├── Makefile        - CS_server/配下のソースコードをコンパイルする
+    ├── pbvr.conf       - makeの設定ファイル
     ├── pbvr.sln
-    ├── Script/
-    └── Server/         -サーバプログラム
+    ├── pbvr.v12.suo
+    ├── Client          - OpenGL版クライアントプログラム(旧クライアント)
+    ├── Common          - プロトコル、通信、共通ライブラリ
+    ├── Filter          - フィルタプログラム
+    ├── FunctionParser  - 数式処理ライブラリ
+    ├── KMATH           - 並列乱数生成ライブラリKMATH
+    ├── KVS             - 可視化ライブラリ KVS
+    ├── Script          
+    ├── Server          - サーバプログラム
+    ├── arch            - 各環境のコンパイラの設定ファイル
+    └── glui            - GUI用ウィジェットライブラリ
 ```
 
 ※1. このKVSはクライアントプログラムでは使用されない、このKVSはサーバ上の並列可視化処理に特化した独自のバージョンである。
@@ -103,6 +104,74 @@ export VTK_INCLUDE_PATH=/usr/local/include/vtk-n.n
 ```
 
 ここで、n.nには使用するVTKのバージョンを入力し、PATHはVTKライブラリのインストール環境に合わせて書き換えること。
+
+## デーモン・粒子サンプラのビルド
+任意のディレクトリにクローンされたソースコードパッケージの中でCS-IS-PBVR/IS_DaemonAndSampler/ディレクトリは以下のpbvr.conf、MakeFileによってコンパイルされる。
+pbvr.confファイルによりmakeを設定し、デーモン、粒子サンプラをビルドする。
+CS-IS-PBVR/IS_DaemonAndSampler/ディレクトリの構成は以下の通りである。
+
+```
+CS-IS-PBVR
+└── IS_DaemonAndSampler
+    ├── pbvr.conf                           - makeの設定ファイル
+    ├── Makefile                            - IS_DaemonAndSampler/配下のソースコードをコンパイルする
+    ├── Common                              - プロトコル、通信、共通ライブラリ
+    ├── Daemon                              - デーモンプログラム
+    ├── Example                             - テストシミュレーションコードのサンプル
+    │   ├── C                               - C版
+    │   │   ├── Hydrogen_AMR                - 階層構造格子テストプログラム
+    │   │   ├── Hydrogen_struct             - 構造格子テストプログラム
+    │   │   ├── Hydrogen_unstruct           - 非構造格子テストプログラム
+    │   │   ├── Hydrogen_unstruct_prism     - プリズム要素非構造格子テストプログラム
+    │   │   ├── Hydrogen_unstruct_pyramid   - ピラミッド要素非構造格子テストプログラム
+    │   │   ├── Hydrogen_unstruct_quadhexa  - 六面体二次要素非構造格子テストプログラム
+    │   │   ├── Hydrogen_unstruct_quadtetra - 四面体二次要素非構造格子テストプログラム
+    │   │   └── Hydrogen_unstruct_tetra     - 四面体要素非構造格子テストプログラム
+    │   └── Fortran                         - Fortran版
+    │       ├── Hydrogen_AMR                - 構造格子テストプログラム
+    │       ├── Hydrogen_struct             - 階層構造格子テストプログラム
+    │       └── Hydrogen_unstruct           - 非構造格子テストプログラム
+    ├── FunctionParser                      - 数式処理ライブラリ
+    ├── InSituLib                           - 粒子生成ライブラリ
+    │   ├── AMR                             - 構造格子向け粒子生成ライブラリ
+    │   ├── struct                          - 階層構造格子向け粒子生成ライブラリ
+    │   └── unstruct                        - 非構造格子向け粒子生成ライブラリ
+    ├── KVS                                 - 可視化ライブラリ KVS
+    ├── arch                                - 各環境のコンパイラの設定ファイル
+    └── shell
+```
+
+ビルドに使用するコンパイラはpbvr.confを環境に合わせて編集することで制御される。変数の値として利用できるコンパイル設定ファイルの一覧を以下に示す。
+
+| ファイル名                          | 説明                                                 |
+|-------------------------------------|------------------------------------------------------|
+| Makefile_machine_gcc                | gcc による逐次版コンパイルの設定                     |
+| Makefile_machine_gcc_omp            | gcc による OpenMP 版コンパイルの設定                 |
+| Makefile_machine_gcc_mpi_omp        | gcc による MPI+OpenMP 版コンパイルの設定             |
+| Makefile_machine_intel              | intel による逐次版コンパイルの設定                   |
+| Makefile_machine_intel_omp          | intel による OpenMP 版コンパイルの設定               |
+| Makefile_machine_intel_mpi_omp      | intel による MPI+OpenMP 版コンパイルの設定           |
+| Makefile_machine_fugaku_clang       | 富岳(ARM)clang モードのコンパイル設定               |
+| Makefile_machine_fugaku_trad        | 富岳(ARM)trad モードのコンパイル設定                |
+| Makefile_machine_s86_mpi_omp        | 機構 SGI8600(Intel Xeon Gold)向けのコンパイルの設定 |
+
+1. CS-IS-PBVR/IS_DaemonAndSampler/ディレクトリ配下のpbvr.confを、各環境で使用する機能に合わせて編集する
+
+1. CS-IS-PBVR/IS_DaemonAndSampler/ディレクトリ配下で下記のコマンドでビルドを行う
+    ```
+    make -j 16
+    ```
+    
+    makeによって以下のファイルが生成される。
+    | 名前                    | ライブラリ名               | 説明                                            |
+    |-------------------------|----------------------------|-------------------------------------------------|
+    | KVS                     | libkvsCore.a               | KVS ライブラリ。粒子データフォーマットや可視化機能を提供する。|
+    | Common                  | libpbvrCommon.a            | 通信ライブラリ。ソケット通信用のプロトコルを提供する。|
+    | Daemon                  | pbvr_daemon                | デーモン                                         |
+    | FuctionParser           | libpbvrFunc.a              | 数式処理ライブラリ。数式処理の機能を提供する。    |
+    | InsituLib/struct        | libInSituPBVR.a            | 構造格子向け粒子生成ライブラリ                   |
+    | InsituLib/unstruct      | libInSituPBVR.a            | 非構造格子向け粒子生成ライブラリ                 |
+    | InsituLib/AMR           | libInSituPBVR.a            | 階層格子向け粒子生成ライブラリ                   |
 
 ## クライアントのビルド
 クライアントプログラムは可視化ライブラリ[KVS](https://github.com/naohisas/KVS)と統合開発環境Qt Creatorを利用してビルドする。
