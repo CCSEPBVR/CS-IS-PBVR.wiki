@@ -1,4 +1,4 @@
-### EN(unimplemented)
+## EN(unimplemented)
 - [Home](Home_EN)
 - [Binary](Binary_EN)
 - [Setup Linux](SetupLinux_EN)
@@ -15,7 +15,7 @@
 - [KVSML Converter](KVSML_Converter_EN)
 - [Tutorial](Tutorial_EN)
 
-### JP  
+## JP  
 - [ホーム](Home)
 - [バイナリ](Binary)
 - [Linux 環境設定](SetupLinux)
