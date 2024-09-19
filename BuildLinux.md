@@ -28,7 +28,7 @@ CS-IS-PBVR
     ├── Filter          - フィルタプログラム
     ├── FunctionParser  - 数式処理ライブラリ
     ├── KMATH           - 並列乱数生成ライブラリKMATH
-    ├── KVS             - 可視化ライブラリ KVS
+    ├── KVS ※1          - 可視化ライブラリ KVS
     ├── Script          
     ├── Server          - サーバプログラム
     ├── arch            - 各環境のコンパイラの設定ファイル

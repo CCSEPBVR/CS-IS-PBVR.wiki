@@ -19,19 +19,20 @@ CS-IS-PBVR/CS_server/ディレクトリの構成は以下の通りである。
 ```
 CS-IS-PBVR
 └── CS_server
-    ├── arch/           -各コンパイルの設定ファイル
-    ├── Client/         -OpenGL版クライアントプログラム
-    ├── Common/         -プロトコル、通信、共通のライブラリ
-    ├── Filter/         -フィルタプログラム
-    ├── FunctionParser  -関数エディタライブラリ
-    ├── glui/           -GUI用ウィジェットライブラリ
-    ├── KMATH/          -並列乱数生成ライブラリKMATH
-    ├── KVS/            -KVS(サーバプログラム用) ※1
-    ├── Makefile ※2     -CS_server/配下のソースコードをコンパイルする
-    ├── pbvr.conf ※2    -make設定ファイル
+    ├── Makefile ※2     - CS_server/配下のソースコードをコンパイルする
+    ├── pbvr.conf ※2    - makeの設定ファイル
     ├── pbvr.sln
-    ├── Script/
-    └── Server/         -サーバプログラム
+    ├── pbvr.v12.suo
+    ├── Client          - OpenGL版クライアントプログラム(旧クライアント)
+    ├── Common          - プロトコル、通信、共通ライブラリ
+    ├── Filter          - フィルタプログラム
+    ├── FunctionParser  - 数式処理ライブラリ
+    ├── KMATH           - 並列乱数生成ライブラリKMATH
+    ├── KVS             - 可視化ライブラリ KVS
+    ├── Script          
+    ├── Server          - サーバプログラム
+    ├── arch            - 各環境のコンパイラの設定ファイル
+    └── glui            - GUI用ウィジェットライブラリ
 ```
 
 ※1. このKVSはクライアントプログラムでは使用されない、このKVSはサーバ上の並列可視化処理に特化した独自のバージョンである。
