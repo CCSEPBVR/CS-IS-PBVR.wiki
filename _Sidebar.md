@@ -26,7 +26,7 @@
 - [Mac ビルド方法](BuildMac)
 - [フィルター](Filter)
 - [サーバ](Server)
-- [In-SituSetup](In-SituSetup_JP)
+- [In-Situセットアップ](In-SituSetup_JP)
 - [粒子サンプラ](ParticleSampler_JP)
 - [クライアント](Client)
 - [KVSMLコンバータ(未実装)](KVSML_Converter)
