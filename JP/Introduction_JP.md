@@ -19,7 +19,7 @@
 上記のコンポーネントだけでなく、AVS、VTK、Ensight Gold、CGNSなどの形式のボリュームデータをKVSMLコンバータが別途用意されている。
 
 <p align="center">
-<img src="./Home/Home_1.svg" alt="workload" style="width:80%;">
+<img src="../img/Introduction/Introduction_1.svg" alt="workload" style="width:80%;">
 </p>
 
 ## 動作環境
