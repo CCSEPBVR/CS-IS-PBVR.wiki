@@ -1,4 +1,4 @@
-* EN
+* EN(unimplemented)
     - [Home]
     - [Binary]
     - [Setup Linux]
@@ -9,9 +9,12 @@
     - [Build Mac]
     - [Filter]
     - [Server]
+    - [Daemon]
+    - [ParticleSampler]
     - [Client]
-    - [KVSML Converter(unimplemented)]
+    - [KVSML Converter]
     - [Tutorial]
+    
 * JP
     - [ホーム](Home)
     - [バイナリ](Binary)
