@@ -162,25 +162,25 @@ export VTK_INCLUDE_PATH=/usr/local/include/vtk-n.n
 1. CS-IS-PBVR/QTPBVR/ディレクトリ配下のQTPBVR.proをQtCreatorで開く。  
     開いた際に「有効な設定が見つかりません」と表示された場合は、「OK」ボタンをクリックする。
     プロジェクトの設定画面で「Qt 6.2.4 for macOS」のキットにチェックを入れ、「Configure Project」のボタンをクリックする。
-    ![Local Image](./BuildMac/BuildMac_1.png "workload")
+    ![Local Image](img/Build%20for%20Mac/Build%20for%20Mac_1.png "workload")
 
 1. ビルド設定をReleaseに切り替える。
-    ![Local Image](./BuildMac/BuildMac_2.png "workload")
+    ![Local Image](img/Build%20for%20Mac/Build%20for%20Mac_2.png "workload")
 
 1. 下にスクロールし、環境変数KVS_DIRが設定されていることを確認する。もし設定されていない場合は手動で設定する。
-    ![Local Image](./BuildMac/BuildMac_3.png "workload")
+    ![Local Image](img/Build%20for%20Mac/Build%20for%20Mac_3.png "workload")
     
 1. 編集からqtpbvr.confの設定を確認します。.fbx、 .3dsフォーマットを読み込ませる場合はPBVR_SUPPORT_FBX、 PBVR_SUPPORT_3DSを1にし、FBXSDK、 Assimpライブラリのinclude、libディレクトリのフルパスを入力する。
-    ![Local Image](./BuildMac/BuildMac_4.png "workload")
+    ![Local Image](img/Build%20for%20Mac/Build%20for%20Mac_4.png "workload")
 
 1. プロジェクトを右クリックし、「qmakeの実行」をクリックする。
-    ![Local Image](./BuildMac/BuildMac_5.png "workload")
+    ![Local Image](img/Build%20for%20Mac/Build%20for%20Mac_5.png "workload")
     
 1. qmake完了後、プロジェクトを右クリックし、「ビルド」をクリックする。
-    ![Local Image](./BuildMac/BuildMac_6.png "workload")
+    ![Local Image](img/Build%20for%20Mac/Build%20for%20Mac_6.png "workload")
     
 1. ビルド完了後、画面左下の再生マークまたはCtrl+RでQTPBVRの実行ができることを確認する。
-    ![Local Image](./BuildMac/BuildMac_7.png "workload")
+    ![Local Image](img/Build%20for%20Mac/Build%20for%20Mac_7.png "workload")
 
 ## KVSMLコンバータのビルド
 未整備

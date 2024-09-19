@@ -9,7 +9,7 @@ xcode-select --install
 
 App StoreよりXcodeのダウンロード、並びにインストールを行う。
 
-![Local Image](./SetupMac/SetupMac_1.png "workload")
+![Local Image](img/Setup%20for%20Mac/Setup%20for%20Mac_1.png "workload")
 
 ## libompのインストール(任意)
 並列化されたフィルタ、サーバプログラムをビルドする際にlibompが必要となる。homebrewを利用してlibompをインストールする手順を示す。
@@ -51,7 +51,7 @@ Qtインストールするディレクトリほ選択し、カスタムインス
 * Developer and Designer Tools > CMake 
 * Developer and Designer Tools > Ninja 1.12.0
 
-![Local Image](./SetupMac/SetupMac_2.png "workload")
+![Local Image](img/Setup%20for%20Mac/Setup%20for%20Mac_2.png "workload")
 
 コンポーネント選択後、使用許諾の許可やショートカット登録の設定を進めてインストールを開始する。
 インストールが完了したら「~/.zshrc」に以下のコマンドを追記する。
