@@ -67,7 +67,7 @@ const pbvr::VolumeObjectBase::CellType& celltype );
     * pbvr::VolumeObjectBase::CellType& celltype：要素タイプ。IS-PBVR は四面体、六面体、ピラミッド、プリズム、四面体二次要素、六面体二次要素が使用可能である。各要素タイプは以下のファイルの VolumeObjectBase クラス内で定義されている。/DaemonAndSampler/InSituLib/unstruct/TFS/VolumeObjectBase.h
     
     <p align="center">
-        <img src="./ParticleSampler/ParticleSampler_1.svg" alt="workload" style="width:2%;">
+        <img src="./ParticleSampler/ParticleSampler_1.svg" alt="workload" width="400px">
     </p>
     
 ## 階層格子向けの粒子生成関数
@@ -77,7 +77,7 @@ In-Situ PBVR ではメニーコア計算機のメモリレイアウトに最適�
 以下に二次元の例を示す。
 
 <p align="center">
-    <img src="./ParticleSampler/ParticleSampler_2.svg" alt="workload" style="width:2%;">
+    <img src="./ParticleSampler/ParticleSampler_2.svg" alt="workload" width="400px">
 </p>
 二次元の階層格子の例。上部が階層 Lv.1 で下部が階層 Lv.2.の格子。リーフが 2x2 の直交格子で定義され、赤が Lv.1 のリーフ、青が Lv.2 のリーフ。
 
