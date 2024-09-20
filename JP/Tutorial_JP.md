@@ -46,7 +46,7 @@
 手元のマシン(machineA)と遠隔地のマシン(machineB)をsshポートフォワードで接続し、machineA上でクライアントプログラムを、machineB上でサーバプログラムを起動する例を示す。
 基本的にsshポートフォワードが確立した後の起動方法はスタンドアロンと同じである。
 <p align="center">
-<img src="./Tutorial/Tutorial_1.svg" alt="workload" style="width:50%;">
+<img src="img/Tutorial/Tutorial_1.svg" alt="workload" style="width:50%;">
 </p>
 
 sshローカルフォワードのコマンド
@@ -128,7 +128,7 @@ sshポートフォワードを用いてmachineAの50000番ポートをmachineB�
     この例では、伝達関数ファイルdemo.tfを接続時に読み込み、粒子生成処理にメトロポリスサンプリングを使用している。
     
     <p align="center">
-    <img src="./Tutorial/Tutorial_2.svg" alt="workload" style="width:50%;">
+    <img src="img/Tutorial/Tutorial_2.svg" alt="workload" style="width:50%;">
     </p>
     
     1. Client Serverにチェックをつける
@@ -139,7 +139,7 @@ sshポートフォワードを用いてmachineAの50000番ポートをmachineB�
     1. 接続を開始する
     
     <p align="center">
-    <img src="./Tutorial/Tutorial_3.svg" alt="workload" style="width:50%;">
+    <img src="img/Tutorial/Tutorial_3.svg" alt="workload" style="width:50%;">
     </p>
     赤枠のいずれかのボタンを押し粒子生成と表示が行われることを確認する。(図の例では右側のボタンを押している。)
     
@@ -147,21 +147,33 @@ sshポートフォワードを用いてmachineAの50000番ポートをmachineB�
 2変数の構造格子ボリュームデータであるgt5d.fldに対してPBVRの高度な伝達関数設計機能を適用した可視化事例を紹介する。
 
 ### 単変量のボリュームレンダリング
-伝達関数t1を下図のように設定して変数q1の概要を確認する。この例では、パネル左
+伝達関数t1を下図のように設定して変数q1の概要を確認する。
+この例では、伝達関数パネル左側の色の設計と右側の不透明度の設計の両方にq1を使用して単変量のボリュームレンダリングをおこなっている。
+* Color Function Synthesizer : C1
+* Opacity Function Synthesizer : C1
+* Color Map Function : f(q1)
+* Opacity Map Function : f(q1)
+
 <p align="center">
-<img src="./Tutorial/Tutorial_4.svg" alt="workload" style="width:50%;">
+<img src="img/Tutorial/Tutorial_4.svg" alt="workload" style="width:50%;">
+</p>
+
+
+### 多変量のボリュームレンダリング
+次に変量q1と変量q2を合成する多変量のボリュームレンダリングの事例を示す。
+この例では、色の設計に変量q1を使用し、不透明度の設計に変量q2を使用している。
+不透明度の伝達関数では、変量q2のトーラス状の等値面2枚を抽出し、そこでの変量q1の変化を色で示している。
+
+<p align="center">
+<img src="img/Tutorial/Tutorial_5.svg" alt="workload" style="width:50%;">
 </p>
 
 <p align="center">
-<img src="./Tutorial/Tutorial_5.svg" alt="workload" style="width:50%;">
+<img src="img/Tutorial/Tutorial_6.svg" alt="workload" style="width:50%;">
 </p>
 
 <p align="center">
-<img src="./Tutorial/Tutorial_6.svg" alt="workload" style="width:50%;">
-</p>
-
-<p align="center">
-<img src="./Tutorial/Tutorial_7.svg" alt="workload" style="width:50%;">
+<img src="img/Tutorial/Tutorial_7.svg" alt="workload" style="width:50%;">
 </p>
 
 
