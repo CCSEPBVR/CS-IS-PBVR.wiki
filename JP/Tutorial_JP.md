@@ -150,14 +150,13 @@ sshポートフォワードを用いてmachineAの50000番ポートをmachineB�
 伝達関数t1を下図のように設定して変数q1の概要を確認する。
 この例では、伝達関数パネル左側の色の設計と右側の不透明度の設計の両方にq1を使用して単変量のボリュームレンダリングをおこなっている。
 * Color Function Synthesizer : C1
-* Opacity Function Synthesizer : C1
+* Opacity Function Synthesizer : O1
 * Color Map Function : f(q1)
 * Opacity Map Function : f(q1)
 
 <p align="center">
 <img src="img/Tutorial/Tutorial_4.svg" alt="workload" style="width:50%;">
 </p>
-
 
 ### 多変量のボリュームレンダリング
 次に変量q1と変量q2を合成する多変量のボリュームレンダリングの事例を示す。
@@ -168,9 +167,26 @@ sshポートフォワードを用いてmachineAの50000番ポートをmachineB�
 <img src="img/Tutorial/Tutorial_5.svg" alt="workload" style="width:50%;">
 </p>
 
+* Color Function Synthesizer : C1
+* Opacity Function Synthesizer : O2
+* Color Map Function : f(q1)
+* Opacity Map Function : f(q2)
+
+### 断面表示
+多変量ボリュームレンダリングの応用例として断面表示例を示す。
+この例では、不透明度の設計に座標を使用している。
+PBVRでは伝達関数設計に任意の関数を利用可能であり、この例ではX^2+Z^2=constという円筒面を抽出して、そこでの変量q1の変化を示している。
+
 <p align="center">
 <img src="img/Tutorial/Tutorial_6.svg" alt="workload" style="width:50%;">
 </p>
+
+* Color Function Synthesizer : C1
+* Opacity Function Synthesizer : O3
+* Color Map Function : f(q1)
+* Opacity Map Function : f(sqrt(X^2+Z^2))
+* Opacity Range Min[O3] : 180
+* Opacity Range Max[O3] : 380
 
 <p align="center">
 <img src="img/Tutorial/Tutorial_7.svg" alt="workload" style="width:50%;">
