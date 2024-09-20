@@ -1,5 +1,5 @@
 ## EN(unimplemented)
-- [Home](Introduction_EN)
+- [Introduction](Introduction_EN)
 - [Binary](Binary_EN)
 - [Setup Linux](Setup%20for%20Linux_EN)
 - [Build Linux](Build%20for%20Linux_EN)
