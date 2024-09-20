@@ -77,19 +77,19 @@ Execute the pbvr.sln under the 1. CS-IS-PBVR/CS_server directory and start MSVC.
     
     An example of enabling OpenMP support in the Server project file is shown below.
     1. Right-click on Server.
-    ! [Local Image] (img/Build%20for%20Windows/Build%20for%20Windows_1.png "workload")
+    ![Local Image](img/Build%20for%20Windows/Build%20for%20Windows_1.png "workload")
     
     1. Select a property.
-    ! [Local Image] (img/Build%20for%20Windows/Build%20for%20Windows_2.png "workload")
+    ![Local Image](img/Build%20for%20Windows/Build%20for%20Windows_2.png "workload")
     
     1. C/C++ - Enable OpenMP support from > languages to Yes (/openmp).
-    ! [Local Image] (img/Build%20for%20Windows/Build%20for%20Windows_3.png "workload")
+    ![Local Image](img/Build%20for%20Windows/Build%20for%20Windows_3.png "workload")
 
 1. Make sure your build configuration is Release x64.
-! [Local Image] (img/Build%20for%20Windows/Build%20for%20Windows_4.png "workload")
+![Local Image](img/Build%20for%20Windows/Build%20for%20Windows_4.png "workload")
 
 1. Build - Select Build > Solution to start the build.
-! [Local Image] (img/Build%20for%20Windows/Build%20for%20Windows_5.png "workload")
+![Local Image](img/Build%20for%20Windows/Build%20for%20Windows_5.png "workload")
 
 1. After the build is completed, make sure that the executable module of pbvr_filter.exe (filter) and pbvr_server.exe (server) is generated under CS-IS-PBVR\CS_server x64\Release.
 
@@ -195,25 +195,25 @@ c:¥>cd <BASE_DIR>¥lib¥KVS
 Open the QTPBVR.pro under the 1. CS-IS-PBVR/QTPBVR/ directory with QtCreator.  
     If "Valid settings not found" is displayed when it opens, click the "OK" button.
     On the project settings screen, check the "Desktop Qt 6.2.4 MSVC2019 64bit" kit and click the "Configure Project" button.
-    ! [Local Image] (img/Build%20for%20Windows/Build%20for%20Windows_6.png "workload")
+    ![Local Image](img/Build%20for%20Windows/Build%20for%20Windows_6.png "workload")
 
 1. Switch the build setting to Release.
-    ! [Local Image] (img/Build%20for%20Windows/Build%20for%20Windows_7.png "workload")
+    ![Local Image](img/Build%20for%20Windows/Build%20for%20Windows_7.png "workload")
 
 1. Scroll down and make sure the environment variable KVS_DIR is set.
-    ! [Local Image] (img/Build%20for%20Windows/Build%20for%20Windows_8.png "workload")
+    ![Local Image](img/Build%20for%20Windows/Build%20for%20Windows_8.png "workload")
     
 1. Check the qtpbvr.conf settings from Edit. If you want to load the fbx and .3ds formats PBVR_SUPPORT_FBX set the PBVR_SUPPORT_3DS to 1 and enter the full path of the FBXSDK, Assimp library include, and lib directory.
-    ! [Local Image] (img/Build%20for%20Windows/Build%20for%20Windows_9.png "workload")
+    ![Local Image](img/Build%20for%20Windows/Build%20for%20Windows_9.png "workload")
 
 1. Right-click on the project and click "Run qmake".
-    ! [Local Image] (img/Build%20for%20Windows/Build%20for%20Windows_10.png "workload")
+    ![Local Image](img/Build%20for%20Windows/Build%20for%20Windows_10.png "workload")
     
 1. After qmake is complete, right-click on the project and click "Build".
-    ! [Local Image] (img/Build%20for%20Windows/Build%20for%20Windows_11.png "workload")
+    ![Local Image](img/Build%20for%20Windows/Build%20for%20Windows_11.png "workload")
     
 1. After the build is completed, make sure that you can execute QTPBVR with the play mark at the bottom left of the screen or Ctrl+R.
-    ! [Local Image] (img/Build%20for%20Windows/Build%20for%20Windows_12.png "workload")
+    ![Local Image](img/Build%20for%20Windows/Build%20for%20Windows_12.png "workload")
     
 ## Building KVSML Converter
 ### Installing Dependent Libraries

@@ -162,25 +162,25 @@ This client is built using [original version of KVS] (https://github.com/TO0603/
 Open the QTPBVR.pro under the 1. CS-IS-PBVR/QTPBVR/ directory with QtCreator.  
     If "Valid settings not found" is displayed when it opens, click the "OK" button.
     Check the "Qt 6.2.4 for macOS" kit on the project settings screen and click the "Configure Project" button.
-    ! [Local Image] (img/Build%20for%20Mac/Build%20for%20Mac_1.png "workload")
+    ![Local Image](img/Build%20for%20Mac/Build%20for%20Mac_1.png "workload")
 
 1. Switch the build setting to Release.
-    ! [Local Image] (img/Build%20for%20Mac/Build%20for%20Mac_2.png "workload")
+    ![Local Image](img/Build%20for%20Mac/Build%20for%20Mac_2.png "workload")
 
 1. Scroll down and make sure the environment variable KVS_DIR is set. If not, set it manually.
-    ! [Local Image] (img/Build%20for%20Mac/Build%20for%20Mac_3.png "workload")
+    ![Local Image](img/Build%20for%20Mac/Build%20for%20Mac_3.png "workload")
     
 1. Check the qtpbvr.conf settings from Edit. If you want to load the fbx and .3ds formats PBVR_SUPPORT_FBX set the PBVR_SUPPORT_3DS to 1 and enter the full path of the FBXSDK, Assimp library include, and lib directory.
-    ! [Local Image] (img/Build%20for%20Mac/Build%20for%20Mac_4.png "workload")
+    ![Local Image](img/Build%20for%20Mac/Build%20for%20Mac_4.png "workload")
 
 1. Right-click on the project and click "Run qmake".
-    ! [Local Image] (img/Build%20for%20Mac/Build%20for%20Mac_5.png "workload")
+    ![Local Image](img/Build%20for%20Mac/Build%20for%20Mac_5.png "workload")
     
 1. After qmake is complete, right-click on the project and click "Build".
-    ! [Local Image] (img/Build%20for%20Mac/Build%20for%20Mac_6.png "workload")
+    ![Local Image](img/Build%20for%20Mac/Build%20for%20Mac_6.png "workload")
     
 1. After the build is completed, make sure that you can execute QTPBVR with the play mark at the bottom left of the screen or Ctrl+R.
-    ! [Local Image] (img/Build%20for%20Mac/Build%20for%20Mac_7.png "workload")
+    ![Local Image](img/Build%20for%20Mac/Build%20for%20Mac_7.png "workload")
 
 ## Building KVSML Converter
 ### Installing Dependent Libraries
