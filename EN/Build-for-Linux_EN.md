@@ -279,7 +279,7 @@ In this paper, KVS and VTK are assumed to be pre-installed. <br>
 For the installation method, refer to each library repository.
 
 -   [CCSEPBVR/KVS](https://github.com/CCSEPBVR/KVS)
--   [VTK 9.2以降](https://gitlab.kitware.com/vtk/vtk)
+-   [VTK 9.2 or later](https://gitlab.kitware.com/vtk/vtk)
 
 In particular, if you have generated a dynamic library, you can either pass it through the path or copy it to the same directory as the binary on future builds.
 
