@@ -8,14 +8,14 @@
 1つの直方体には8個の子となる直方体が存在し、子の直方体には1つの親となる直方体が存在することになる。
 
 <p align="center">
-<img src="./Filter/Filter_1.png" alt="workload" style="width:80%;">
+<img src="img/Filter/Filter_1.png" alt="workload" style="width:80%;">
 </p>
 
 8分木の領域分割の座標値は下図に示すとおり、親となる直方体の頂点座標に対して、各軸の最小値と最大値および最小値と最大値の和を2で割ることによる中点で求めることができる。
 各軸方向の座標を各軸の中点との大小関係を比較することにより、ある点がどの領域(子の直方体)内の点となるかが判断可能となる。
 
 <p align="center">
-<img src="./Filter/Filter_2.png" alt="workload" style="width:80%;">
+<img src="img/Filter/Filter_2.png" alt="workload" style="width:80%;">
 </p>
 
 ## 起動方法
@@ -67,7 +67,7 @@ SPLIT形式では全てのステップ・サブボリューム毎に独立なフ
 ファイル形式の詳細を以下で説明する。
 
 <p align="center">
-<img src="./Filter/Filter_3.png" alt="workload" style="width:80%;">
+<img src="img/Filter/Filter_3.png" alt="workload" style="width:80%;">
 </p>
 
 ### 入力データ形式
@@ -94,7 +94,7 @@ AVSUCDデータはdata形式のみで、geom形式、data_geom形式は未対応
 サブボリューム分割前のモデル全体の錠法を1つのファイルにまとめて出力する。
 
 <p align="left">
-<img src="./Filter/Filter_8.svg" alt="workload" width="190">
+<img src="img/Filter/Filter_8.svg" alt="workload" width="190">
 </p>
 
 ※1. 要素タイプの定義は[こちら](#要素タイプの混在した非構造格子の実行)を参照。  
@@ -165,17 +165,17 @@ kvsmlファイルおよび成分ファイルは、サブボリューム単位、
 
 #### 要素構成ファイル仕様
 <p align="left">
-<img src="./Filter/Filter_9.svg" alt="workload" width="190">
+<img src="img/Filter/Filter_9.svg" alt="workload" width="190">
 </p>
 
 #### ノード座標ファイル仕様
 <p align="left">
-<img src="./Filter/Filter_10.svg" alt="workload" width="190">
+<img src="img/Filter/Filter_10.svg" alt="workload" width="190">
 </p>
 
 #### 成分ファイルの仕様
 <p align="left">
-<img src="./Filter/Filter_11.svg" alt="workload" width="190">
+<img src="img/Filter/Filter_11.svg" alt="workload" width="190">
 </p>
 
 ### サブボリュームファイル形式
@@ -192,12 +192,12 @@ prefix_YYYYYYY_ZZZZZZZ.dat …… (バイナリ形式)
 #### ファイル仕様
 サブボリュームが一つの場合
 <p align="left">
-<img src="./Filter/Filter_12.svg" alt="workload" width="500">
+<img src="img/Filter/Filter_12.svg" alt="workload" width="500">
 </p>
 
 サブボリュームが複数の場合
 <p align="left">
-<img src="./Filter/Filter_13.svg" alt="workload" width="500">
+<img src="img/Filter/Filter_13.svg" alt="workload" width="500">
 </p>
 
 ### ステップ集約ファイル形式
@@ -216,17 +216,17 @@ prefix_YYYYYYY_ZZZZZZZ.dat …… (バイナリ形式)
 
 #### 要素構成ファイル仕様
 <p align="left">
-<img src="./Filter/Filter_14.svg" alt="workload" width="500">
+<img src="img/Filter/Filter_14.svg" alt="workload" width="500">
 </p>
 
 #### ノード座標ファイル仕様
 <p align="left">
-<img src="./Filter/Filter_15.svg" alt="workload" width="500">
+<img src="img/Filter/Filter_15.svg" alt="workload" width="500">
 </p>
 
 #### 成分ファイル仕様
 <p align="left">
-<img src="./Filter/Filter_16.svg" alt="workload" width="500">
+<img src="img/Filter/Filter_16.svg" alt="workload" width="500">
 </p>
 
 ## パラメータファイル
