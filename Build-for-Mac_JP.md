@@ -183,4 +183,36 @@ export VTK_INCLUDE_PATH=/usr/local/include/vtk-n.n
     ![Local Image](img/Build%20for%20Mac/Build%20for%20Mac_7.png "workload")
 
 ## KVSMLコンバータのビルド
-未整備
+### 依存ライブラリのインストール
+
+本稿ではKVS及びVTKは事前にインストールされているものとする。<br>
+インストール方法は各ライブラリリポジトリを参考にする。
+
+-   [CCSEPBVR/KVS](https://github.com/CCSEPBVR/KVS)
+-   [VTK 9.2以降](https://gitlab.kitware.com/vtk/vtk)
+
+特に動的ライブラリを生成した場合、パスを通すか今後のビルド時に動的ライブラリをバイナリと同一のディレクトリにコピーする。
+
+### 設定ファイルの変更
+
+CS-IS-PBVR/kvsml_converter/Makefile.defを編集する。<br>
+特に以下変数を編集する。
+
+-   `KVS_INCLUDE_PATH` または `KVS_INCLUDE_OPTION` KVSのインストール先includeディレクトリ
+-   `KVS_LIBRARY_PATH` または `KVS_LIBRARY_OPTION` KVSのインストール先libディレクトリ
+-   `VTK_INCLUDE_PATH` または `VTK_INCLUDE_OPTION` VTKのインストール先includeディレクトリ<br>
+インクルードが例えば `vtk-9.2/vtkSmartPointer.h` ではなく `vtkSmartPointer.h` となるよう指定する
+-   `VTK_LIBRARY_PATH` または  `VTK_LIBRARY_PATH` VTKのインストール先libディレクトリ
+-   `CVT_ENABLE_MPI` MPI を有効化
+
+### ビルド
+
+CS-IS-PBVR/kvsml_converterで `make` を実行する。
+
+### インストール
+
+ビルド成功後、 `make install` を実行する。
+
+### 関数マニュアルのビルド
+
+もしDoxygenをインストールしている場合、 `doxygen` コマンドなどによりHTML形式とLatex形式のマニュアルを生成することができる。
