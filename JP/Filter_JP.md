@@ -1,22 +1,6 @@
 # フィルタプログラム
-フィルタプログラムはストレージ上の一ヶ所にまとめられた時系列ボリュームデータを、PBVRサーバ並列処理を目的として分割可視化用のサブボリュームデータを生成するプログラムであり、PBVRとは独立な前処理プログラムである。
-データ分割には8分木構造モデルを適用し、構造格子および非構造格子データに対し、任意の8分木領域で分割を行う、PBVRサーバの並列処理に有効な入力となるファイル出力を行う。
-
-## 分割方式
-8分木構造の領域分割は下図に示すように直方体の各辺を2分割し、1つに直方体の8個の直方体に分割する。
-この分割を再起的に繰り返すことにより領域の細分化を行う。
-1つの直方体には8個の子となる直方体が存在し、子の直方体には1つの親となる直方体が存在することになる。
-
-<p align="center">
-<img src="img/Filter/Filter_1.png" alt="workload" style="width:80%;">
-</p>
-
-8分木の領域分割の座標値は下図に示すとおり、親となる直方体の頂点座標に対して、各軸の最小値と最大値および最小値と最大値の和を2で割ることによる中点で求めることができる。
-各軸方向の座標を各軸の中点との大小関係を比較することにより、ある点がどの領域(子の直方体)内の点となるかが判断可能となる。
-
-<p align="center">
-<img src="img/Filter/Filter_2.png" alt="workload" style="width:80%;">
-</p>
+フィルタプログラムは粒子生成の並列処理を目的としてストレージ上のボリュームデータを領域分割するプログラムであり、PBVRとは独立な前処理プログラムである。
+領域分割モデルには8分木を採用し、フィルタ処理後に分割されたサブボリュームデータをファイルとして出力する。
 
 ## 起動方法
 実行コマンド(filter)直後にパラメータを記述したパラメータファイル名(任意)を指定することによりパラメータが読みとられ実行される。
@@ -90,12 +74,61 @@ AVSUCDデータはdata形式のみで、geom形式、data_geom形式は未対応
 リトルエンディアンのマシン上ではエンディアンに関して特別な処理は必要ないが、ビックエンディアンのマシンだは可視化データをリトルエンディアンで出力する、あるいはリトルエンディアンに変換した上でフィルタプログラムを実行する必要がある。
 
 ### フィルタ出力情報ファイル(.pfi)
-このファイルはバイナリ形式である。
-サブボリューム分割前のモデル全体の錠法を1つのファイルにまとめて出力する。
+フィルタプログラムは、サブボリュームファイルとそれらのメタデータを記載するpfiファイルを出力する。pfiファイルはバイナリ形式であり、下記の情報から構成されている。
 
-<p align="left">
-<img src="img/Filter/Filter_8.svg" alt="workload" width="190">
-</p>
+- 全ノード数 (int)
+- 全要素数 (int)
+- 要素タイプ (int)※1
+- ファイルタイプ (int)※2
+- ファイル数 (int)※3
+- 成分数 (int)
+- 開始ステップ (int)
+- 最終ステップ (int)
+- サブボリューム数 (int)※4
+- 全体 3次元空間 X 軸最小値 (float)
+- 全体 3次元空間 Y 軸最小値 (float)
+- 全体 3次元空間 Z 軸最小値 (float)
+- 全体 3次元空間 X 軸最大値 (float)
+- 全体 3次元空間 Y 軸最大値 (float)
+- 全体 3次元空間 Z 軸最大値 (float)
+- サブボリューム 1 ノード数 (int)
+- サブボリューム 2 ノード数 (int)
+- サブボリューム 3 ノード数 (int)
+- サブボリューム n ノード数 (int)
+- サブボリューム 1 要素数 (int)
+- サブボリューム 2 要素数 (int)
+- サブボリューム 3 要素数 (int)
+- サブボリューム n 要素数 (int)
+- サブボリューム 1 X 軸最小値 (float)
+- サブボリューム 1 Y 軸最小値 (float)
+- サブボリューム 1 Z 軸最小値 (float)
+- サブボリューム 1 X 軸最大値 (float)
+- サブボリューム 1 Y 軸最大値 (float)
+- サブボリューム 1 Z 軸最大値 (float)
+- サブボリューム 2 X 軸最小値 (float)
+- サブボリューム 2 Y 軸最小値 (float)
+- サブボリューム 2 Z 軸最小値 (float)
+- サブボリューム 2 X 軸最大値 (float)
+- サブボリューム 2 Y 軸最大値 (float)
+- サブボリューム 2 Z 軸最大値 (float)
+- サブボリューム n X 軸最小値 (float)
+- サブボリューム n Y 軸最小値 (float)
+- サブボリューム n Z 軸最小値 (float)
+- サブボリューム n X 軸最大値 (float)
+- サブボリューム n Y 軸最大値 (float)
+- サブボリューム n Z 軸最大値 (float)
+- ステップ 1 成分 1 最小値
+- ステップ 1 成分 1 最大値
+- ステップ 1 成分 2 最小値
+- ステップ 1 成分 2 最大値
+- ステップ 1 成分 N 最小値
+- ステップ 1 成分 N 最大値
+- ステップ m 成分 1 最小値
+- ステップ m 成分 1 最大値
+- ステップ m 成分 2 最小値
+- ステップ m 成分 2 最大値
+- ステップ m 成分 N 最小値
+- ステップ m 成分 N 最大値
 
 ※1. 要素タイプの定義は[こちら](#要素タイプの混在した非構造格子の実行)を参照。  
 ※2. ファイルタイプは以下の3つの形式。
@@ -117,8 +150,9 @@ AVSUCDデータはdata形式のみで、geom形式、data_geom形式は未対応
 * n_layer=7 : 2,097,152個
 
 ### SPLITファイル形式
-要素構成ファイルおよびノード座標ファイルはサブボリューム単位に分割される。
-kvsmlファイルおよび成分ファイルは、サブボリューム単位、ステップ単位に分割される。
+本フィルタプログラムにおいて、時系列ボリュームデータのメッシュは時間変化せず、物理値だけが時間変化することを前提としている。
+そのため、メッシュに関する情報を格納する接続情報（四面体や六面体等のセルを構成する頂点インデックスの接続情報）ファイルおよび頂点座標ファイルはサブボリューム単位に分割される。
+一方、時間変化する物理値に関するkvsmlファイルおよび成分ファイルは、サブボリューム単位、ステップ単位に分割される。
 全ファイル数は、
 
 ```
@@ -131,7 +165,7 @@ kvsmlファイルおよび成分ファイルは、サブボリューム単位、
 | ファイル名                            | 説明                               |
 |---------------------------------------|------------------------------------|
 | prefix_XXXXX_YYYYYYY_ZZZZZZZ.kvsml    | kvsmlファイル（アスキー形式）       |
-| prefix_YYYYYYY_ZZZZZZZ_connect.dat    | 要素構成ファイル（バイナリ形式）   |
+| prefix_YYYYYYY_ZZZZZZZ_connect.dat    | 接続情報ファイル（バイナリ形式）   |
 | prefix_YYYYYYY_ZZZZZZZ_coord.dat      | ノード座標ファイル（バイナリ形式） |
 | prefix_XXXXX_YYYYYYY_ZZZZZZZ_value.dat| 成分ファイル（バイナリ形式）       |
 
@@ -139,44 +173,6 @@ kvsmlファイルおよび成分ファイルは、サブボリューム単位、
 * YYYYYYY : サブボリューム数(7桁数値)
 * ZZZZZZZ : 全ボリューム数(5桁数値)
 
-#### kvsmlファイル仕様
-```
-<?xml version="1.0" ?>
-<KVSML>
-    <Object type="UnstructuredVolumeObject">
-        <UnstructuredVolumeObject cell_type="要素タイプ">
-            <Node nnodes="サブボリューム内ノード数">
-              <Value veclen="成分数">
-                <DataArray type="float" file="prefix_XXXXX_YYYYYYY_ZZZZZZZ_value.dat" format="binary" />
-              </Value>
-              <Coord>
-                 <DataArray type="float" file=" prefix_YYYYYYY_ZZZZZZZ_coord.dat" format="binary" />
-              </Coord>
-            </Node>
-            <Cell ncells="サブボリューム内要素数">
-              <Connection>
-                 <DataArray type="uint"  file=" prefix_YYYYYYY_ZZZZZZZ_connect.dat" format="binary" />
-              </Connection>
-            </Cell>
-        </UnstructuredVolumeObject>
-    </Object>
-</KVSML>
-```
-
-#### 要素構成ファイル仕様
-<p align="left">
-<img src="img/Filter/Filter_9.svg" alt="workload" width="190">
-</p>
-
-#### ノード座標ファイル仕様
-<p align="left">
-<img src="img/Filter/Filter_10.svg" alt="workload" width="190">
-</p>
-
-#### 成分ファイルの仕様
-<p align="left">
-<img src="img/Filter/Filter_11.svg" alt="workload" width="190">
-</p>
 
 ### サブボリュームファイル形式
 要素構成、ノード座標および全ステップの成分が、サブボリューム単位に分割される。
@@ -189,16 +185,6 @@ prefix_YYYYYYY_ZZZZZZZ.dat …… (バイナリ形式)
 * ファイル番号(7桁数値)
 * 全ファイル総数(7桁数値)
 
-#### ファイル仕様
-サブボリュームが一つの場合
-<p align="left">
-<img src="img/Filter/Filter_12.svg" alt="workload" width="500">
-</p>
-
-サブボリュームが複数の場合
-<p align="left">
-<img src="img/Filter/Filter_13.svg" alt="workload" width="500">
-</p>
 
 ### ステップ集約ファイル形式
 要素構成ファイルおよびノード座標ファイルは、それぞれ1つのファイルとなり(全サブボリュームの錠法を1つのファイルに集約)、成分ファイルはステップ単位に分割される。
@@ -213,21 +199,6 @@ prefix_YYYYYYY_ZZZZZZZ.dat …… (バイナリ形式)
 
 * prefix : 接頭辞
 * XXXXX : ステップ数(5桁数値)
-
-#### 要素構成ファイル仕様
-<p align="left">
-<img src="img/Filter/Filter_14.svg" alt="workload" width="500">
-</p>
-
-#### ノード座標ファイル仕様
-<p align="left">
-<img src="img/Filter/Filter_15.svg" alt="workload" width="500">
-</p>
-
-#### 成分ファイル仕様
-<p align="left">
-<img src="img/Filter/Filter_16.svg" alt="workload" width="500">
-</p>
 
 ## パラメータファイル
 パラメータファイルは(AVSFLD/UCD、PLOT3D、STL用)フィルタ、および、VTK用フィルタで共通に使用されるアスキー形式のファイルである。
