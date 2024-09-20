@@ -13,7 +13,7 @@ In IS-PBVR, the particle generation process coupled to the simulation outputs a 
 In addition, the in-situ control program outputs the visualization parameters specified by the user to a file to the storage, and the particle generation process checks them at the timing of the time step update of the simulation, enabling interactive data search.
 In CS/IS-PBVR, the GUI on the user PC is built with a common program.
 
-! [Local Image] (img/Introduction/Introduction_1.png "workload")
+! [Local Image](img/Introduction/Introduction_1.png "workload")
 
 ## CS-PBVR Supported Data Formats
 The CS-PBVR consists of a server program that converts volume data into particles for visualization and a client program that displays images.
@@ -28,7 +28,7 @@ And the KVSML converter to support a variety of data formats can convert the fol
 * AVS（ASCII、binary）
 * STL(ASCII、binary)
 
-! [Local Image] (img/Introduction/Introduction_2.png "workload")
+! [Local Image](img/Introduction/Introduction_2.png "workload")
 
 In addition, in order to process large-scale data on storage in parallel, there is a filter program for spatially dividing volume data and outputting it as KVSML format.
 
