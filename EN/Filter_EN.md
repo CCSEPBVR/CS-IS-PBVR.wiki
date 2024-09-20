@@ -80,7 +80,7 @@ The input data that can be processed by the filter program is as follows.
 
 ※1. For more information on the AVS data format, please visit the [Website](http://www.cybernet.co.jp/avs/products/avsexpress/dataformat.html). 
 AVSUCD data supports only the data format and does not support the geom or data_geom formats.
-[Element Type](#Running Unstructured Grids with Mixed Element Types) supports 2D and 3D elements, and mixed elements can also be used.  
+[Element Type](#running-unstructured-grids-with-mixed-element-types) supports 2D and 3D elements, and mixed elements can also be used.
 ※2. For details on the STL data format, refer to [Web site](https://en.wikipedia.org/wiki/STL_ (file_format)).  
 ※3. For details on the PLOT3D data format, refer to the [Website](http://ntrs.nasa.gov/archive/nasa/casi.ntrs.nasa.gov/19900013774.pdf), etc.
 ※4. For details on the VTK data format, refer to the [Website](http://www.vtk.org/), etc. VTK Structured Points, VTK Structured Grid, VTK Rectilinear Grid, VTK Unstructured Grid, and VTK Polygon Data are available.
