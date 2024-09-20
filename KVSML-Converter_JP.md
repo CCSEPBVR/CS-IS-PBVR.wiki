@@ -1,0 +1,224 @@
+# はじめに
+
+## 概要
+
+各種ファイルをKVSML形式へ変換し、遠隔可視化ソフトウェア PBVR (Particle Based Volume Rendering)及びKVSツールで表示するためのライブラリです.<br>
+このライブラリはまた, PBVRで表示するためのPFI及びPFLファイル出力も行うことができます.
+
+## 必要環境
+
+-   C++17に対応したC++コンパイラ
+-   GNU Make (ただしCygwinは除く)またはVisual Studio nmake
+-   [CCSEPBVR/KVS](https://github.com/CCSEPBVR/KVS)
+-   [VTK 9.2以降](https://gitlab.kitware.com/vtk/vtk)
+
+## 推奨環境
+
+-  OpenMPI または MS MPI
+-  Doxygen
+
+## 実行方法
+
+事前に各種動的ライブラリへのパスは通しているか, DLL を bin 以下などにコピーしてください.<br>
+インストール先の bin ディレクトリ以下のバイナリに対し, 以下実行します.
+
+```bash
+kvsml-converter <入力ファイル>
+```
+
+MPI を有効化してビルドしたならば, OpenMPI の場合以下実行してください.
+
+```bash
+mpirun -np <並列数> kvsml-converter-mpi <設定ファイル>
+```
+
+## 設定ファイル概要
+
+設定ファイルの例を以下示します.
+
+```xml
+<kvsmlConverter version="0">
+  <target>
+    <input>
+      <single>
+        ../Example/Input/periodicPiece.vtu
+      </single>
+    </input>
+  </target>
+  <target>
+    <input meshDeformation="0">
+      <serial>
+        <directoryPath>
+          ../Example/Input/Hex
+        </directoryPath>
+        <prefix>hex</prefix>
+        <extension>vtu</extension>
+      </serial>
+    </input>
+    <output>
+      <directoryPath>
+        /tmp/hex
+      </directoryPath>
+      <prefix>
+        output
+      </prefix>
+    </output>
+  </target>
+  <target>
+    <input>
+      <distributed stepId="0" lastStepId="1">
+        <directoryPath>
+          ../Example/Input/Pvtu/example_0
+        </directoryPath>
+        <wildcard>example*.vtu</wildcard>
+      </distributed>
+      <distributed stepId="1" lastStepId="1">
+        <directoryPath>
+          ../Example/Input/Pvtu/example_1
+        </directoryPath>
+        <wildcard>example*.vtu</wildcard>
+      </distributed>
+    </input>
+    <output>
+      <directoryPath>
+        /tmp/pvtu
+      </directoryPath>
+      <prefix>
+        output
+      </prefix>
+    </output>
+  </target>
+</kvsmlConverter>
+```
+
+kvsmlConterter 要素の version 属性は**必ず指定してください**.<br>
+kvsmlConterter/target 要素はファイルのまとまりです.<br>
+kvsmlConterter/target/input 要素は入力ファイルを設定します.<br>
+以下子要素を設定します.
+
+- kvsmlConterter/target/input/single 要素は単一ファイルを設定します.
+- kvsmlConterter/target/input/serial 要素は単一領域の時刻歴ファイルを設定します.
+- kvsmlConterter/target/input/distributed 要素は複数領域の 1 ファイル, または時刻歴ファイルを設定します.
+- kvsmlConterter/target/input/\*/directoryPath 要素は入力ファイルディレクトリです.
+- kvsmlConterter/target/input/\*/wildcard 要素は入力ファイルのファイルパターンです. 後述の prefix, extension 要素より優先されます.
+- kvsmlConterter/target/input/\*/prefix 要素は入力ファイルプレフィックスです. 未指定が可能です.
+- kvsmlConterter/target/input/\*/extension 要素は入力ファイルのドットなし拡張子です. 未指定が可能です.
+
+また, kvsmlConterter/target/input 要素の子要素に以下属性を設定可能です.
+
+| `single`, `serial`と`distribution`属性 | 概要                                           |
+| -------------------------------------- | ---------------------------------------------- |
+| `stepId`                               | ステップ番号. 0 始まり. `distibuted`要素に必須 |
+| `lastStepId`                           | 最終ステップ番号. `distibuted`要素に必須       |
+| `gridType`                             | `Structured` か `unstructured`                 |
+| `binary`                               | 1 のとき, EnsightGold バイナリ形式             |
+| `q`                                    | Plot3D Q ファイルパス                          |
+| `f`                                    | Plot3D F ファイルパス                          |
+
+ファイルフォーマットごとに, 以下属性を設定する必要があります.
+
+| ファイルフォーマット | 指定すべき属性       |
+| -------------------- | -------------------- |
+| \*.vtk               | `gridType`           |
+| \*.vtm               | `gridType`           |
+| \*.case              | `binary`             |
+| \*.xyz               | `q`, `f`, `gridType` |
+
+kvsmlConterter/target/output 要素は出力を設定します.<br>
+未指定も可能です.
+
+- kvsmlConterter/target/output/directoryPath 要素は出力ディレクトリを設定します. 未指定の場合, 入力と同じディレクトリに出力されます.
+- kvsmlConterter/target/output/prefix 要素は出力ファイルプレフィックスを設定します. 未指定の場合, 適当に設定されるため, 意図しない結果になる場合があります.
+
+## 設定ファイル例
+
+以下 Example/Input 以下に格納されています.
+
+| ファイル名        | 概要                                                |
+| ----------------- | --------------------------------------------------- |
+| convert\*.xml     | kvsml-converter, kvsml-converter-mpi の入力ファイル |
+| merge-config0.xml | マルチブロックデータのマージ設定ファイル例          |
+
+## サンプルコードの簡易実行
+
+ビルド成功後, Example/Release, またはインストール先/binにkvsml-exampleというバイナリが生成されます.<br>
+このバイナリはExample/Input以下の特定のファイルを入力とし, Example以下のサンプルコード例を実行するものです.<br>
+ここではもっとも単純なvtu2kvsmlを以下実行します.
+
+```bash
+<パス>/kvsml-example vtu2kvsml <Example/Inputへのパス> <出力先>
+```
+
+もし, kvsml-exampleのルートディレクトリがカレントディレクトリであるならば, 以下コマンドとなります.
+
+```bash
+# 出力先を./fire_ug
+Example/Release/kvsml-example vtu2kvsml ./Example/Input ./fire_ug
+```
+
+実行すると, 以下ファイルが作成されます.
+
+-   KVSMLファイル一式
+    -   fire_ug_2_00000_0000001_0000001.kvsml
+    -   fire_ug_2_00000_0000001_0000001_coord.dat
+    -   fire_ug_2_00000_0000001_0000001_connect.dat
+    -   fire_ug_2_00000_0000001_0000001_value.dat
+-   fire_ug.pfi
+-   fire_ug.pfl
+
+## サンプル一覧
+
+以下 Example 以下に格納されています.
+
+| ファイル名         | 関数名                 | 概要                                                                   |
+| ------------------ | ---------------------- | ---------------------------------------------------------------------- |
+| AVSExample.cpp     | AvsUcd2Kvsml           | AVS UCD ファイルの読み込み                                             |
+| CgnsExample.cpp    | Cgns2Kvsml             | CGNS ファイルの読み込み (kvsml-converter より実行不可)                 |
+| EnSightExample.cpp | Case2Kvsml             | EnSight Gold バイナリファイルの読み込み (kvsml-converter より実行不可) |
+| Plot3dExample.cpp  | Plot3d2Kvsml           | PLOT3D ファイルの読み込み                                              |
+| PvtsExample.cpp    | Pvts2Kvsml             | PVTS 形式ファイル読み込み                                              |
+| PvtuExample.cpp    | Pvtu2Kvsml             | 単一 PVTU 形式ファイル読み込み                                         |
+| PvtuExample.cpp    | SeriesPvtu2Kvsml       | 時系列 PVTU 形式ファイル分散読み込み                                   |
+| PvtuExample.cpp    | SeriesPvtu2KvsmlWhole  | 時系列 PVTU 形式ファイル一括読み込み                                   |
+| StlExample.cpp     | Stl2Stl                | STL 読み込み                                                           |
+| StlExample.cpp     | Stl2Kvsml              | STL 読み込み                                                           |
+| VtiExample.cpp     | StructuredPoints2Kvsml | StructuredPoints 形式(レガシー VTK 形式)読み込み                       |
+| VtiExample.cpp     | Vti2Kvsml              | 単一 VTI 形式ファイル読み込み                                          |
+| VtiExample.cpp     | SeriesVti2Kvsml        | 時系列 VTI 形式ファイル読み込み                                        |
+| VtmExample.cpp     | AccessToVtm            | VTK MultiBlock データアクセス例                                        |
+| VtmExample.cpp     | SeriesVtm2Kvsml        | 非構造格子のみの VTK MultiBlock 読み込み                               |
+| VtpExample.cpp     | Vtp2Kvsml              | VTP 形式ファイル読み込み                                               |
+| VtrExample.cpp     | Vtr2Kvsml              | VTR 形式ファイル読み込み                                               |
+| VtsExample.cpp     | Vts2Kvsml              | VTS 形式ファイル読み込み                                               |
+| VtuExample.cpp     | Vtu2Kvsml              | VTU 形式ファイル読み込み                                               |
+| VtuExample.cpp     | SeriesVtu2Kvsml        | 時系列 VTU 形式ファイル読み込み                                        |
+| VtuExample.cpp     | PointVtu2Kvsml         | 節点のみの VTU 形式ファイル読み込み                                    |
+| VtuExample.cpp     | LineVtu2Kvsml          | 線分のみの VTU 形式ファイル読み込み                                    |
+| VtuExample.cpp     | TriangleVtu2Kvsml      | 三角要素のみの VTU 形式ファイル読み込み                                |
+
+## 入力例一覧
+
+以下 Example/Input 以下に格納されています.
+
+| ディレクトリ名         | 概要                                                                                       |
+| ---------------------- | ------------------------------------------------------------------------------------------ |
+| Hex                    | 時系列六面体非構造格子                                                                     |
+| MultiBlock             | 複数のデータ型を格納したマルチブロック                                                     |
+| pbvr_sample_data       | [CCSEPBVR/pbvr_sample_data](https://github.com/CCSEPBVR/pbvr_sample_data) (外部リポジトリ) |
+| Polygon                | ポリゴンデータ                                                                             |
+| Pvts                   | 分散構造格子                                                                               |
+| Pvtu                   | 時系列分散混合要素非構造格子                                                               |
+| Tetra                  | 時系列四面体非構造格子                                                                     |
+| TetraAndHex            | 時系列四面体と六面体混合非構造格子                                                         |
+| Triangle               | 三角要素非構造格子                                                                         |
+| UnstructuredMultiBlock | 時系列混合要素非構造格子マルチブロック                                                     |
+| Vertex                 | 節点要素非構造格子                                                                         |
+| Vti                    | 時系列構造格子                                                                             |
+| VTKExamples            | [Kitware/vtk-examples](https://gitlab.kitware.com/vtk/vtk-examples) (外部リポジトリ)           |
+
+## リンク
+
+-   [遠隔可視化ソフトウェア：PBVR (Particle Based Volume Rendering)](https://ccse.jaea.go.jp/software/PBVR/)
+-   [naohisas/KVS: Kyoto Visualization System - GitHub](https://github.com/naohisas/KVS)
+-   [CCSEPBVR/KVS](https://github.com/CCSEPBVR/KVS)
+
