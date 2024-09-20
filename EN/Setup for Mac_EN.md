@@ -9,7 +9,7 @@ xcode-select --install
 
 Download and install Xcode from the App Store.
 
-! [Local Image] (img/Setup%20for%20Mac/Setup%20for%20Mac_1.png "workload")
+![Local Image](img/Setup%20for%20Mac/Setup%20for%20Mac_1.png "workload")
 
 ## Install libomp (optional)
 libomp is required to build parallelized filter and server programs. The procedure for installing libomp using homebrew is shown.
@@ -51,7 +51,7 @@ Select the directory where you want to install Qt, check Custom Install, and che
 * Developer and Designer Tools > CMake 
 * Developer and Designer Tools > Ninja 1.12.0
 
-! [Local Image] (img/Setup%20for%20Mac/Setup%20for%20Mac_2.png "workload")
+![Local Image](img/Setup%20for%20Mac/Setup%20for%20Mac_2.png "workload")
 
 After selecting the component, proceed with the permission permission and shortcut registration settings to start the installation.
 When the installation is complete, add the following command to "~/.zshrc". 
