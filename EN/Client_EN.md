@@ -4,7 +4,7 @@ In Kurasaba mode, particle data transmitted as a result of server visualization 
 Further, the visualization parameters when the server performs volume rendering are entered and sent to the server.
 Data is sent and received between the client and the server by socket communication using an arbitrary port number.
 In standalone mode, the particle data file output by the server in batch mode is read and displayed.
-The method of starting the server is described in [Server](./Server), and the socket communication method between the remote PC and the user PC is described in [Tutorial](./tutorial). 
+The method of starting the server is described in [Server](./Server_EN), and the socket communication method between the remote PC and the user PC is described in [Tutorial](./Tutorial_EN). 
 
 ## Client Program GUI
 After startup, the client program not only displays the visualization results, but also provides a GUI that can interactively control the visualization parameters.

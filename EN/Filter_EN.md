@@ -97,7 +97,7 @@ The locking of the entire model before subvolume division is output in a single 
 <img src="img/Filter/Filter_8.svg" alt="workload" width="190">
 </p>
 
-*1. For the definition of element types, see [here](#Running Unstructured Grids with Mixed Element Types).  
+*1. For the definition of element types, see [here](#running-unstructured-grids-with-mixed-element-types).  
 *2. The file types are in the following three formats. 
 
 * 0 : SPLIT format
