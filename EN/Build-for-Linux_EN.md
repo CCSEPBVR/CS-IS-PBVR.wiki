@@ -155,9 +155,9 @@ The compiler used for the build is controlled by editing pbvr.conf according to 
 | Makefile_machine_fugaku_trad        | Fugaku (ARM) trad mode compilation settings |
 | Makefile_machine_s86_mpi_omp        | Mechanism Compilation settings for SGI8600 (Intel Xeon Gold) |
 
-Edit pbvr.conf under the 1. CS-IS-PBVR/IS_DaemonAndSampler/ directory according to the functions to be used in each environment.
+1. Edit pbvr.conf under the 1. CS-IS-PBVR/IS_DaemonAndSampler/ directory according to the functions to be used in each environment.
 
-Build under the 1. CS-IS-PBVR/IS_DaemonAndSampler/ directory with the following command.
+1. Build under the 1. CS-IS-PBVR/IS_DaemonAndSampler/ directory with the following command.
     ```
     make -j 16
     ```
