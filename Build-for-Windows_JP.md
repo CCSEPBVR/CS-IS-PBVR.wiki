@@ -216,7 +216,7 @@ c:¥>cd <BASE_DIR>¥lib¥KVS
     ![Local Image](img/Build%20for%20Windows/Build%20for%20Windows_12.png "workload")
     
 ## KVSMLコンバータのビルド
-* 依存ライブラリのインストール
+### 依存ライブラリのインストール
 
 本稿ではKVS及びVTKは事前にインストールされているものとします.
 インストール方法は各ライブラリリポジトリを参考にしてください.
@@ -226,7 +226,7 @@ c:¥>cd <BASE_DIR>¥lib¥KVS
 
 特に, 動的ライブラリを生成した場合, パスを通すか, 今後のビルド時に動的ライブラリをバイナリと同一のディレクトリにコピーしてください.
 
-* 設定ファイルの変更
+### 設定ファイルの変更
 
 GNU Makeならば _Makefile.def_ , Visual Studio nmakeならば _Makefile.vs.def_ を編集してください.
 特に, 以下変数を編集してください.
@@ -237,15 +237,15 @@ GNU Makeならば _Makefile.def_ , Visual Studio nmakeならば _Makefile.vs.def
 -   `VTK_LIBRARY_PATH`, または  `VTK_LIBRARY_PATH`. VTKのインストール先libディレクトリ.
 -   `CVT_ENABLE_MPI`. MPI を有効化.
 
-* ビルド
+### ビルド
 
 GNU Makeの場合, `make`, Visual Studio nmakeの場合, `nmake /A` を実行してください.
 
-* インストール
+### インストール
 
 ビルド成功後, GNU Makeの場合, `make install`, Visual Studio nmakeの場合, `nmake install` を実行してください.
 
-* 関数マニュアルのビルド
+### 関数マニュアルのビルド
 
 もしDoxygenをインストールしている場合, `doxygen` コマンドなどによりHTML形式とLatex形式のマニュアルを生成することができます.
 
