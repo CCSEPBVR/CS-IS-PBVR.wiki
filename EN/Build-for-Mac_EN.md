@@ -110,7 +110,7 @@ Here, enter the version of VTK to be used in n.n, and rewrite PATH according to 
 The client program is built using the visualization library [KVS](https://github.com/naohisas/KVS) and the integrated development environment Qt Creator. 
 
 ## Configuring and Building KVS
-This client is built using [original version of KVS] (https://github.com/TO0603/KVS), which is an improved version of the original KVS.  
+This client is built using [original version of KVS](https://github.com/TO0603/KVS), which is an improved version of the original KVS.  
 
 * KVS library installation  
     Execute the following command from the terminal to clone the KVS library for QTPBVR.

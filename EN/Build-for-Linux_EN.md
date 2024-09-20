@@ -179,7 +179,7 @@ The compiler used for the build is controlled by editing pbvr.conf according to 
 The client program is built using the visualization library [KVS](https://github.com/naohisas/KVS) and the integrated development environment Qt Creator. 
 
 ## Configuring and Building KVS
-This client is built using [original version of KVS] (https://github.com/TO0603/KVS), which is an improved version of the original KVS.  
+This client is built using [original version of KVS](https://github.com/TO0603/KVS), which is an improved version of the original KVS.  
 KVS uses OpenGL as the rendering platform.
 GLUT is required to display the visualization results in the window.
 It is also necessary to install GLEW to reduce the environmental dependency of using OpenGL extensions. 

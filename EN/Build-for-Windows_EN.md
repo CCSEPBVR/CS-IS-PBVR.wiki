@@ -107,10 +107,10 @@ Here, enter the version of VTK to be used in n.n, and rewrite the path according
 ## Building the Client
 This client program is built using the improved [proprietary version of KVS](https://github.com/TO0603/KVS) instead of the original KVS.
 * Installing GLUT  
-    Download 'freeglut-MSVC-3.0.0-2.mp.zip' from the freeglut [website] (https://www.transmissionzero.co.uk/software/freeglut-devel/) and unzip it. After extraction, arrange it according to the following directory structure.
+    Download 'freeglut-MSVC-3.0.0-2.mp.zip' from the freeglut [Website](https://www.transmissionzero.co.uk/software/freeglut-devel/) and unzip it. After extraction, arrange it according to the following directory structure.
         
 * GLEW Placement  
-    Download 'glew-2.1.0-win32.zip' from the [Website] (https://glew.sourceforge.net) of GLEW and unzip it. After extraction, arrange it according to the following directory structure.
+    Download 'glew-2.1.0-win32.zip' from the [Website](https://glew.sourceforge.net) of GLEW and unzip it. After extraction, arrange it according to the following directory structure.
 
 ```
 <BASE_DIR>
