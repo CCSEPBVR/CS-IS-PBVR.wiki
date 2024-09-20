@@ -24,7 +24,7 @@ In the case of Windows environment, it is started by executing a command from th
 Windows> pbvr_server.exe 
 ```
 
-Refer to the socket communication method of the remote PC and the user PC in the table below, and the client startup method with reference to [Client Program] (./Client).
+Refer to the socket communication method of the remote PC and the user PC in the table below, and the client startup method with reference to [Client Program] (./Client_EN).
 | Options | Applies to | Specified value | Default | Features |
 |------------|--------|-----------------|------------|----------------------------------------------------------------------|
 | -h         | CS、B  | -               | -          | View a list of options and parameters |
@@ -42,7 +42,7 @@ Refer to the socket communication method of the remote PC and the user PC in the
 | -Be        | B      | Integer value greater than or equal to 0 | Final steps for the specified PFI files | Specify the end step of the timestep range to be processed |
 
 *1. The applicable legends are CS: Kurasaba mode and B: batch mode.  
-*2. For details of the visualization parameter file, see [Client Program](./Client).  
+*2. For details of the visualization parameter file, see [Client Program](./Client_EN).  
 *3. Specify the .pfi file generated from the filtered volume data or the [for distributed processing](#distributed-file-processing) .pfl file by absolute or relative path. Do not abbreviate the extension.  
 *4. Generate a file in the format "filename_time number_subvolume number_subvolume number_subvolume number.kvsml" with the specified file name as a prefix. 
 
