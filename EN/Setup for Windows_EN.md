@@ -10,9 +10,9 @@ Next, select Install Visual Studio 2022 and check the following components:
     * C++ ATL for latest v143 build tools (x86 and x64)
     * C++ CMake Tools for Windows
 
-! [Local Image] (img/Setup%20for%20Windows/Setup%20for%20Windows_1.png "workload")
-! [Local Image] (img/Setup%20for%20Windows/Setup%20for%20Windows_2.png "workload")
-! [Local Image] (img/Setup%20for%20Windows/Setup%20for%20Windows_3.png "workload")
+![Local Image](img/Setup%20for%20Windows/Setup%20for%20Windows_1.png "workload")
+![Local Image](img/Setup%20for%20Windows/Setup%20for%20Windows_2.png "workload")
+![Local Image](img/Setup%20for%20Windows/Setup%20for%20Windows_3.png "workload")
 
 After selecting the components, click the "Install" button at the bottom right to start the installation.
 When the installation is complete, confirm that "x64 Native Tools Prompt for VS 2022" can be launched. 
@@ -52,7 +52,7 @@ Select the directory where you want to install Qt, check Custom Install, and che
 * Developer and Designer Tools > CMake 
 * Developer and Designer Tools > Ninja 1.10.0
 
-! [Local Image] (img/Setup%20for%20Windows/Setup%20for%20Windows_4.png "workload")
+![Local Image](img/Setup%20for%20Windows/Setup%20for%20Windows_4.png "workload")
 
 After selecting the components, proceed with the permission of the license agreement and the setting of shortcut registration to start the installation.  
 After the installation is complete, set the following user environment variables.

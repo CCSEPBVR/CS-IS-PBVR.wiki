@@ -41,7 +41,7 @@ Select the directory where you want to install Qt, check Custom Install, and che
 * Developer and Designer Tools > CMake 
 * Developer and Designer Tools > Ninja 1.12.0
 
-! [Local Image] (img/Setup%20for%20Linux/Setup%20for%20Linux_1.png "workload")
+![Local Image](img/Setup%20for%20Linux/Setup%20for%20Linux_1.png "workload")
 
 After selecting the component, proceed with the permission permission and shortcut registration settings to start the installation.
 After the installation is completed, add the following command to "~/.bashrc". 
