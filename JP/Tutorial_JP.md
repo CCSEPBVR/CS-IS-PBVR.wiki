@@ -188,9 +188,100 @@ PBVRでは伝達関数設計に任意の関数を利用可能であり、この�
 * Opacity Range Min[O3] : 180
 * Opacity Range Max[O3] : 380
 
+### 伝達関数の合成
+PBVRにおける伝達関数の合成機能を説明する。
+以下の図では不透明度を座標Yで与え、Y>0の領域を透明にする伝達関数O4を定義し、伝達関数O4と先に定義した3つの伝達関数O1、O2、O3を(O1+O2)*O4+O3と合成することにより部分領域を抽出する可視化例を示している。
+伝達関数の合成にあたり、C2とC3の色は(R、G、B)＝(0、0、0)と設定し、C4の色は(R、G、B)＝(1、1、1)と設定している。
+これに上記合成式を適用すると、色の設計はC1で使用されているq1のrainbowによって定義される。
+一方、不透明度の設計はO1とO2を合成したものにO4をかけてY<0の領域を抽出し、それとO3の円筒面を合成したものが定義される。
+伝達関数による領域抽出機能は着目する等値面やボリュームレンダリングのみに適用できるので極めて自由度が高い。
+
 <p align="center">
 <img src="img/Tutorial/Tutorial_7.svg" alt="workload" style="width:50%;">
 </p>
+
+
+* Color Function Synthesizer : (C1+C2)*C4+C3
+* Opacity Function Synthesizer : (O1+O2)*O4+O3
+
+* Color Map Function  [C1] : f(q1)
+* Color Range Min     [C1] : -0.05
+* Color Range Max     [C1] : 0.05
+* Opacity Map Function[O1] : f(q1)
+* Opacity Range Min   [O1] : -0.05
+* Opacity Range Max   [O1] : 0.05
+
+* Color Map Function  [C2] : f(q1)
+* Color Range Min     [C2] : -0.05
+* Color Range Max     [C2] : 0.05
+* Opacity Map Function[O2] : f(q2)
+* Opacity Range Min   [O2] : 0.0
+* Opacity Range Max   [O2] : 1.0
+
+* Color Map Function  [C3] : f(q1)
+* Color Range Min     [C3] : -0.05
+* Color Range Max     [C3] : 0.05
+* Opacity Map Function[O3] : f(sqrt(X^2+Z^2)
+* Opacity Range Min   [O3] : 180.0
+* Opacity Range Max   [O3] : 380.0
+
+* Color Map Function  [C4] : f(q1)
+* Color Range Min     [C4] : -0.05
+* Color Range Max     [C4] : 0.05
+* Opacity Map Function[O4] : f(Y)
+* Opacity Range Min   [O4] : -109.0
+* Opacity Range Max   [O4] : 109.0
+
+<p align="center">
+<img src="img/Tutorial/Tutorial_8.svg" alt="workload" style="width:50%;">
+</p>
+
+### 粒子データの結合
+先で多次元伝達関数を用いたボリュームレンダリング表示、等値面表示、断面表示の統合例を示したが、マージパネルを用いても同様の複雑な可視化処理を実現できる。
+以下に手順を示す。
+
+#### 粒子データの保存
+粒子データの保存はマージパネルを使用して行う、以下の図に粒子データファイル名の指定例を示す。
+この場合にはプレフィックスがp1となり、以下のファイルが生成される。
+
+```
+./p1/p1_XXXXX.kvsml
+./p1/p1_XXXXX.colors.dat
+./p1/p1_XXXXX.coords.dat
+./p1/p1_XXXXX.normals.dat
+```
+
+ここで、XXXXXは時刻を示し、colors、coords、normalsはそれぞれ色、座標、法線ベクトルのデータを示す。
+粒子データファイル名を入力し、Exportボタンを押すと粒子保存が開始され、粒子データの保存処理中はExportボタンが非アクティブとなり、全時系列の粒子データを保存後に再度アクティブになる。
+※粒子保存はサーバオブジェクトの時系列が全て画面上に表示された際に終了する。
+
+<p align="center">
+<img src="img/Tutorial/Tutorial_9.svg" alt="workload" style="width:50%;">
+</p>
+
+<p align="center">
+<img src="img/Tutorial/Tutorial_10.svg" alt="workload" style="width:50%;">
+</p>
+
+#### 粒子データの読み込み
+先ほど保存した粒子データを読み込み、合成表示する例を示す。
+マージパネルから...ボタン押し保存したp1_XXXXX.kvsmlとp2_XXXXX.kvsmlファイルを選択する。
+サーバ側のDisplayのチェックボックスを外しApplyボタンを押したのち時系列を更新するとp1とp2を合成したものが表示される。
+
+<p align="center">
+<img src="img/Tutorial/Tutorial_10.svg" alt="workload" style="width:50%;">
+</p>
+
+<p align="center">
+<img src="img/Tutorial/Tutorial_11.svg" alt="workload" style="width:50%;">
+</p>
+
+<p align="center">
+<img src="img/Tutorial/Tutorial_12.svg" alt="workload" style="width:50%;">
+</p>
+
+
+
 
 
 
