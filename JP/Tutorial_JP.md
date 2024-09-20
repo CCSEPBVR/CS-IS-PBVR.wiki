@@ -256,11 +256,11 @@ PBVRにおける伝達関数の合成機能を説明する。
 ※粒子保存はサーバオブジェクトの時系列が全て画面上に表示された際に終了する。
 
 <p align="center">
-<img src="img/Tutorial/Tutorial_9.svg" alt="workload" style="width:20%;">
+<img src="img/Tutorial/Tutorial_9.svg" alt="workload" width="500"">
 </p>
 
 <p align="center">
-<img src="img/Tutorial/Tutorial_10.svg" alt="workload" style="width:20%;">
+<img src="img/Tutorial/Tutorial_10.svg" alt="workload" width="500"">
 </p>
 
 #### 粒子データの読み込み
@@ -269,15 +269,15 @@ PBVRにおける伝達関数の合成機能を説明する。
 サーバ側のDisplayのチェックボックスを外しApplyボタンを押したのち時系列を更新するとp1とp2を合成したものが表示される。
 
 <p align="center">
-<img src="img/Tutorial/Tutorial_10.svg" alt="workload" style="width:20%;">
+<img src="img/Tutorial/Tutorial_10.svg" alt="workload" width="500"">
 </p>
 
 <p align="center">
-<img src="img/Tutorial/Tutorial_11.svg" alt="workload" style="width:20%;">
+<img src="img/Tutorial/Tutorial_11.svg" alt="workload" width="500"">
 </p>
 
 <p align="center">
-<img src="img/Tutorial/Tutorial_12.svg" alt="workload" style="width:20%;">
+<img src="img/Tutorial/Tutorial_12.svg" alt="workload" width="500"">
 </p>
 
 
