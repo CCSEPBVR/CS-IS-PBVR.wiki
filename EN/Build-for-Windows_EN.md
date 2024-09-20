@@ -19,20 +19,20 @@ The structure of the CS-IS-PBVR/CS_server/ directory is as follows:
 ```
 CS-IS-PBVR
 └── CS_server
-    ├── Makefile *2 - Compile the source code under the CS_server
-    ├── pbvr.conf *2 - make configuration file
+    ├── Makefile *2     - Compile the source code under the CS_server
+    ├── pbvr.conf *2    - make configuration file
     ├── pbvr.sln
     ├── pbvr.v12.suo
- ├── Client - OpenGL version of client program (old client)
- ├── Common - Protocols, Communications, Common Libraries
- ├── Filter - Filter program
- ├── FunctionParser - Math Processing Library
- ├── KMATH - 並列乱数生成ライブラリKMATH
- ├── KVS             - 可視化ライブラリ KVS
+ ├── Client             - OpenGL version of client program (old client)
+ ├── Common             - Protocols, Communications, Common Libraries
+ ├── Filter             - Filter program
+ ├── FunctionParser     - Math Processing Library
+ ├── KMATH              - Parallel Random Number Generation Library KMATH
+ ├── KVS                - Visualization Library KVS
  ├── Script          
- ├── Server - Server program
- ├── arch - Compiler configuration file for each environment
- └── glui - GUI widget library
+ ├── Server             - Server program
+ ├── arch               - Compiler configuration file for each environment
+ └── glui               - GUI widget library
 ```
 
 *1. This KVS is not used in the client program, and this KVS is a proprietary version specialized for parallel visualization processing on the server. 

@@ -19,20 +19,20 @@ The structure of the CS-IS-PBVR/CS_server/ directory is as follows:
 ```
 CS-IS-PBVR
 └── CS_server
-    ├── Makefile - Compile the source code under the CS_server
-    ├── pbvr.conf - make configuration file
+    ├── Makefile    - Compile the source code under the CS_server
+    ├── pbvr.conf   - make configuration file
     ├── pbvr.sln
     ├── pbvr.v12.suo
- ├── Client - OpenGL version of client program (old client)
- ├── Common - Protocols, Communications, Common Libraries
- ├── Filter - Filter program
+ ├── Client         - OpenGL version of client program (old client)
+ ├── Common         - Protocols, Communications, Common Libraries
+ ├── Filter         - Filter program
  ├── FunctionParser - Math Processing Library
- ├── KMATH - 並列乱数生成ライブラリKMATH
- ├── KVS ※1          - 可視化ライブラリ KVS
+ ├── KMATH          - Parallel Random Number Generation Library KMATH
+ ├── KVS ※1         - Visualization Library KVS
  ├── Script          
- ├── Server - Server program
- ├── arch - Compiler configuration file for each environment
- └── glui - GUI widget library
+ ├── Server         - Server program
+ ├── arch           - Compiler configuration file for each environment
+ └── glui           - GUI widget library
 ```
 
 *1. This KVS is not used in the client program, and this KVS is a proprietary version specialized for parallel visualization processing on the server. 
@@ -113,31 +113,31 @@ The structure of the CS-IS-PBVR/IS_DaemonAndSampler/ directory is as follows:
 ```
 CS-IS-PBVR
 └── IS_DaemonAndSampler
-    ├── pbvr.conf - make configuration file
-    ├── Makefile - Compile the source code under the IS_DaemonAndSampler
- ├── Common - Protocols, Communications, Common Libraries
- ├── Daemon - Daemon program
- ├── Example - Sample test simulation code
- │   ├── C                               - C版
- │ │ ├── Hydrogen_AMR - Hierarchical Grid Test Program
- │ │ ├── Hydrogen_struct - Structural Grid Test Program
- │ │ ├── Hydrogen_unstruct - Unstructured Lattice Test Program
- │ │ ├── Hydrogen_unstruct_prism - Prismatic Element Unstructured Lattice Test Program
- │ │ ├── Hydrogen_unstruct_pyramid - Pyramid Element Unstructured Lattice Test Program
- │ │ ├── Hydrogen_unstruct_quadhexa - Hexahedral Secondary Element Unstructured Lattice Test Program
- │ │ ├── Hydrogen_unstruct_quadtetra - Tetrahedral Secondary Element Unstructured Lattice Test Program
- │ │ └── Hydrogen_unstruct_tetra - Tetrahedral Element Unstructured Lattice Test Program
- │ └── Fortran - Fortran版
- │ ├── Hydrogen_AMR - Structural Grid Test Program
- │ ├── Hydrogen_struct - Hierarchical Grid Test Program
- │ └── Hydrogen_unstruct - Unstructured Lattice Test Program
- ├── FunctionParser - Math Processing Library
- ├── InSituLib - 粒子生成ライブラリ
- │ ├── AMR - Particle Generation Library for Structural Grids
- │ ├── struct - Particle generation library for hierarchical lattices
- │ └── unstruct - Particle generation library for unstructured lattices
- ├── KVS                                 - 可視化ライブラリ KVS
- ├── arch - Compiler configuration file for each environment
+    ├── pbvr.conf                       - make configuration file
+    ├── Makefile                        - Compile the source code under the IS_DaemonAndSampler
+ ├── Common                             - Protocols, Communications, Common Libraries
+ ├── Daemon                             - Daemon program
+ ├── Example                            - Sample test simulation code
+ │   ├── C                              - C
+ │ │ ├── Hydrogen_AMR                   - Hierarchical Grid Test Program
+ │ │ ├── Hydrogen_struct                - Structural Grid Test Program
+ │ │ ├── Hydrogen_unstruct              - Unstructured Lattice Test Program
+ │ │ ├── Hydrogen_unstruct_prism        - Prismatic Element Unstructured Lattice Test Program
+ │ │ ├── Hydrogen_unstruct_pyramid      - Pyramid Element Unstructured Lattice Test Program
+ │ │ ├── Hydrogen_unstruct_quadhexa     - Hexahedral Secondary Element Unstructured Lattice Test Program
+ │ │ ├── Hydrogen_unstruct_quadtetra    - Tetrahedral Secondary Element Unstructured Lattice Test Program
+ │ │ └── Hydrogen_unstruct_tetra        - Tetrahedral Element Unstructured Lattice Test Program
+ │ └── Fortran                          - Fortran
+ │ ├── Hydrogen_AMR                     - Structural Grid Test Program
+ │ ├── Hydrogen_struct                  - Hierarchical Grid Test Program
+ │ └── Hydrogen_unstruct                - Unstructured Lattice Test Program
+ ├── FunctionParser                     - Math Processing Library
+ ├── InSituLib                          - Particle Generation Library
+ │ ├── AMR                              - Particle Generation Library for Structural Grids
+ │ ├── struct                           - Particle generation library for hierarchical lattices
+ │ └── unstruct                         - Particle generation library for unstructured lattices
+ ├── KVS                                - Visualization Library KVS
+ ├── arch                               - Compiler configuration file for each environment
  └── shell
 ```
 
@@ -169,9 +169,9 @@ Build under the 1. CS-IS-PBVR/IS_DaemonAndSampler/ directory with the following 
     | Common                  | libpbvrCommon.a            | Communication Library. Provides a protocol for socket communication.
     | Daemon                  | pbvr_daemon                | Daemon |
     | FuctionParser           | libpbvrFunc.a              | Formula processing library. Provides mathematical processing functions.
-    | InsituLib/struct        | libInSituPBVR.a            | 構造格子向け粒子生成ライブラリ                   |
-    | InsituLib/unstruct      | libInSituPBVR.a            | 非構造格子向け粒子生成ライブラリ                 |
-    | InsituLib/AMR           | libInSituPBVR.a            | 階層格子向け粒子生成ライブラリ                   |
+    | InsituLib/struct        | libInSituPBVR.a            | Particle Generation Library for Structured Grids                   |
+    | InsituLib/unstruct      | libInSituPBVR.a            | Particle Generation Library for Unstructured Grids                 |
+    | InsituLib/AMR           | libInSituPBVR.a            | Particle Generation Library for Hierarchical Grids                   |
 
 ## Building the Client
 The client program is built using the visualization library [KVS](https://github.com/naohisas/KVS) and the integrated development environment Qt Creator. 
@@ -283,7 +283,7 @@ In particular, if you have generated a dynamic library, you can either pass it t
 
 ### Modifying the Configuration File
 
-CS-IS-PBVR/kvsml_converter/Makefile.defを編集する。 <br>
+Edit CS-IS-PBVR/kvsml_converter/Makefile.def. <br>
 In particular, edit the following variables:
 
 - 'KVS_INCLUDE_PATH' or 'KVS_INCLUDE_OPTION' KVS installation location include directory
