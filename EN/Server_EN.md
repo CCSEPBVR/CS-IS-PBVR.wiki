@@ -43,7 +43,7 @@ Refer to the socket communication method of the remote PC and the user PC in the
 
 *1. The applicable legends are CS: Kurasaba mode and B: batch mode.  
 *2. For details of the visualization parameter file, see [Client Program](./Client).  
-*3. Specify the .pfi file generated from the filtered volume data or the [for distributed processing](#Distributed%20File%20Processing) .pfl file by absolute or relative path. Do not abbreviate the extension.  
+*3. Specify the .pfi file generated from the filtered volume data or the [for distributed processing](#distributed-file-processing) .pfl file by absolute or relative path. Do not abbreviate the extension.  
 *4. Generate a file in the format "filename_time number_subvolume number_subvolume number_subvolume number.kvsml" with the specified file name as a prefix. 
 
 ### Booting in Batch Mode
