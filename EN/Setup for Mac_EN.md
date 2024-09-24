@@ -1,6 +1,6 @@
-# Building an environment on Mac
+# Setting up for Mac environment
 ## Installing the Compiler
-To build PBVR in a Linux environment, use gcc (g++), make, and Xcode.
+To build CS/IS-PBVR in a Linux environment, use gcc (g++), make, and Xcode.
 If the compiler is not installed, execute the following command in the terminal to install it.
 
 ```

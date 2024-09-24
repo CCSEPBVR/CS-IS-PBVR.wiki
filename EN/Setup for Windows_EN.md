@@ -1,6 +1,6 @@
-# Building an environment on Windows
+# Setting up for Windows environment
 ## Installing Visual Studio
-When building PBVR in a Windows environment, Visual Studio 2022 is used.
+When building CS/IS-PBVR in Windows environment, Visual Studio 2022 is used.
 If you do not have it installed, download it from Microsoft's [Website](https://visualstudio.microsoft.com/ja/vs/community/) and launch the Visual Studio Installer. 
 Next, select Install Visual Studio 2022 and check the following components:
 

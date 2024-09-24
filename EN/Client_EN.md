@@ -1,4 +1,4 @@
-# Clients
+# Client
 The client operates in a client-server mode (hereinafter referred to as Kurasaba mode) in which the remote PC and the user PC communicate and distributes visualization, and in a stand-alone mode in which the generated particle data is displayed.
 In Kurasaba mode, particle data transmitted as a result of server visualization is received and drawn using OpenGL. 
 Further, the visualization parameters when the server performs volume rendering are entered and sent to the server.

@@ -4,13 +4,13 @@ CS/IS-PBVR is a scientific visualization application designed based on Particle-
 This application is capable of multivariate visualization and three-dimensional point cloud visualization in addition to standard visualization functions such as volume rendering and isosurfaces for 3D volume data obtained from simulations and measuring instruments.
 In addition, the framework for distributed processing of optimized PBVR is characterized by the ability to remotely visualize large-scale time-series volume data in remote locations at high speed.
 As a method of remote visualization, you can choose between client-server (CS) visualization, which visualizes volume data stored in remote storage, and in-situ (IS) visualization, which visualizes simulations simultaneously and in the same environment. 
-This application is being developed at the Systems Science Computing Center of the Japan Atomic Energy Agency. 
+This application is being developed at the Center for Computational Science and e-Systems of the Japan Atomic Energy Agency. 
 
 PBVR converts volume data into compressed visualization particles and projects them onto the screen to generate a volumetric rendered image.
-The structure of the CS/IS-PBVR framework is shown in the figure below. CS-PBVR realizes remote visualization by dividing particle generation processing and particle projection processing into a remote server and a user PC at hand, and communicating the particles for visualization.
-In addition, it is possible to interactively search for data by communicating visualization parameters such as color and opacity specified by the user.
-In IS-PBVR, the particle generation process coupled to the simulation outputs a particle file on the storage, and the in-situ control program running at the login node sends it to the user PC, enabling interactive visualization without interfering with the simulation.
-In addition, the in-situ control program outputs the visualization parameters specified by the user to a file to the storage, and the particle generation process checks them at the timing of the time step update of the simulation, enabling interactive data search.
+The structure of the CS/IS-PBVR framework is shown in the figure below. CS-PBVR realizes remote visualization by dividing particle generation processing and particle projection processing into a remote server and a user PC at hand, and communicating the particle data for visualization.
+In addition, the interactive data exploration is possible by communicating visualization parameters such as user specified color and opacity functions.
+In IS-PBVR, the particle generation process is tightly coupled to the simulation, and it outputs a particle file on the storage. The in-situ control program running at the login node sends the particle files to the user PC, enabling interactive visualization without interfering with the simulation.
+In addition, the in-situ control program outputs the user specified visualization parameters to a file to the storage, and the particle generation process checks them at the timing of the time step update of the simulation, enabling interactive data exploration.
 In CS/IS-PBVR, the GUI on the user PC is built with a common program.
 
 ![Local Image](img/Introduction/Introduction_1.png "workload")

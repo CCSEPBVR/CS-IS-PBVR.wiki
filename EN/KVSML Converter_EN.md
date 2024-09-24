@@ -1,9 +1,7 @@
 # KVSML Converter
 
 ## Overview
-
-This library is used to convert various files to KVSML format and display them with PBVR (Particle Based Volume Rendering) and KVS tools. <br>
-The library can also output PFI and PFL files for display in PBVR.
+The KVSML converter is a library that converts various file formats used as output in CFD to the KVSML format for CS-PBVR. The output files consist of the KVSML data itself and a PFI/PFL file that describes its metadata.
 
 ## Environment requirements
 
