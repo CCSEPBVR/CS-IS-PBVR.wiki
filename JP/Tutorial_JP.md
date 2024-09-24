@@ -75,6 +75,24 @@ sshポートフォワードを用いてmachineAの50000番ポートをmachineB�
     machineA $ ./QTPBVR
     ```
     
+machineBのログインノードから対話ノードinteractBに入り、sshポートフォワードを用いてmachineAの50000番をinteractBの60000に接続し、各マシンでクライアントプログラム、サーバプログラムを起動する例を示す。
+
+1. sshポートフォワード
+    ```
+    machineA $ ssh -L 50000:interactB:60000 username@machineB
+    (machineAの50000番ポートをmachineBを経由して、interactBの60000番ポートに接続)
+    ```
+    
+1. サーバ起動
+    ```
+    machineB $ pbvr_server
+    ```
+    
+1. クライアント起動
+    ```
+    machineA $ ./QTPBVR
+    ```
+    
 ## サンプルデータを用いた可視化事例
 sample_data.tar.gzに格納されているfldデータを用いた可視化処理例を以下に示す。  
 
@@ -280,11 +298,21 @@ PBVRにおける伝達関数の合成機能を説明する。
 <img src="img/Tutorial/Tutorial_12.svg" alt="workload" width="500"">
 </p>
 
+### ボリュームとポリゴンの合成表示
+サンプルデータに含まれる非構造格子データspx.impとその境界形状ポリゴンspx.stlを用いた合成表示の例を示す。
+コネクトパネルでspx.pfiのパスを指定しボリュームレンダリングを実行する。
+その後マージパネルからspx.stlの読み込みを行うことでボリュームオブジェクトと境界形状が合成される。
 
+<p align="center">
+<img src="img/Tutorial/Tutorial_13.svg" alt="workload" width="500"">
+</p>
 
+### 点群データの可視化
 
+<p align="center">
+<img src="img/Tutorial/Tutorial_14.svg" alt="workload" width="500"">
+</p>
 
-
-
-
-
+<p align="center">
+<img src="img/Tutorial/Tutorial_15.svg" alt="workload" width="500"">
+</p>
