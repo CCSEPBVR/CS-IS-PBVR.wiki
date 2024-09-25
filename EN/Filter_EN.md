@@ -1,22 +1,5 @@
 # Filter Programs
-The filter program is a program that generates subvolume data for partitioning visualization of time-series volume data collected in one place on the storage for the purpose of parallel processing on the PBVR server, and is a pre-processing program independent of PBVR. 
-An octa-tree structure model is applied to data partitioning, and a file output that is an effective input for parallel processing of PBVR server is performed by dividing structured and unstructured lattice data in an arbitrary eight-tree area.
-
-## Splitting method
-The area division of the octo-tree structure divides each side of the cuboid into two as shown in the figure below, and divides it into eight cuboids of the cuboid into one.
-By repeating this division recurringly, the region is subdivided.
-There will be eight cuboids in one cuboid, and there will be one parent cuboid in the cuboid.
-
-<p align="center">
-<img src="img/Filter/Filter_1.png" alt="workload" style="width:80%;" >
-</p>
-
-As shown in the figure below, the coordinate values of the region division of the octogenic tree can be obtained at the midpoint by dividing the minimum and maximum values of each axis and the sum of the minimum and maximum values by 2 with respect to the vertex coordinates of the parent cuboid.
-By comparing the coordinates of each axis with the midpoint of each axis, it is possible to determine which region (cuboid of the child) a point is a point in. 
-
-<p align="center">
-<img src="img/Filter/Filter_2.png" alt="workload" style="width:80%;" >
-</p>
+The filter program is designed for parallel processing of particle generation by partitioning volume data stored on storage media. It is an independent preprocessing program from PBVR. The region partitioning model employs an octree structure, and after the filtering process, the divided sub-volume data is output as files.
 
 ## How to start
 The parameter is read and executed by specifying a parameter file name (optional) describing the parameter immediately after the execution command (filter). 
@@ -90,12 +73,61 @@ The binary files handled by the filter program are unified in little-endian.
 On a little-endian machine, no special processing is required for endianness, but on a big-endian machine, it is necessary to output the visualization data in little-endian or convert it to little-endian before executing the filter program.
 
 ### Filter Output Information File (.pfi)
-This file is in binary format.
-The locking of the entire model before subvolume division is output in a single file.
+The filter program outputs a pfi file that describes the sub-volume's metadata. The pfi file is in binary format and consists of the following information.
 
-<p align="left">
-<img src="img/Filter/Filter_8.svg" alt="workload" width="190">
-</p>
+- Total number of nodes (int)
+- Total number of elements (int)
+- Element type (int) *1
+- File type (int) *2
+- Number of files (int) *3
+- Number of components (int)
+- Start step (int)
+- End step (int)
+- Number of sub-volumes (int) *4
+- Minimum value on the X-axis in the overall 3D space (float)
+- Minimum value on the Y-axis in the overall 3D space (float)
+- Minimum value on the Z-axis in the overall 3D space (float)
+- Maximum value on the X-axis in the overall 3D space (float)
+- Maximum value on the Y-axis in the overall 3D space (float)
+- Maximum value on the Z-axis in the overall 3D space (float)
+- Number of nodes in sub-volume 1 (int)
+- Number of nodes in sub-volume 2 (int)
+- Number of nodes in sub-volume 3 (int)
+- Number of nodes in sub-volume n (int)
+- Number of elements in sub-volume 1 (int)
+- Number of elements in sub-volume 2 (int)
+- Number of elements in sub-volume 3 (int)
+- Number of elements in sub-volume n (int)
+- Minimum value on the X-axis in sub-volume 1 (float)
+- Minimum value on the Y-axis in sub-volume 1 (float)
+- Minimum value on the Z-axis in sub-volume 1 (float)
+- Maximum value on the X-axis in sub-volume 1 (float)
+- Maximum value on the Y-axis in sub-volume 1 (float)
+- Maximum value on the Z-axis in sub-volume 1 (float)
+- Minimum value on the X-axis in sub-volume 2 (float)
+- Minimum value on the Y-axis in sub-volume 2 (float)
+- Minimum value on the Z-axis in sub-volume 2 (float)
+- Maximum value on the X-axis in sub-volume 2 (float)
+- Maximum value on the Y-axis in sub-volume 2 (float)
+- Maximum value on the Z-axis in sub-volume 2 (float)
+- Minimum value on the X-axis in sub-volume n (float)
+- Minimum value on the Y-axis in sub-volume n (float)
+- Minimum value on the Z-axis in sub-volume n (float)
+- Maximum value on the X-axis in sub-volume n (float)
+- Maximum value on the Y-axis in sub-volume n (float)
+- Maximum value on the Z-axis in sub-volume n (float)
+- Minimum value of component 1 at step 1
+- Maximum value of component 1 at step 1
+- Minimum value of component 2 at step 1
+- Maximum value of component 2 at step 1
+- Minimum value of component N at step 1
+- Maximum value of component N at step 1
+- Minimum value of component 1 at step m
+- Maximum value of component 1 at step m
+- Minimum value of component 2 at step m
+- Maximum value of component 2 at step m
+- Minimum value of component N at step m
+- Maximum value of component N at step m
 
 *1. For the definition of element types, see [here](#running-unstructured-grids-with-mixed-element-types).  
 *2. The file types are in the following three formats. 
@@ -139,45 +171,6 @@ Number of subvolumes * 2 + Number of subvolumes * Number of steps * 2
 * YYYYYYY : Number of subvolumes (7-digit number)
 * ZZZZZZZ : Total number of volumes (5-digit number)
 
-#### KVSML File Specification
-```
-<?xml version="1.0" ?>
-<KVSML>
-    <Object type="UnstructuredVolumeObject">
-        <UnstructuredVolumeObject cell_type="Type of elements">
-            <Node nnodes="Number of nodes in subvolume">
-              <Value veclen="number of variables">
-                <DataArray type="float" file="prefix_XXXXX_YYYYYYY_ZZZZZZZ_value.dat" format="binary" />
-              </Value>
-              <Coord>
-                 <DataArray type="float" file=" prefix_YYYYYYY_ZZZZZZZ_coord.dat" format="binary" />
-              </Coord>
-            </Node>
-            <Cell ncells="number of elemets in the sub-volume">
-              <Connection>
-                 <DataArray type="uint" file=" prefix_YYYYYYY_ZZZZZZZ_connect.dat" format="binary" />
-              </Connection>
-            </Cell>
-        </UnstructuredVolumeObject>
-    </Object>
-</KVSML>
-```
-
-#### Element Configuration File Specification
-<p align="left">
-<img src="img/Filter/Filter_9.svg" alt="workload" width="190">
-</p>
-
-#### Node Coordinate File Specification
-<p align="left">
-<img src="img/Filter/Filter_10.svg" alt="workload" width="190">
-</p>
-
-#### Component File Specifications
-<p align="left">
-<img src="img/Filter/Filter_11.svg" alt="workload" width="190">
-</p>
-
 ### Subvolume File Format
 The element configuration, node coordinates, and components of all steps are divided into subvolume units.
 It is also possible to aggregate multiple subvolume information into one file by specification.
@@ -188,17 +181,6 @@ prefix_YYYYYYY_ZZZZZZZ.dat ...... (binary format)
 * prefix : 接頭辞
 * File number (7-digit number)
 * Total number of all files (7-digit number)
-
-#### File Specification
-If there is only one subvolume
-<p align="left">
-<img src="img/Filter/Filter_12.svg" alt="workload" width="500">
-</p>
-
-If you have more than one subvolume
-<p align="left">
-<img src="img/Filter/Filter_13.svg" alt="workload" width="500">
-</p>
 
 ### Step Aggregation File Format
 The element configuration file and the node coordinate file are each one file (all subvolume locks are aggregated into a single file), and the component files are divided into step units.
@@ -213,21 +195,6 @@ The total number of files is the number of steps + 2.
 
 * prefix
 * XXXXX : Number of steps (5-digit number)
-
-#### Element Configuration File Specification
-<p align="left">
-<img src="img/Filter/Filter_14.svg" alt="workload" width="500">
-</p>
-
-#### Node Coordinate File Specification
-<p align="left">
-<img src="img/Filter/Filter_15.svg" alt="workload" width="500">
-</p>
-
-#### Component File Specification
-<p align="left">
-<img src="img/Filter/Filter_16.svg" alt="workload" width="500">
-</p>
 
 ## Parameter file
 The parameter file is an ASCII format file commonly used for filters (for AVSFLD/UCD, PLOT3D, STL) and filters for VTK. 

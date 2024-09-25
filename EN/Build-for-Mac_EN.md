@@ -1,5 +1,5 @@
 # Building on a Mac
-The filter program and server program are implemented in C++, and can be built by switching between the sequential processing version, the OpenMP version for thread parallel processing, and the MPI + OpenMP version for massively parallel processing by setting it in the config file.
+CS/IS-PBVR is implemented in C++, and can be built by switching between the sequential processing version, the OpenMP version for thread parallel processing, and the MPI + OpenMP version for massively parallel processing by setting it in the config file.
 The client program is implemented in C++, Qt and OpenGL.
 
 ## Clone source code

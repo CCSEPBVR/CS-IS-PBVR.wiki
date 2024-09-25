@@ -1,6 +1,6 @@
-# Building an environment on Linux
+# Setting up for Linux environment
 ## Installing the Compiler
-When building PBVR in Linux environment, gcc (g++) and make are used.
+When setting up CS/IS-PBVR in Linux environment, gcc (g++) and make are used.
 If you do not have the compiler installed, execute the following command in the terminal to install it.
 
 ```

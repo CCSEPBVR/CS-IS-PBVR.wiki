@@ -1,9 +1,7 @@
 # KVSMLコンバータ
 
 ## 概要
-
-各種ファイルをKVSML形式へ変換し、遠隔可視化ソフトウェア PBVR (Particle Based Volume Rendering)及びKVSツールで表示するためのライブラリです.<br>
-このライブラリはまた, PBVRで表示するためのPFI及びPFLファイル出力も行うことができます.
+KVSMLコンバータはCFDの出力として利用される様々なファイル形式をCS-PBVR向けのKVSML形式に変換するライブラリです。出力ファイルはKVSMLデータ本体と、そのメタデータを記述するPFI/PFLファイルです。
 
 ## 必要環境
 

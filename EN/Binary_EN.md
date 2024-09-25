@@ -1,5 +1,5 @@
 # Binary
-PBVR's filters, servers, and clients run in Linux, Mac, and Windows environments, and provide sequential processing and parallelized binaries with OpenMP.
+The GUI program and the server side programs consisting CS/IS-PBVR run in Linux, Mac, and Windows environments, and provide sequential processing and parallelized binaries with OpenMP.
 In addition, massively parallelized binaries are available for supercomputers SGI8600 and Fugaku using MPI + OpenMP.
 
 ## CS

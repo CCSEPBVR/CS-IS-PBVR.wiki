@@ -1,6 +1,6 @@
 # Windowsでの環境構築
 ## Visual Studioのインストール
-Windows環境でPBVRをビルドする場合、Visual Studio 2022を利用する。
+Windows環境でCS/IS-PBVRをビルドする場合、Visual Studio 2022を利用する。
 インストールしていない場合は、Microsoftの[Webサイト](https://visualstudio.microsoft.com/ja/vs/community/)からダウンロードし、Visual Studio Installerを起動する。
 次にVisual Studio 2022のインストールを選択し、以下のコンポーネントにチェックを入れる。
 
