@@ -27,9 +27,9 @@ If you want to visualize .3ds format files in a client program, you need to inst
 - Download and extract the source code from the [Website](https://github.com/assimp/assimp/releases/tag/v5.0.0).
 - Move to assimp-5.0.0¥ in the "x64 Native Tools Command Prompt for VS 2022" and execute the following command.
     ```
-    cmake .. -G "Visual Studio 17 2022“
-    MSBuild Assimp.sln /t:clean; rebuild /p:Configuration=Release; Platoform="x64“
-    MSBuild Assimp.sln /t:clean; rebuild /p:Configuration=Debug; Platoform="x64“
+    cmake -G "Visual Studio 17 2022"
+    MSBuild Assimp.sln /t:clean; rebuild /p:Configuration=Release; Platoform="x64"
+    MSBuild Assimp.sln /t:clean; rebuild /p:Configuration=Debug; Platoform="x64"
     ```
 
 - After the build is completed, confirm that (assimp-vc143-mt.lib/assimp-vc143-mtd.lib) is generated in assimp-5.0.0\lib\(Release/Debug) and set the following environment variables.

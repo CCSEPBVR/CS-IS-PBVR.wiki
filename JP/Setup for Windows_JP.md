@@ -27,9 +27,9 @@ Windows環境でPBVRをビルドする場合、Visual Studio 2022を利用する
 - [公式サイト](https://github.com/assimp/assimp/releases/tag/v5.0.0)からソースコードをダウンロードし展開する。
 - 「x64 Native Tools Command Prompt for VS 2022」でassimp-5.0.0¥に移動し以下のコマンドを実行する。
     ```
-    cmake .. -G "Visual Studio 17 2022“
-    MSBuild Assimp.sln /t:clean;rebuild /p:Configuration=Release;Platoform="x64“
-    MSBuild Assimp.sln /t:clean;rebuild /p:Configuration=Debug;Platoform="x64“
+    cmake .. -G "Visual Studio 17 2022"
+    MSBuild Assimp.sln /t:clean;rebuild /p:Configuration=Release;Platoform="x64"
+    MSBuild Assimp.sln /t:clean;rebuild /p:Configuration=Debug;Platoform="x64"
     ```
 
 - ビルド完了後assimp-5.0.0¥lib¥(Release/Debug)に(assimp-vc143-mt.lib/assimp-vc143-mtd.lib)が生成されていることを確認し、以下の環境変数を設定する。
