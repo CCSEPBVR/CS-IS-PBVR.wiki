@@ -1,7 +1,7 @@
 # KVSMLコンバータ
 
 ## 概要
-KVSMLコンバータはCFDの出力として利用される様々なファイル形式をCS-PBVR向けのKVSML形式に変換するライブラリです。出力ファイルはKVSMLデータ本体と、そのメタデータを記述するPFI/PFLファイルです。
+KVSMLコンバータはCFDの出力として利用される様々なファイル形式をCS-PBVR向けのKVSML形式に変換するライブラリです.出力ファイルはKVSMLデータ本体と, そのメタデータを記述するPFI/PFLファイルです.
 
 ## 必要環境
 
@@ -140,18 +140,22 @@ kvsmlConterter/target/output 要素は出力を設定します.<br>
 ## サンプルコードの簡易実行
 
 ビルド成功後, Example/Release, またはインストール先/binにkvsml-exampleというバイナリが生成されます.<br>
-このバイナリはExample/Input以下の特定のファイルを入力とし, Example以下のサンプルコード例を実行するものです.<br>
-ここではもっとも単純なvtu2kvsmlを以下実行します.
+このバイナリは入力ファイルをKVSML形式に変換し, 出力先ディレクトリに保存します.<br>
+入力ファイルは設定ファイルではなく, 変換するファイルを指定します.<br>
+出力ファイルはKVSMLデータ本体と, そのメタデータを記述するPFI/PFLファイルです.<br>
+サンプルコードの基本的な実行方法は以下の通りです.<br>
 
 ```bash
-<パス>/kvsml-example vtu2kvsml <Example/Inputへのパス> <出力先>
+<パス>/kvsml-example <入力ファイル> <出力先ディレクトリ>
 ```
 
-もし, kvsml-exampleのルートディレクトリがカレントディレクトリであるならば, 以下コマンドとなります.
+例として.vtuファイルをKVSML形式に変換します.<br>
+もし, カレントディレクトリがCS-IS-PBVR/kvsml_converterであるならば, 以下コマンドとなります.
 
 ```bash
-# 出力先を./fire_ug
-Example/Release/kvsml-example vtu2kvsml ./Example/Input ./fire_ug
+# 入力ファイルの場所は./Example/Input/VTKExamples/src/Testing/Data/fire_ug.vtu
+# 出力先は./fire_ug
+Example/Release/kvsml-example ./Example/Input/VTKExamples/src/Testing/Data/fire_ug.vtu ./fire_ug
 ```
 
 実行すると, 以下ファイルが作成されます.
@@ -163,6 +167,29 @@ Example/Release/kvsml-example vtu2kvsml ./Example/Input ./fire_ug
     -   fire_ug_2_00000_0000001_0000001_value.dat
 -   fire_ug.pfi
 -   fire_ug.pfl
+
+時系列ファイルの例として.vtuの時系列ファイルをKVSML形式に変換します.<br>
+入力ファイルとして時系列ファイルを指定する場合はワイルドカード(*)を使用してください.<br>
+macOSかLinuxの場合, 入力ファイルはシングルクォーテーションで囲んで指定してください．<br>
+Windowsの場合, 入力ファイルはシングルクォーテーションで囲まずに指定してください．<br>
+もし, カレントディレクトリがCS-IS-PBVR/kvsml_converterであるならば, 以下コマンドとなります.
+
+```bash
+# 入力ファイルの場所は./Example/Input/Tetra/tetra_only_*.vtu
+# 出力先は./Tetra
+(macOS or Linux):Example/Release/kvsml-example './Example/Input/Tetra/tetra_only_*.vtu' ./Tetra
+(Windows):Example/Release/kvsml-example ./Example/Input/Tetra/tetra_only_*.vtu ./Tetra
+```
+
+実行すると, 以下ファイルが作成されます.
+
+-   KVSMLファイル一式
+    -   tetra_only_1_0000*_0000001_0000001.kvsml
+    -   tetra_only_1_00000_0000001_0000001_coord.dat
+    -   tetra_only_1_00000_0000001_0000001_connect.dat
+    -   tetra_only_1_0000*_0000001_0000001_value.dat
+-   tetra_only_1.pfi
+-   tetra_only.pfl
 
 ## サンプル一覧
 
