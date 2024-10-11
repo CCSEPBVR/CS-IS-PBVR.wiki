@@ -15,6 +15,7 @@ KVSMLコンバータはCFDの出力として利用される様々なファイル
 -  OpenMPI または MS MPI
 -  Doxygen
 
+<!-- 
 ## 実行方法
 
 事前に各種動的ライブラリへのパスは通しているか, DLL を bin 以下などにコピーしてください.<br>
@@ -137,16 +138,18 @@ kvsmlConterter/target/output 要素は出力を設定します.<br>
 | convert\*.xml     | kvsml-converter, kvsml-converter-mpi の入力ファイル |
 | merge-config0.xml | マルチブロックデータのマージ設定ファイル例          |
 
-## サンプルコードの簡易実行
+-->
 
-ビルド成功後, Example/Release, またはインストール先/binにkvsml-exampleというバイナリが生成されます.<br>
+## 実行方法
+
+ビルド成功後, Example/Release, またはインストール先/binにkvsml-converterというバイナリが生成されます.<br>
 このバイナリは入力ファイルをKVSML形式に変換し, 出力先ディレクトリに保存します.<br>
 入力ファイルは設定ファイルではなく, 変換するファイルを指定します.<br>
 出力ファイルはKVSMLデータ本体と, そのメタデータを記述するPFI/PFLファイルです.<br>
 サンプルコードの実行方法は以下の通りです.<br>
 
 ```bash
-<パス>/kvsml-example <入力ファイル> <出力先ディレクトリ>
+<パス>/kvsml-converter <入力ファイル> <出力先ディレクトリ>
 ```
 
 例として.vtuファイルをKVSML形式に変換します.<br>
@@ -155,7 +158,7 @@ kvsmlConterter/target/output 要素は出力を設定します.<br>
 ```bash
 # 入力ファイルの場所は./Example/Input/VTKExamples/src/Testing/Data/fire_ug.vtu
 # 出力先は./fire_ug
-Example/Release/kvsml-example ./Example/Input/VTKExamples/src/Testing/Data/fire_ug.vtu ./fire_ug
+Example/Release/kvsml-converter ./Example/Input/VTKExamples/src/Testing/Data/fire_ug.vtu ./fire_ug
 ```
 
 実行すると, 以下ファイルが作成されます.
@@ -177,8 +180,8 @@ Windowsの場合, 入力ファイルはシングルクォーテーションで�
 ```bash
 # 入力ファイルの場所は./Example/Input/Tetra/tetra_only_*.vtu
 # 出力先は./Tetra
-(macOS or Linux):Example/Release/kvsml-example './Example/Input/Tetra/tetra_only_*.vtu' ./Tetra
-(Windows):Example/Release/kvsml-example ./Example/Input/Tetra/tetra_only_*.vtu ./Tetra
+(macOS or Linux):Example/Release/kvsml-converter 'Example/Input/Tetra/tetra_only_*.vtu' Tetra
+(Windows):Example\Release\kvsml-converter.exe Example\Input\Tetra\tetra_only_*.vtu Tetra
 ```
 
 実行すると, 以下ファイルが作成されます.
@@ -197,29 +200,31 @@ Windowsの場合, 入力ファイルはシングルクォーテーションで�
 
 | ファイル名         | 関数名                 | 概要                                                                   |
 | ------------------ | ---------------------- | ---------------------------------------------------------------------- |
-| AVSExample.cpp     | AvsUcd2Kvsml           | AVS UCD ファイルの読み込み                                             |
-| CgnsExample.cpp    | Cgns2Kvsml             | CGNS ファイルの読み込み (kvsml-converter より実行不可)                 |
-| EnSightExample.cpp | Case2Kvsml             | EnSight Gold バイナリファイルの読み込み (kvsml-converter より実行不可) |
-| Plot3dExample.cpp  | Plot3d2Kvsml           | PLOT3D ファイルの読み込み                                              |
 | PvtsExample.cpp    | Pvts2Kvsml             | PVTS 形式ファイル読み込み                                              |
 | PvtuExample.cpp    | Pvtu2Kvsml             | 単一 PVTU 形式ファイル読み込み                                         |
 | PvtuExample.cpp    | SeriesPvtu2Kvsml       | 時系列 PVTU 形式ファイル分散読み込み                                   |
 | PvtuExample.cpp    | SeriesPvtu2KvsmlWhole  | 時系列 PVTU 形式ファイル一括読み込み                                   |
-| StlExample.cpp     | Stl2Stl                | STL 読み込み                                                           |
 | StlExample.cpp     | Stl2Kvsml              | STL 読み込み                                                           |
 | VtiExample.cpp     | StructuredPoints2Kvsml | StructuredPoints 形式(レガシー VTK 形式)読み込み                       |
 | VtiExample.cpp     | Vti2Kvsml              | 単一 VTI 形式ファイル読み込み                                          |
 | VtiExample.cpp     | SeriesVti2Kvsml        | 時系列 VTI 形式ファイル読み込み                                        |
-| VtmExample.cpp     | AccessToVtm            | VTK MultiBlock データアクセス例                                        |
-| VtmExample.cpp     | SeriesVtm2Kvsml        | 非構造格子のみの VTK MultiBlock 読み込み                               |
+| VtmExample.cpp     | Vtm2Kvsml              | 非構造格子のみの VTK MultiBlock 読み込み                               |
+| VtmExample.cpp     | SeriesVtm2Kvsml        | 非構造格子のみの時系列 VTK MultiBlock 読み込み                          |
 | VtpExample.cpp     | Vtp2Kvsml              | VTP 形式ファイル読み込み                                               |
-| VtrExample.cpp     | Vtr2Kvsml              | VTR 形式ファイル読み込み                                               |
 | VtsExample.cpp     | Vts2Kvsml              | VTS 形式ファイル読み込み                                               |
 | VtuExample.cpp     | Vtu2Kvsml              | VTU 形式ファイル読み込み                                               |
 | VtuExample.cpp     | SeriesVtu2Kvsml        | 時系列 VTU 形式ファイル読み込み                                        |
 | VtuExample.cpp     | PointVtu2Kvsml         | 節点のみの VTU 形式ファイル読み込み                                    |
 | VtuExample.cpp     | LineVtu2Kvsml          | 線分のみの VTU 形式ファイル読み込み                                    |
 | VtuExample.cpp     | TriangleVtu2Kvsml      | 三角要素のみの VTU 形式ファイル読み込み                                |
+
+<!-- 現在対応していないのでコメントアウト
+| AVSExample.cpp     | AvsUcd2Kvsml           | AVS UCD ファイルの読み込み                                             |
+| CgnsExample.cpp    | Cgns2Kvsml             | CGNS ファイルの読み込み (kvsml-converter より実行不可)                 |
+| EnSightExample.cpp | Case2Kvsml             | EnSight Gold バイナリファイルの読み込み (kvsml-converter より実行不可) |
+| Plot3dExample.cpp  | Plot3d2Kvsml           | PLOT3D ファイルの読み込み                                              |
+| VtrExample.cpp     | Vtr2Kvsml              | VTR 形式ファイル読み込み                                               |
+-->
 
 ## 入力例一覧
 
