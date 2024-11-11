@@ -170,6 +170,7 @@ KVS_SUPPORT_GLFW      = 0
 KVS_SUPPORT_FFMPEG    = 0
 KVS_SUPPORT_OPENCV    = 0
 KVS_SUPPORT_QT        = 1
+KVS_SUPPORT_OPENXR    = 0 #imgui並びにOpenXR-SDKをインストールしている場合は1にする。
 KVS_SUPPORT_PYTHON    = 0
 KVS_SUPPORT_MPI       = 0
 KVS_SUPPORT_EGL       = 0
@@ -203,7 +204,7 @@ c:¥>cd <BASE_DIR>¥lib¥KVS
 1. 下にスクロールし、環境変数KVS_DIRが設定されていることを確認する。
     ![Local Image](img/Build%20for%20Windows/Build%20for%20Windows_8.png "workload")
     
-1. 編集からqtpbvr.confの設定を確認します。.fbx、 .3dsフォーマットを読み込ませる場合はPBVR_SUPPORT_FBX、 PBVR_SUPPORT_3DSを1にし、FBXSDK、 Assimpライブラリのinclude、libディレクトリのフルパスを入力する。
+1. 編集からqtpbvr.confの設定を確認します。.fbx、 .3dsフォーマットを読み込ませる場合はPBVR_SUPPORT_FBX、 PBVR_SUPPORT_3DSを1にし、FBXSDK、 Assimpライブラリのinclude、libディレクトリのフルパスを入力する。  またOpenXRを利用してHMDに可視化結果を表示させる場合はDESKTOP_SCREEN_MODE = 0, OPENXR_SCREEN_MODE = 1にする。
     ![Local Image](img/Build%20for%20Windows/Build%20for%20Windows_9.png "workload")
 
 1. プロジェクトを右クリックし、「qmakeの実行」をクリックする。

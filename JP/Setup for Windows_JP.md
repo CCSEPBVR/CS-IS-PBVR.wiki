@@ -39,6 +39,77 @@ Windows環境でCS/IS-PBVRをビルドする場合、Visual Studio 2022を利用
     |Path|&lt;BASE_DIR&gt;¥assimp-5.0.0¥bin¥Release|
     |Path|&lt;BASE_DIR&gt;¥assimp-5.0.0¥bin¥Debug|
 
+## OpenXRの利用(任意)
+クライアントプログラムでOpenXRを利用してHMDに可視化画面を表示したい場合はimguiライブラリ、OpenXR-SDKをインストールする必要がある。以下に手順を示す。
+### imguiのインストール
+- [公式サイト](https://github.com/ocornut/imgui)からソースコードをクローンする。
+- 「x64 Native Tools Command Prompt for VS 2022」でimgui¥に移動し以下のコマンドを実行する。
+    ```
+    cd imgui
+    git checkout v1.91.0
+    mkdir include
+    cd include
+    mkdir imgui
+    cd imgui
+    xcopy "..\..\*.h" .
+    xcopy "..\..\*.cpp" .
+    xcopy "..\..\backends\imgui_impl_opengl3*" .
+    ```
+
+- 以下のディレクトリ構造になっていることを確認する。
+    ```
+    <BASE_DIR>
+    └─lib
+      └─imgui
+        ├─.github
+        ├─backends
+        ├─docs
+        ├─examples
+        ├─include
+        │  └─imgui
+        │    ├─imconfig.h
+        │    ├─imgui.cpp
+        │    ├─imgui.h
+        │    ├─imgui_demo.cpp
+        │    ├─imgui_draw.cpp
+        │    ├─imgui_impl_opengl3.cpp
+        │    ├─imgui_impl_opengl3.h
+        │    ├─imgui_impl_opengl3_loader.h
+        │    ├─imgui_internal.h
+        │    ├─imgui_tables.cpp
+        │    ├─imgui_widgets.cpp
+        │    ├─imstb_rectpack.h
+        │    ├─imstb_textedit.h
+        │    └─imstb_truetype.h
+        └─misc
+    ```
+    
+- 環境変数の設定
+    | 変数           | 値                         |
+    |----------------|----------------------------|
+    | KVS_IMGUI_DIR  | `<BASE_DIR>¥lib¥IMGUI`     |
+    
+### OpenXR-SDKのインストール
+- [公式サイト](https://github.com/KhronosGroup/OpenXR-SDK)からソースコードをクローンする。
+- 「x64 Native Tools Command Prompt for VS 2022」でOpenXR-SDK¥に移動し以下のコマンドを実行する。
+    ```
+    git checkout release-1.0.34
+    mkdir build
+    cd build
+    cmake .. -G "Visual Studio 17 2022" -A x64 -D DYNAMIC_LOADER=ON
+    MSBuild OPENXR.sln /t:clean;rebuild /p:Configuration=Release;Platoform="x64"
+    MSBuild OPENXR.sln /t:clean;rebuild /p:Configuration=Debug;Platoform="x64"
+    cd ..
+    mkdir bin
+    mkdir lib
+    xcopy  "build\src\loader\Release\openxr_loader.dll" bin
+    xcopy  "build\src\loader\Release\openxr_loader.lib" lib
+    ```
+    
+- 環境変数の設定
+    | 変数           | 値                         |
+    |----------------|----------------------------|
+    | KVS_OPENXR_DIR | `<BASE_DIR>¥lib¥OpenXR`    |
 
 ## Qt & QtCreatorのインストール
 Qtの[公式Webサイト](https://www.qt.io/ja-jp/download-open-source)からQtのオープンソース版のインストーラをダウンロードして実行する。
