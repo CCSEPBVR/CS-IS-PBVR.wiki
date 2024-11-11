@@ -69,12 +69,9 @@ Linux、Mac、Windowsのクロスプラットフォームで動作し、機構�
 |SGI8600 |Red Hat 7.8        |Intel Parallel, OpenMPI|N/A        |O      |O              |O          |O          |
 
 ## 動作環境(OpenXR)
-| プラットフォーム   | OS         | HMD                     | コンパイラ               |
-|-----------------|------------|-------------------------|------------------------|
-| Windows         | Windows11  | Meta Quest2             | MSVC2022 Qt6.2.4       |
-|                 |            | Meta Quest3             |                        |
-|                 |            | VIVE Pro                |                        |
-|                 |            | VIVE Focus 3            |                        |
-|                 |            | PICO4                   |                        |
-
-
+本アプリケーションのVR機能は、OS:Windows11、コンパイラ：MSVC2022、そしてQt6.2.4を搭載したPCを使用して、下記のHMDに関して動作を確認している。
+- Meta Quest2
+- Meta Quest3
+- VIVE Pro
+- VIVE Focus 3
+- PICO4 
