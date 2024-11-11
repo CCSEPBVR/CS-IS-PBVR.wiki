@@ -69,10 +69,9 @@ The following table shows the environments that have been confirmed to work.
 |SGI8600 |Red Hat 7.8        |Intel Parallel, OpenMPI|N/A        |O      |O              |O          |O          |
 
 ## Operating environment(OpenXR)
-| Platform   | OS         | HMD                     | Compiler               |
-|-----------------|------------|-------------------------|------------------------|
-| Windows         | Windows11  | Meta Quest2             | MSVC2022 Qt6.2.4       |
-|                 |            | Meta Quest3             |                        |
-|                 |            | VIVE Pro                |                        |
-|                 |            | VIVE Focus 3            |                        |
-|                 |            | PICO4                   |                        |
+The VR functionality of this application has been tested and confirmed to work with the following HMDs on a PC equipped with Windows 11, MSVC 2022 compiler, and Qt 6.2.4.
+- Meta Quest2
+- Meta Quest3
+- VIVE Pro
+- VIVE Focus 3
+- PICO4
