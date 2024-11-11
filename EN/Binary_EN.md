@@ -1,6 +1,11 @@
 # Binary
 The GUI program and the server side programs consisting CS/IS-PBVR run in Linux, Mac, and Windows environments, and provide sequential processing and parallelized binaries with OpenMP.
-In addition, massively parallelized binaries are available for supercomputers SGI8600 and Fugaku using MPI + OpenMP.
+In addition, massively parallelized binaries are available for supercomputers SGI8600 and Fugaku using MPI + OpenMP.  
+※ On a Mac environment, when executing the binary, you might see the message "'.app' is damaged and cannot be opened. It needs to be moved to the trash." In that case, run the following command in the directory where it was extracted.
+```
+cd v3.X.X_Mac
+sudo xattr -rc * 
+```
 
 ## CS
 ### Filters

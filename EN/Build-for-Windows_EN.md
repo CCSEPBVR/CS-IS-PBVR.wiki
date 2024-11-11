@@ -170,6 +170,7 @@ KVS_SUPPORT_GLFW      = 0
 KVS_SUPPORT_FFMPEG    = 0
 KVS_SUPPORT_OPENCV    = 0
 KVS_SUPPORT_QT        = 1
+KVS_SUPPORT_OPENXR    = 0 # Set to 1 if ImGui and OpenXR-SDK are installed.
 KVS_SUPPORT_PYTHON    = 0
 KVS_SUPPORT_MPI       = 0
 KVS_SUPPORT_EGL       = 0
@@ -203,7 +204,7 @@ Open the QTPBVR.pro under the 1. CS-IS-PBVR/QTPBVR/ directory with QtCreator.
 1. Scroll down and make sure the environment variable KVS_DIR is set.
     ![Local Image](img/Build%20for%20Windows/Build%20for%20Windows_8.png "workload")
     
-1. Check the qtpbvr.conf settings from Edit. If you want to load the fbx and .3ds formats PBVR_SUPPORT_FBX set the PBVR_SUPPORT_3DS to 1 and enter the full path of the FBXSDK, Assimp library include, and lib directory.
+1. Check the settings in qtpbvr.conf from the edit menu. If you want to load .fbx or .3ds formats, set PBVR_SUPPORT_FBX and PBVR_SUPPORT_3DS to 1, and provide the full paths to the FBXSDK and Assimp library include and lib directories. If you want to display visualization results on an HMD using OpenXR, set DESKTOP_SCREEN_MODE = 0 and OPENXR_SCREEN_MODE = 1.
     ![Local Image](img/Build%20for%20Windows/Build%20for%20Windows_9.png "workload")
 
 1. Right-click on the project and click "Run qmake".

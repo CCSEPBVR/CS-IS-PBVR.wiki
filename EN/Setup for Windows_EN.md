@@ -39,6 +39,78 @@ If you want to visualize .3ds format files in a client program, you need to inst
     |Path|&lt; BASE_DIR&gt;¥assimp-5.0.0¥bin¥Release|
     |Path|< BASE_DIR>\assimp-5.0.0\bin\Debug|
 
+## Using OpenXR (Optional)
+If you want to display a visualization screen on an HMD from the client program using OpenXR, you need to install the ImGui library and OpenXR-SDK. Below are the installation steps.
+
+### Installing ImGui
+- Clone the source code from the[WebSite](https://github.com/ocornut/imgui)
+- Open “x64 Native Tools Command Prompt for VS 2022,” navigate to the imgui directory, and run the following commands
+    ```
+    cd imgui
+    git checkout v1.91.0
+    mkdir include
+    cd include
+    mkdir imgui
+    cd imgui
+    xcopy "..\..\*.h" .
+    xcopy "..\..\*.cpp" .
+    xcopy "..\..\backends\imgui_impl_opengl3*" .
+    ```
+
+- Make sure the directory structure is as follows
+    ```
+    <BASE_DIR>
+    └─lib
+      └─imgui
+        ├─.github
+        ├─backends
+        ├─docs
+        ├─examples
+        ├─include
+        │  └─imgui
+        │    ├─imconfig.h
+        │    ├─imgui.cpp
+        │    ├─imgui.h
+        │    ├─imgui_demo.cpp
+        │    ├─imgui_draw.cpp
+        │    ├─imgui_impl_opengl3.cpp
+        │    ├─imgui_impl_opengl3.h
+        │    ├─imgui_impl_opengl3_loader.h
+        │    ├─imgui_internal.h
+        │    ├─imgui_tables.cpp
+        │    ├─imgui_widgets.cpp
+        │    ├─imstb_rectpack.h
+        │    ├─imstb_textedit.h
+        │    └─imstb_truetype.h
+        └─misc
+    ```
+    
+- Set the environment variable as follows
+    | variable           | value                         |
+    |----------------|----------------------------|
+    | KVS_IMGUI_DIR  | `<BASE_DIR>¥lib¥IMGUI`     |
+    
+### Installing OpenXR-SDK
+- Clone the source code from the [WebSite](https://github.com/KhronosGroup/OpenXR-SDK)
+- Open “x64 Native Tools Command Prompt for VS 2022,” navigate to the OpenXR-SDK directory, and run the following commands
+    ```
+    git checkout release-1.0.34
+    mkdir build
+    cd build
+    cmake .. -G "Visual Studio 17 2022" -A x64 -D DYNAMIC_LOADER=ON
+    MSBuild OPENXR.sln /t:clean;rebuild /p:Configuration=Release;Platoform="x64"
+    MSBuild OPENXR.sln /t:clean;rebuild /p:Configuration=Debug;Platoform="x64"
+    cd ..
+    mkdir bin
+    mkdir lib
+    xcopy  "build\src\loader\Release\openxr_loader.dll" bin
+    xcopy  "build\src\loader\Release\openxr_loader.lib" lib
+    ```
+    
+- Set the environment variable as follows
+    | variable           | value                         |
+    |----------------|----------------------------|
+    | KVS_OPENXR_DIR | `<BASE_DIR>¥lib¥OpenXR`    |
 
 ## Installing Qt & QtCreator
 Download and run the installer for the open source version of Qt from the Qt official [Website](https://www.qt.io/ja-jp/download-open-source).

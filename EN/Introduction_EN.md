@@ -67,3 +67,12 @@ The following table shows the environments that have been confirmed to work.
 |Mac     |OSX14.4.1          |Apple clang 15.0.0     |O          |O      |N/A            |N/A        |N/A        |
 |Windows |Windows11          |MSVC2022               |O          |O      |N/A            |N/A        |N/A        |
 |SGI8600 |Red Hat 7.8        |Intel Parallel, OpenMPI|N/A        |O      |O              |O          |O          |
+
+## Operating environment(OpenXR)
+| Platform   | OS         | HMD                     | Compiler               |
+|-----------------|------------|-------------------------|------------------------|
+| Windows         | Windows11  | Meta Quest2             | MSVC2022 Qt6.2.4       |
+|                 |            | Meta Quest3             |                        |
+|                 |            | VIVE Pro                |                        |
+|                 |            | VIVE Focus 3            |                        |
+|                 |            | PICO4                   |                        |

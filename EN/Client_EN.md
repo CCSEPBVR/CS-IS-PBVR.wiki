@@ -464,3 +464,36 @@ In the text box of Coordinate 1~3, after writing the conversion formula, press t
 - **Scale**: Specify the scale of the object
 - **Rotation**: Specify the rotation angle (in degrees) for each of the X, Y, and Z axes of the object.
 - **Apply**: Applies the entered value
+
+### VR Space Operation Method
+In the VR space, the following sticks/buttons/triggers on the VR controllers are used for operations:
+<p align="center"> <img src="img/Client/Client_25.png" alt="workload" width=50%> </p>
+
+* Movement (Fly-through) Use the stick for forward/backward movement based on the orientation of the VR controller. The controller can also rotate for turning left or right when moving sideways.
+
+Object Manipulation Method
+* Rotation Hold down the left and right Index triggers and rotate the left and right controllers.
+<p align="center"> <img src="img/Client/Client_26.png" alt="workload" width=50%> </p>
+
+* Movement Hold down the left and right Index triggers and move the left and right controllers.
+<p align="center"> <img src="img/Client/Client_27.png" alt="workload" width=50%> </p>
+
+* Zoom In Hold down the left and right Index triggers and bring the left and right controllers closer together.
+<p align="center"> <img src="img/Client/Client_28.png" alt="workload" width=50%> </p>
+
+* Zoom Out Hold down the left and right Index triggers and move the left and right controllers apart.
+<p align="center"> <img src="img/Client/Client_29.png" alt="workload" width=50%> </p>
+
+* Remote Desktop
+<p align="center"> <img src="img/Client/Client_30.png" alt="workload" width=50%> </p>
+
+* Show/Hide Switch using the Y/B buttons on the controller.
+* Operation Control the mouse cursor with the pointer extending from the controller.
+* Execute Click using the Index trigger of the controller with the pointer extended.
+
+Virtual Keyboard
+* Operation Select buttons using the pointer extending from the controller.
+* Execute Execute by pressing the Index trigger of the controller with the pointer extended.
+* Note You cannot close windows in PBVR by selecting the "×" button in the upper-right corner of each window using the VR pointer. To close a window, select the window and then use the "Escape" key on the virtual keyboard or the "Alt + F4" button to close the window.
+
+<p align="center"> <img src="img/Client/Client_31.png" alt="workload" width=50%> </p>
