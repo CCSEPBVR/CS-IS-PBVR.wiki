@@ -468,7 +468,7 @@ Coordinate 1~3のテキストボックスは変換式を記述後、Applyボタ�
 ### VR空間操作方法
 VR空間ないの操作にVRコントローラの以下のスティック/ボタン/トリガーを使用する。
 <p align="center">
-<img src="img/Client/Client_25.svg" alt="workload" width=30%>
+<img src="img/Client/Client_25.png" alt="workload" width=30%>
 </p>
 
 * 移動(フライスルー)  スティック前後でVRコントローラの向きに対応して前進、後退、左右で首振り方法への回転
@@ -476,27 +476,27 @@ VR空間ないの操作にVRコントローラの以下のスティック/ボタ
 オブジェクトの操作方法
 * 回転 左右のIndexトリガーを引いた状態で左右のコントローラを回す。
 <p align="center">
-<img src="img/Client/Client_26.svg" alt="workload" width=30%>
+<img src="img/Client/Client_26.png" alt="workload" width=30%>
 </p>
 
 * 移動 左右のIndexトリガーを引いた状態で左右のコントローラを移動する。
 <p align="center">
-<img src="img/Client/Client_27.svg" alt="workload" width=30%>
+<img src="img/Client/Client_27.png" alt="workload" width=30%>
 </p>
 
 * 拡大 左右のIndexトリガーを引いた状態で左右のコントローラを近づける。
 <p align="center">
-<img src="img/Client/Client_28.svg" alt="workload" width=30%>
+<img src="img/Client/Client_28.png" alt="workload" width=30%>
 </p>
 
 * 縮小 左右のIndexトリガーを引いた状態で左右のコントローラを離す。
 <p align="center">
-<img src="img/Client/Client_29.svg" alt="workload" width=30%>
+<img src="img/Client/Client_29.png" alt="workload" width=30%>
 </p>
 
 リモートデスクトップ
 <p align="center">
-<img src="img/Client/Client_30.svg" alt="workload" width=30%>
+<img src="img/Client/Client_30.png" alt="workload" width=30%>
 </p>
 
 * 表示・非表示 コントローラのY/Bボタンで切り替え。
@@ -508,6 +508,6 @@ VR空間ないの操作にVRコントローラの以下のスティック/ボタ
 * 実行 ポインターず伸びているコントローラのIndexトリガーで実行
 ※PBVRの各種ウィンドウの右上の×ボタンをVR上のポインターで選択して閉じることはできません。  閉じる場合はウィンドウを選択後にバーチャルキーボードの「Escape」キー、または「Alt + F4」の「×」キーでウィンドウを閉じてください。
 <p align="center">
-<img src="img/Client/Client_31.svg" alt="workload" width=30%>
+<img src="img/Client/Client_31.png" alt="workload" width=30%>
 </p>
 
