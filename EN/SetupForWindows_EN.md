@@ -40,7 +40,22 @@ If you want to visualize .3ds format files in a client program, you need to inst
     |Path|< BASE_DIR>\assimp-5.0.0\bin\Debug|
 
 ## Using OpenXR (Optional)
-If you want to display a visualization screen on an HMD from the client program using OpenXR, you need to install the ImGui library and OpenXR-SDK. Below are the installation steps.
+If you want to display a visualization screen on an HMD from the client program using OpenXR, you need to install the SteamVR, ImGui library and OpenXR-SDK. Below are the installation steps.
+
+### SteamVR Installation and OpenXR Runtime Configuration
+To run PBVR using OpenXR, utilize the OpenXR runtime provided by Steam’s SteamVR. For instructions on installing SteamVR, refer to the [WebSite](https://store.steampowered.com/app/250820/SteamVR/).
+Ensure you have completed the setup procedures for your specific HMD.
+
+Below are instructions for configuring the SteamVR OpenXR runtime
+
+1. Start SteamVR, open the menu from the icon at the top, and select “Settings.”
+<p align="center"> <img src="img/SetupForWindows/SetupForWindows_4.png" alt="workload" width=50%> </p>
+
+1. In the SteamVR settings, select OpenXR. If “Current OpenXR Runtime” is not set to “SteamVR,” click the “Set SteamVR as OpenXR Runtime” button. If a User Account Control prompt appears, grant permission.
+<p align="center"> <img src="img/SetupForWindows/SetupForWindows_5.png" alt="workload" width=50%> </p>
+
+1. Confirm that it is set to “SteamVR.”
+<p align="center"> <img src="img/SetupForWindows/SetupForWindows_6.png" alt="workload" width=50%> </p>
 
 ### Installing ImGui
 - Clone the source code from the[WebSite](https://github.com/ocornut/imgui)
@@ -124,7 +139,7 @@ Select the directory where you want to install Qt, check Custom Install, and che
 * Developer and Designer Tools > CMake 
 * Developer and Designer Tools > Ninja 1.10.0
 
-![Local Image](img/SetupForWindows/SetupForWindows_4.png "workload")
+![Local Image](img/SetupForWindows/SetupForWindows_7.png "workload")
 
 After selecting the components, proceed with the permission of the license agreement and the setting of shortcut registration to start the installation.  
 After the installation is complete, set the following user environment variables.

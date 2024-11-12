@@ -40,7 +40,7 @@ Windows環境でCS/IS-PBVRをビルドする場合、Visual Studio 2022を利用
     |Path|&lt;BASE_DIR&gt;¥assimp-5.0.0¥bin¥Debug|
 
 ## OpenXRの利用(任意)
-クライアントプログラムでOpenXRを利用してHMDに可視化画面を表示したい場合はimguiライブラリ、OpenXR-SDKをインストールする必要がある。以下に手順を示す。
+クライアントプログラムでOpenXRを利用してHMDに可視化画面を表示したい場合はSteamVR、imguiライブラリ、OpenXR-SDKをインストールする必要がある。以下に手順を示す。
 
 ### SteamVRのインストール
 OpenXRを利用したPBVRの動作にはSteamが提供するSteamVRのOpenXRランタイムを使用する。SteamVRのインストール方法については、Steamの[公式サイト](https://store.steampowered.com/app/250820/SteamVR/)を参照すること。  
