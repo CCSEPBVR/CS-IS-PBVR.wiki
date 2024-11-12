@@ -149,7 +149,7 @@ Launch "x64 Native Tools Command Prompt for VS 2022" and navigate to the install
 ```
 git clone git@github.com:TO0603/KVS.git
 cd KVS
-git checkout issueFix/Linux
+git checkout main
 ```
     
 Edit KVS/kvs.conf as follows:

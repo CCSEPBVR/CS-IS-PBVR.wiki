@@ -206,7 +206,7 @@ KVSは描画基盤ソフトウェアとしてOpenGLを利用する。
     ```
     git clone https://github.com/TO0603/KVS.git
     cd KVS
-    git checkout issueFix/Linux
+    git checkout main
     ```
     
     KVS/kvs.confを以下の通りに編集する。    

@@ -149,7 +149,7 @@ pbvr.confの変数一覧を以下に示す。
 ```
 git clone git@github.com:TO0603/KVS.git
 cd KVS
-git checkout issueFix/Linux
+git checkout main
 ```
     
 KVS/kvs.confを以下の通りに編集する。

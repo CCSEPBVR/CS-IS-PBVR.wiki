@@ -207,7 +207,7 @@ It is also necessary to install GLEW to reduce the environmental dependency of u
     ```
     git clone https://github.com/TO0603/KVS.git
     cd KVS
-    git checkout issueFix/Linux
+    git checkout main
     ```
     
     Edit KVS/kvs.conf as follows:    

@@ -117,7 +117,7 @@ This client is built using [original version of KVS](https://github.com/TO0603/K
     ```
     git clone https://github.com/TO0603/KVS.git
     cd KVS
-    git checkout issueFix/Linux
+    git checkout main
     ```
     
     Edit KVS/kvs.conf as follows:    
