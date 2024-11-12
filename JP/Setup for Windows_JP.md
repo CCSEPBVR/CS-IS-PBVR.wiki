@@ -41,6 +41,20 @@ Windows環境でCS/IS-PBVRをビルドする場合、Visual Studio 2022を利用
 
 ## OpenXRの利用(任意)
 クライアントプログラムでOpenXRを利用してHMDに可視化画面を表示したい場合はimguiライブラリ、OpenXR-SDKをインストールする必要がある。以下に手順を示す。
+
+### SteamVRのインストール
+OpenXRを利用したPBVRの動作にはSteamが提供するSteamVRのOpenXRランタイムを使用する。SteamVRのインストール方法については、Steamの[公式サイト](https://store.steampowered.com/app/250820/SteamVR/)を参照すること。  
+使用するHMDについては、それぞれに対応したセットアップ手順を実行しておく。
+以下にSteamVRのOpenXRランタイム設定方法を説明する。
+1. SteamVRを起動し、上部のアイコンからメニューを開き「設定」を選択する。
+![Local Image](img/Setup%20for%20Windows/Setup%20for%20Windows_4.png "workload")
+
+1. SteamVR設定のOpenXRを選択し「現在のOpenXRランタイム」が「SteamVR」に設定されていない場合は、「STEAMVRをOPENXRランタイムとして設定」ボタンを選択する。ユーザアカウント制御の画面が表示された場合は許可する。
+![Local Image](img/Setup%20for%20Windows/Setup%20for%20Windows_5.png "workload")
+
+1. 「SteamVR」に設定されていることを確認する。
+![Local Image](img/Setup%20for%20Windows/Setup%20for%20Windows_6.png "workload")
+
 ### imguiのインストール
 - [公式サイト](https://github.com/ocornut/imgui)からソースコードをクローンする。
 - 「x64 Native Tools Command Prompt for VS 2022」でimgui¥に移動し以下のコマンドを実行する。
@@ -123,7 +137,7 @@ Qtインストールするディレクトリほ選択し、カスタムインス
 * Developer and Designer Tools > CMake 
 * Developer and Designer Tools > Ninja 1.10.0
 
-![Local Image](img/Setup%20for%20Windows/Setup%20for%20Windows_4.png "workload")
+![Local Image](img/Setup%20for%20Windows/Setup%20for%20Windows_7.png "workload")
 
 コンポーネント選択後、使用許諾契約の許可やショートカット登録の設定を進めてインストールを開始する。  
 インストールが完了したら、以下のユーザ環境変数を設定する。
