@@ -10,9 +10,9 @@ Windows環境でCS/IS-PBVRをビルドする場合、Visual Studio 2022を利用
     * 最新のv143ビルドツール用 C++ ATL (x86 および x64)
     * Windows用 C++ CMakeツール
 
-![Local Image](img/Setup%20for%20Windows/Setup%20for%20Windows_1.png "workload")
-![Local Image](img/Setup%20for%20Windows/Setup%20for%20Windows_2.png "workload")
-![Local Image](img/Setup%20for%20Windows/Setup%20for%20Windows_3.png "workload")
+![Local Image](img/SetupForWindows/SetupForWindows_1.png "workload")
+![Local Image](img/SetupForWindows/SetupForWindows_2.png "workload")
+![Local Image](img/SetupForWindows/SetupForWindows_3.png "workload")
 
 コンポーネント選択後、右下の「インストール」ボタンをクリックしてインストールを開始する。
 インストールが完了したら「x64 Native Tools Prompt for VS 2022」が起動できることを確認する。
@@ -48,17 +48,17 @@ OpenXRを利用したPBVRの動作にはSteamが提供するSteamVRのOpenXRラ�
 以下にSteamVRのOpenXRランタイム設定方法を説明する。
 1. SteamVRを起動し、上部のアイコンからメニューを開き「設定」を選択する。
 <p align="center">
-<img src="img/Client/Setup%20for%20Windows/Setup-for-Windows_4.png" alt="workload" width=50%>
+<img src="img/SetupForWindows/SetupForWindows_4.png" alt="workload" width=50%>
 </p>
 
 1. SteamVR設定のOpenXRを選択し「現在のOpenXRランタイム」が「SteamVR」に設定されていない場合は、「STEAMVRをOPENXRランタイムとして設定」ボタンを選択する。ユーザアカウント制御の画面が表示された場合は許可する。
 <p align="center">
-<img src="img/Client/Setup%20for%20Windows/Setup%20for%20Windows_5.png" alt="workload" width=50%>
+<img src="img/SetupForWindows/SetupForWindows_5.png" alt="workload" width=50%>
 </p>
 
 1. 「SteamVR」に設定されていることを確認する。
 <p align="center">
-<img src="img/Client/Setup%20for%20Windows/Setup%20for%20Windows_6.png" alt="workload" width=50%>
+<img src="img/SetupForWindows/SetupForWindows_6.png" alt="workload" width=50%>
 </p>
 
 ### imguiのインストール
@@ -143,7 +143,7 @@ Qtインストールするディレクトリほ選択し、カスタムインス
 * Developer and Designer Tools > CMake 
 * Developer and Designer Tools > Ninja 1.10.0
 
-![Local Image](img/Setup%20for%20Windows/Setup%20for%20Windows_7.png "workload")
+![Local Image](img/SetupForWindows/SetupForWindows_7.png "workload")
 
 コンポーネント選択後、使用許諾契約の許可やショートカット登録の設定を進めてインストールを開始する。  
 インストールが完了したら、以下のユーザ環境変数を設定する。
