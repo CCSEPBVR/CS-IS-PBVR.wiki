@@ -47,13 +47,19 @@ OpenXRを利用したPBVRの動作にはSteamが提供するSteamVRのOpenXRラ�
 使用するHMDについては、それぞれに対応したセットアップ手順を実行しておく。
 以下にSteamVRのOpenXRランタイム設定方法を説明する。
 1. SteamVRを起動し、上部のアイコンからメニューを開き「設定」を選択する。
-![Local Image](img/Setup%20for%20Windows/Setup%20for%20Windows_4.png "workload")
+<p align="center">
+<img src="img/Client/Setup%20for%20Windows/Setup%20for%20Windows_4.png" alt="workload" width=50%>
+</p>
 
 1. SteamVR設定のOpenXRを選択し「現在のOpenXRランタイム」が「SteamVR」に設定されていない場合は、「STEAMVRをOPENXRランタイムとして設定」ボタンを選択する。ユーザアカウント制御の画面が表示された場合は許可する。
-![Local Image](img/Setup%20for%20Windows/Setup%20for%20Windows_5.png "workload")
+<p align="center">
+<img src="img/Client/Setup%20for%20Windows/Setup%20for%20Windows_5.png" alt="workload" width=50%>
+</p>
 
 1. 「SteamVR」に設定されていることを確認する。
-![Local Image](img/Setup%20for%20Windows/Setup%20for%20Windows_6.png "workload")
+![Lo<p align="center">
+<img src="img/Client/Setup%20for%20Windows/Setup%20for%20Windows_6.png" alt="workload" width=50%>
+</p>
 
 ### imguiのインストール
 - [公式サイト](https://github.com/ocornut/imgui)からソースコードをクローンする。
