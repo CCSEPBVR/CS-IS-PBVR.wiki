@@ -107,7 +107,7 @@ OpenXRを利用したPBVRの動作にはSteamが提供するSteamVRのOpenXRラ�
 - 環境変数の設定
     | 変数           | 値                         |
     |----------------|----------------------------|
-    | KVS_IMGUI_DIR  | `<BASE_DIR>¥lib¥IMGUI`     |
+    | KVS_IMGUI_DIR  | `<BASE_DIR>¥lib¥imgui`     |
     
 ### OpenXR-SDKのインストール
 - [公式サイト](https://github.com/KhronosGroup/OpenXR-SDK)からソースコードをクローンする。
@@ -129,7 +129,7 @@ OpenXRを利用したPBVRの動作にはSteamが提供するSteamVRのOpenXRラ�
 - 環境変数の設定
     | 変数           | 値                         |
     |----------------|----------------------------|
-    | KVS_OPENXR_DIR | `<BASE_DIR>¥lib¥OpenXR`    |
+    | KVS_OPENXR_DIR | `<BASE_DIR>¥lib¥OpenXR-SDK`    |
 
 ## Qt & QtCreatorのインストール
 Qtの[公式Webサイト](https://www.qt.io/ja-jp/download-open-source)からQtのオープンソース版のインストーラをダウンロードして実行する。
