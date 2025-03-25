@@ -151,3 +151,15 @@ Qtインストールするディレクトリほ選択し、カスタムインス
 |変数|値|
 |:--|:--|
 |Path|C:¥Qt¥6.2.4¥msvc2019_64¥bin
+
+## QtCreatorの設定
+QtCreatorを開き[編集]->Preferenceを選択する。
+![Local Image](img/SetupForWindows/SetupForWindows_8.png "workload")
+
+キットの設定からコンパイラのC, C++がMicrosoft Visual C++ Compiler 17.X.XXXX(amd64)になっていることを確認する。
+![Local Image](img/SetupForWindows/SetupForWindows_9.png "workload")
+
+17.X.XXXでない場合はコンボボックスをクリックし17.X.XXXX(amd64)に変更する。
+変更後適用ボタンを押す。
+![Local Image](img/SetupForWindows/SetupForWindows_10.png "workload")
+
