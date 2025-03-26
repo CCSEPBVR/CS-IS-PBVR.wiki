@@ -19,38 +19,30 @@ CS-IS-PBVR/CS_server/ディレクトリの構成は以下の通りである。
 ```
 CS-IS-PBVR
 └── CS_server
-    ├── Makefile ※2     - CS_server/配下のソースコードをコンパイルする
-    ├── pbvr.conf ※2    - makeの設定ファイル
+    ├── main.cpp
+    ├── Makefile ※1     - CS_server/配下のソースコードをコンパイルする
+    ├── pbvr.conf ※1    - makeの設定ファイル
     ├── pbvr.sln
     ├── pbvr.v12.suo
-    ├── Client          - OpenGL版クライアントプログラム(旧クライアント)
     ├── Common          - プロトコル、通信、共通ライブラリ
     ├── Filter          - フィルタプログラム
     ├── FunctionParser  - 数式処理ライブラリ
-    ├── KMATH           - 並列乱数生成ライブラリKMATH
-    ├── KVS             - 可視化ライブラリ KVS
-    ├── Script          
-    ├── Server          - サーバプログラム
     ├── arch            - 各環境のコンパイラの設定ファイル
-    └── glui            - GUI用ウィジェットライブラリ
 ```
 
-※1. このKVSはクライアントプログラムでは使用されない、このKVSはサーバ上の並列可視化処理に特化した独自のバージョンである。
-※2. Windows環境ではMakefileとpbvr.confの代わりにVisual Studio用のソリューションファイルpbvr.slnを用いる。
+※1. Windows環境ではMakefileとpbvr.confの代わりにVisual Studio用のソリューションファイルpbvr.slnを用いる。
 
 pbvr.confにおいて変数の入力値を変更することで、インストールする機能を指定する。  
 pbvr.confの変数一覧を以下に示す。
 
-| 変数                | 入力値      | 説明                              |
-|---------------------|-------------|-----------------------------------|
-| PBVR_MACHINE        | 文字列      | arch/配下のコンパイル設定ファイル   |
-| PBVR_MAKE_CLIENT    | 0 or 1      | OpenGL版クライアントのサポートの有無|
-| PBVR_MAKE_FILTER    | 0 or 1      | フィルタのサポートの有無            |
-| PBVR_MAKE_SERVER    | 0 or 1      | サーバのサポートの有無              |
-| PBVR_SUPPORT_KMATH  | 0 or 1      | KMATHサポートの有無（サーバのみ) ※1   |
-| PBVR_SUPPORT_VTK    | 0 or 1      | VTKサポートの有無（フィルタのみ）   |
+| 変数                       | 入力値  | 説明                          |
+|----------------------------|--------|------------------------------|
+| PBVR_MACHINE               | 文字列  | arch/配下のコンパイル設定ファイル |
+| PBVR_MAKE_FILTER           | 0 or 1 | フィルタのサポートの有無         |
+| PBVR_MAKE_SERVER           | 0 or 1 | サーバのサポートの有無           |
+| PBVR_MAKE_KVSML_CONVERTER  | 0 or 1 | KVSMLコンバータのサポートの有無   |
+| PBVR_SUPPORT_VTK           | 0 or 1 | VTKサポートの有無（フィルタのみ） |
 
-※1. Windows版サーバでは並列乱数生成ライブラリKMATHを使用できないため、逐次乱数整数ライブラリTinyMTを用いる。  
 変数PBVR_MACHINEではコンパイル環境に応じてarch/ディレクトリ配下に格納されているMakeFileの設定ファイルを指定する。
 
 | ファイル名                       | 説明                                             |
@@ -72,8 +64,8 @@ pbvr.confの変数一覧を以下に示す。
     * Common
     * Filter
     * FunctionParser
-    * KVS_Core
-    * Server
+    * KVSMLConverter
+    * VisModule
     
     ServerプロジェクトファイルのOpenMPのサポートを有効化する例を示す。
     1. Serverを右クリックする。
@@ -158,23 +150,24 @@ KVS/kvs.confを以下の通りに編集する。
 #  KVS enable/support flags
 #  $Id: kvs.conf 1525 2013-04-11 02:58:08Z naohisa.sakamoto@gmail.com $
 #=============================================================================
-KVS_ENABLE_OPENGL     = 1
-KVS_ENABLE_GLU        = 1
-KVS_ENABLE_GLEW       = 1
-KVS_ENABLE_OPENMP     = 0
-KVS_ENABLE_DEPRECATED = 0
+KVS_ENABLE_OPENGL                = 1
+KVS_ENABLE_GLU                   = 1
+KVS_ENABLE_GLEW                  = 1
+KVS_ENABLE_OPENMP                = 0
+KVS_ENABLE_DEPRECATED            = 0
 
-KVS_SUPPORT_CUDA      = 0
-KVS_SUPPORT_GLUT      = 1
-KVS_SUPPORT_GLFW      = 0
-KVS_SUPPORT_FFMPEG    = 0
-KVS_SUPPORT_OPENCV    = 0
-KVS_SUPPORT_QT        = 1
-KVS_SUPPORT_OPENXR    = 0 #imgui並びにOpenXR-SDKをインストールしている場合は1にする。
-KVS_SUPPORT_PYTHON    = 0
-KVS_SUPPORT_MPI       = 0
-KVS_SUPPORT_EGL       = 0
-KVS_SUPPORT_OSMESA    = 0
+KVS_SUPPORT_CUDA                 = 0
+KVS_SUPPORT_GLUT                 = 1
+KVS_SUPPORT_GLFW                 = 0
+KVS_SUPPORT_FFMPEG               = 0
+KVS_SUPPORT_OPENCV               = 0
+KVS_SUPPORT_QT                   = 1
+KVS_SUPPORT_OPENXR               = 0 #imgui並びにOpenXR-SDKをインストールしている場合は1にする。
+KVS_SUPPORT_PYTHON               = 0
+KVS_SUPPORT_MPI                  = 0
+KVS_SUPPORT_EGL                  = 0
+KVS_SUPPORT_OSMESA               = 0
+KVS_SUPPORT_EXTENDED_FILE_FORMAT = 0 
 ```
 
 編集後、以下のユーザ環境変数を設定してプロンプトを再起動する。
@@ -218,36 +211,24 @@ c:¥>cd <BASE_DIR>¥lib¥KVS
     
 ## KVSMLコンバータのビルド
 ### 依存ライブラリのインストール
-
-本稿ではKVS及びVTKは事前にインストールされているものとする。<br>
+KVS及びVTKは事前にインストールされているものとする。<br>
 インストール方法は各ライブラリリポジトリを参考にする。
-
 -   [CCSEPBVR/KVS](https://github.com/CCSEPBVR/KVS)
 -   [VTK 9.2以降](https://gitlab.kitware.com/vtk/vtk)
 
-特に動的ライブラリを生成した場合、パスを通すか今後のビルド時に動的ライブラリをバイナリと同一のディレクトリにコピーする。
-
-### 設定ファイルの変更
-
-CS-IS-PBVR/kvsml_converter/Makefile.vs.defを編集する。<br>
-特に以下変数を編集する。
-
--   `KVS_INCLUDE_PATH` または `KVS_INCLUDE_OPTION` KVSのインストール先includeディレクトリ
--   `KVS_LIBRARY_PATH` または `KVS_LIBRARY_OPTION` KVSのインストール先libディレクトリ
--   `VTK_INCLUDE_PATH` または `VTK_INCLUDE_OPTION` VTKのインストール先includeディレクトリ<br>
-インクルードが例えば `vtk-9.2/vtkSmartPointer.h` ではなく `vtkSmartPointer.h` となるよう指定する
--   `VTK_LIBRARY_PATH` または  `VTK_LIBRARY_PATH` VTKのインストール先libディレクトリ
--   `CVT_ENABLE_MPI` MPI を有効化
+### 環境変数の設定
+以下の環境変数を設定する
+| 変数              | 値                                     |
+|-------------------|---------------------------------------|
+| KVS_DIR           | d:\environments\KVS\install           |
+| VTK_DIR           | d:\environments\VTK-n.n.*\install     |
+| VTK_VERSION       | n.n                                   |
+| PATH              | d:\environments\VTK-n.n.*\install\bin |
 
 ### ビルド
-
-CS-IS-PBVR/kvsml_converterで `nmake /A` を実行する。
+CS-IS-PBVR/CS_server/KVSMLConverterに移動し `nmake /A` を実行する。
 
 ### インストール
-
+CS-IS-PBVR/CS_server/KVSMLConverter/Makefile.vc.defのINSTALL_PREFIXでインストール先を設定する<br>
 ビルド成功後、 `nmake install` を実行する。
-
-### 関数マニュアルのビルド
-
-もしDoxygenをインストールしている場合、 `doxygen` コマンドなどによりHTML形式とLatex形式のマニュアルを生成することができる。
 
