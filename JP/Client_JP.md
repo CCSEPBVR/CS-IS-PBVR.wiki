@@ -511,3 +511,39 @@ VR空間ないの操作にVRコントローラの以下のスティック/ボタ
 <img src="img/Client/Client_31.png" alt="workload" width=50%>
 </p>
 
+### グリフエディタ
+<p align="center">
+<img src="img/Client/Client_32.png" alt="workload" width=50%>
+</p>
+
+* Glyph Type: グリフの形状を変更する。(Arrow,Diamond,sphere)
+* Scale Factor: グリフの大きさを一律で変更する。
+
+* Direction: グリフの「方向」の定義を変数q1~qNの中から3つ選択する。
+
+* Size グリフの「大きさ」の定義を以下の3つから選択できる。
+ * Constant: 全て同じ大きさ
+ * Variables Array: 変数q1~qNの中から1~N個以上選択する。
+ * Number of variable:使用する変数の個数を選択選択できる。
+ 
+* Distribution グリフの配置方法を選択する。
+ * Uniform Distribution: 生成するグリフ数を選択する。
+ * All Points:
+ * Every Nth Points:
+
+* Color Data グリフの「色」を定義するカラーマップを作成
+* Constant: 全て同じ色(白色)
+* Variables Array: 変数q1~qNの中から1~N個以上選択する。
+* Number of variable:使用する変数の個数を選択選択できる。
+* Applyボタン:設定を反映する。
+
+### プロットオーバーライン
+<p align="center">
+<img src="img/Client/Client_32.png" alt="workload" width=50%>
+</p>
+
+* Resolution: グラフの解像度
+* Start Point: 線分の始点
+* End Point: 線分の終点
+* Applyボタン:設定を反映する。
+
