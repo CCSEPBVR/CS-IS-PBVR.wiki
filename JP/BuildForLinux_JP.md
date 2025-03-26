@@ -285,7 +285,6 @@ KVSMLコンバータに必要な設定を以下に示す。
 export KVS_DIR=<BASE_DIR>/KVS/install
 export VTK_DIR=/usr/local
 export VTK_VERSION=n.n
-export PATH=/usr/local/bin:$PATH
 ```
 
 ### ビルド
