@@ -20,17 +20,18 @@ CS-IS-PBVR/CS_server/ディレクトリの構成は以下の通りである。
 CS-IS-PBVR
 └── CS_server
     ├── main.cpp
-    ├── Makefile ※1     - CS_server/配下のソースコードをコンパイルする
-    ├── pbvr.conf ※1    - makeの設定ファイル
+    ├── Makefile ※2     - CS_server/配下のソースコードをコンパイルする
+    ├── pbvr.conf ※2    - makeの設定ファイル
     ├── pbvr.sln
     ├── pbvr.v12.suo
     ├── Common          - プロトコル、通信、共通ライブラリ
     ├── Filter          - フィルタプログラム
     ├── FunctionParser  - 数式処理ライブラリ
     ├── arch            - 各環境のコンパイラの設定ファイル
+    ├── VisModule       - 可視化ライブラリKVS※1とサーバプログラムを統合したもの
 ```
-
-※1. Windows環境ではMakefileとpbvr.confの代わりにVisual Studio用のソリューションファイルpbvr.slnを用いる。
+※1. このKVSはクライアントプログラムでは使用されない、このKVSはサーバ上の並列可視化処理に特化した独自のバージョンである。
+※2. Windows環境ではMakefileとpbvr.confの代わりにVisual Studio用のソリューションファイルpbvr.slnを用いる。
 
 pbvr.confにおいて変数の入力値を変更することで、インストールする機能を指定する。  
 pbvr.confの変数一覧を以下に示す。
@@ -67,8 +68,8 @@ pbvr.confの変数一覧を以下に示す。
     * KVSMLConverter
     * VisModule
     
-    ServerプロジェクトファイルのOpenMPのサポートを有効化する例を示す。
-    1. Serverを右クリックする。
+    VisModuleプロジェクトファイルのOpenMPのサポートを有効化する例を示す。
+    1. VisModuleを右クリックする。
     ![Local Image](img/BuildForWindows/BuildForWindows_1.png "workload")
     
     1. プロパティを選択する。
@@ -86,6 +87,14 @@ pbvr.confの変数一覧を以下に示す。
 1. ビルド完了後、CS-IS-PBVR¥CS_server¥x64¥Release配下に、pbvr_filter.exe(フィルタ)、pbvr_server.exe(サーバ)の実行モジュールが生成されることを確認する。
 
 ### VTK用のフィルタビルド
+VTK用のフィルタのビルドにはVTK6.0以上が必要である。
+VTKライブラリのインストールについては[VTKウェブサイト](http://www.vtk.org/)を参照すること。
+また、インストールにあたってはCMake-guiにおいて以下の設定を行うこと。
+
+1. BUILD_SHARED_LIBSオプションをオンにする。
+1. CMAKE_BUILD_TYPEオプションほ”Release”にする。
+1. CMAKE_INSTALL_PREFIXをVTKをインストールする場所に設定する。
+
 以下の環境変数を設定する。
 
 | 変数              | 値                                  |
@@ -218,12 +227,12 @@ KVS及びVTKは事前にインストールされているものとする。<br>
 
 ### 環境変数の設定
 以下の環境変数を設定する
-| 変数              | 値                                     |
-|-------------------|---------------------------------------|
-| KVS_DIR           | d:\environments\KVS\install           |
-| VTK_DIR           | d:\environments\VTK-n.n.*\install     |
-| VTK_VERSION       | n.n                                   |
-| PATH              | d:\environments\VTK-n.n.*\install\bin |
+| 変数              | 値                           |
+|-------------------|-----------------------------|
+| KVS_DIR           | d:\environments\KVS\install |
+| VTK_DIR           | d:\environments\VTK\        |
+| VTK_VERSION       | n.n                         |
+| PATH              | d:\environments\VTK\bin     |
 
 ### ビルド
 CS-IS-PBVR/CS_server/KVSMLConverterに移動し `nmake /A` を実行する。
