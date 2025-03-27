@@ -29,6 +29,7 @@ CS-IS-PBVR
     ├── FunctionParser  - 数式処理ライブラリ
     ├── arch            - 各環境のコンパイラの設定ファイル
     ├── VisModule       - 可視化ライブラリKVS※1とサーバプログラムを統合したもの
+    ├── KVSMLConverter  - KVSMLコンバータ
 ```
 
 ※1. このKVSはクライアントプログラムでは使用されない、このKVSはサーバ上の並列可視化処理に特化した独自のバージョンである。
@@ -87,7 +88,7 @@ VTKライブラリのインストールについては[VTKウェブサイト](ht
 また、インストールにあたってはccmakeにおいて以下の設定を行うこと。
 
 1. BUILD_SHARED_LIBSオプションをオンにする。
-1. CMAKE_BUILD_TYPEオプションほ”Release”にする。
+1. CMAKE_BUILD_TYPEオプションを”Release”にする。
 1. CMAKE_INSTALL_PREFIXをVTKをインストールする場所に設定する。
 
 VTK用フィルタに必要な設定を以下に示す。
@@ -109,7 +110,7 @@ KVS及びVTKは事前にインストールされているものとする。<br>
 
 また、VTKのインストールにあたってはccmakeにおいて以下の設定を行うこと。
 1. BUILD_SHARED_LIBSオプションをオンにする。
-2. CMAKE_BUILD_TYPEオプションほ”Release”にする。
+2. CMAKE_BUILD_TYPEオプションを”Release”にする。
 3. CMAKE_INSTALL_PREFIXをVTKをインストールする場所に設定する。
 
 1.以下の環境変数を設定する。
@@ -118,7 +119,10 @@ KVS及びVTKは事前にインストールされているものとする。<br>
 export KVS_DIR=<BASE_DIR>/KVS/install
 export VTK_DIR=/usr/local
 export VTK_VERSION=n.n
+export LD_LIBRARY_PATH=/usr/local/lib:$LD_LIBRARY_PATH
 ```
+
+ここで、n.nには使用するVTKのバージョンを入力し、PATHはVTKライブラリのインストール環境に合わせて書き換えること。
 
 2.CS-IS-PBVR/CS_Server/pbvr.confのPBVR_MAKE_KVSML_COMVERTERを1に設定する。<br>
 3.CS-IS-PBVR/CS_server配下で下記のコマンドでビルドを行うとサーバ・フィルタと一緒にビルドされる。<br>

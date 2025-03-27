@@ -29,6 +29,7 @@ CS-IS-PBVR
     ├── FunctionParser  - 数式処理ライブラリ
     ├── arch            - 各環境のコンパイラの設定ファイル
     ├── VisModule       - 可視化ライブラリKVS※1とサーバプログラムを統合したもの
+    ├── KVSMLConverter  - KVSMLコンバータ
 ```
 ※1. このKVSはクライアントプログラムでは使用されない、このKVSはサーバ上の並列可視化処理に特化した独自のバージョンである。
 ※2. Windows環境ではMakefileとpbvr.confの代わりにVisual Studio用のソリューションファイルpbvr.slnを用いる。
@@ -92,7 +93,7 @@ VTKライブラリのインストールについては[VTKウェブサイト](ht
 また、インストールにあたってはCMake-guiにおいて以下の設定を行うこと。
 
 1. BUILD_SHARED_LIBSオプションをオンにする。
-1. CMAKE_BUILD_TYPEオプションほ”Release”にする。
+1. CMAKE_BUILD_TYPEオプションを”Release”にする。
 1. CMAKE_INSTALL_PREFIXをVTKをインストールする場所に設定する。
 
 以下の環境変数を設定する。
@@ -113,7 +114,7 @@ KVS及びVTKは事前にインストールされているものとする。<br>
 
 また、VTKのインストールにあたってはCMake-guiにおいて以下の設定を行うこと。
 - BUILD_SHARED_LIBSオプションをオンにする。
-- CMAKE_BUILD_TYPEオプションほ”Release”にする。
+- CMAKE_BUILD_TYPEオプションを”Release”にする。
 - CMAKE_INSTALL_PREFIXをVTKをインストールする場所に設定する。
 
 1.以下の環境変数を設定する。

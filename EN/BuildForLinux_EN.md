@@ -19,20 +19,17 @@ The structure of the CS-IS-PBVR/CS_server/ directory is as follows:
 ```
 CS-IS-PBVR
 └── CS_server
-    ├── Makefile    - Compile the source code under the CS_server
-    ├── pbvr.conf   - make configuration file
+    ├── main.cpp
+    ├── Makefile        - Compile the source code under the CS_server
+    ├── pbvr.conf       - make configuration file
     ├── pbvr.sln
     ├── pbvr.v12.suo
- ├── Client         - OpenGL version of client program (old client)
- ├── Common         - Protocols, Communications, Common Libraries
- ├── Filter         - Filter program
- ├── FunctionParser - Math Processing Library
- ├── KMATH          - Parallel Random Number Generation Library KMATH
- ├── KVS ※1         - Visualization Library KVS
- ├── Script          
- ├── Server         - Server program
- ├── arch           - Compiler configuration file for each environment
- └── glui           - GUI widget library
+    ├── Common          - Protocols, Communications, Common Libraries
+    ├── Filter          - Filter program
+    ├── FunctionParser  - Math Processing Library
+    ├── arch            - Compiler configuration file for each environment
+    ├── VisModule       - Integrated Visualization Library KVS*1 and Server program
+    ├── KVSMLConverter  - KVSML Converter
 ```
 
 *1. This KVS is not used in the client program, and this KVS is a proprietary version specialized for parallel visualization processing on the server. 
@@ -40,14 +37,13 @@ CS-IS-PBVR
 Specify the function to be installed by changing the input value of the variable in pbvr.conf.  
 The list of variables in pbvr.conf is shown below.
 
-| Variables | Input Values | Description |
-|---------------------|-------------|-----------------------------------|
-| PBVR_MACHINE        | String | Compilation configuration files under arch/ |
-| PBVR_MAKE_CLIENT    | 0 or 1      | Whether or not the OpenGL version of the client is supported|
-| PBVR_MAKE_FILTER    | 0 or 1      | Is there support for filters? |
-| PBVR_MAKE_SERVER    | 0 or 1      | Server Support |
-| PBVR_SUPPORT_KMATH  | 0 or 1      | KMATH Support (Server Only) |
-| PBVR_SUPPORT_VTK    | 0 or 1      | VTK Support (Filter Only) |
+| Variables                 | Input Values | Description                                 |
+|---------------------------|--------------|---------------------------------------------|
+| PBVR_MACHINE              | String       | Compilation configuration files under arch/ |
+| PBVR_MAKE_FILTER          | 0 or 1       | Is there support for filters?               |
+| PBVR_MAKE_SERVER          | 0 or 1       | Server Support                              |
+| PBVR_MAKE_KVSML_CONVERTER | 0 or 1       | Is there support for KVSML Converter?       |
+| PBVR_SUPPORT_VTK          | 0 or 1       | VTK Support (Filter Only)                   |
 
 In the variable PBVR_MACHINE, specify the configuration file of MakeFile stored under the arch/ directory according to the compilation environment. 
 
@@ -64,27 +60,27 @@ In the variable PBVR_MACHINE, specify the configuration file of MakeFile stored 
 | Makefile_machine_fugaku_clang    | Configuring Compilation in ARM Clang Mode |
 | Makefile_machine_fugaku_trad     | Configuring Compilation in Fugaku (ARM) trad Mode |
 
-Edit pbvr.conf under the 1. CS-IS-PBVR/CS_server/ directory according to the functions to be used in each environment.
+Edit pbvr.conf under the 1. CS-IS-PBVR/CS_server/ directory according to the functions to be used in each environment.<br>
 
-    An example of using the gcc compiler to build a filter and server program parallelized by OpenMP is shown below.
+An example of using the gcc compiler to build a filter and server program parallelized by OpenMP is shown below.
 
-    ```
-    PBVR_MACHINE=Makefile_machine_gcc_omp 
-    PBVR_MAKE_CLIENT=0 
-    PBVR_MAKE_FILTER=1 
-    PBVR_MAKE_SERVER=1 
-    PBVR_SUPPORT_KMATH=0 
-    ```
+```
+PBVR_MACHINE=Makefile_machine_gcc_omp 
+PBVR_MAKE_FILTER=1
+PBVR_MAKE_SERVER=1
+PBVR_MAKE_KVSML_COMVERTER=0
+PBVR_SUPPORT_VTK=0
+```
 
-Build under 1. CS-IS-PBVR/CS_server with the following command
+Build under CS-IS-PBVR/CS_server with the following command
 
-    ```
-    make -j 16
-    ```
+```
+make -j 16
+```
 
-    An executable module is created under CS-IS-PBVR/CS_server as shown below.  
-    Filter/pbvr_filter  
-    Server: Server/pbvr_server
+An executable module is created under CS-IS-PBVR/CS_server as shown below.  
+Filter: Filter/pbvr_filter  
+Server: pbvr_server
 
 ### Filter build for VTK
 VTK 6.0 or later is required to build a filter for VTK.
@@ -104,6 +100,36 @@ export VTK_INCLUDE_PATH=/usr/local/include/vtk-n.n
 ```
 
 Here, enter the version of VTK to be used in n.n, and rewrite PATH according to the installation environment of the VTK library. 
+
+### Building KVSML Converter
+KVS and VTK are assumed to be pre-installed. <br>
+For the installation method, refer to each library repository.
+ - [CCSEPBVR/KVS](https://github.com/CCSEPBVR/KVS)
+ - [VTK 9.2 or later](https://gitlab.kitware.com/vtk/vtk)
+
+The following settings must be made in ccmake when installing VTK.
+1. Turn on the BUILD_SHARED_LIBS option.
+2. Set the CMAKE_BUILD_TYPE option to "Release".
+3. Set the CMAKE_INSTALL_PREFIX to the location where you want to install VTK.
+
+1.The settings required for the VTK filter are shown below.
+
+```
+export KVS_DIR=<BASE_DIR>/KVS/install
+export VTK_DIR=/usr/local
+export VTK_VERSION=n.n
+export LD_LIBRARY_PATH=/usr/local/lib:$LD_LIBRARY_PATH
+```
+
+Here, enter the version of VTK to be used in n.n, and rewrite the path according to the installation environment of the VTK library. 
+
+2.Set PBVR_MAKE_KVSML_COMVERTER in CS-IS-PBVR/CS_Server/pbvr.conf to 1.<br>
+3.Build with the following command under CS-IS-PBVR/CS_server.
+```
+make -j 16
+```
+4.An executable module is created under CS-IS-PBVR/CS_server as shown below.<br>
+KVSMLConverter/Example/Release/kvsml-converter
 
 ## Building the Demon Particle Sampler
 Among the source code packages cloned to an arbitrary directory, the CS-IS-PBVR/IS_DaemonAndSampler/ directory is compiled by the following pbvr.conf and MakeFile. 
@@ -216,22 +242,24 @@ It is also necessary to install GLEW to reduce the environmental dependency of u
     #  KVS enable/support flags
     #  $Id: kvs.conf 1525 2013-04-11 02:58:08Z naohisa.sakamoto@gmail.com $
     #=============================================================================
-    KVS_ENABLE_OPENGL     = 1
-    KVS_ENABLE_GLU        = 1
-    KVS_ENABLE_GLEW       = 0
-    KVS_ENABLE_OPENMP     = 0
-    KVS_ENABLE_DEPRECATED = 0
+    KVS_ENABLE_OPENGL                = 1
+    KVS_ENABLE_GLU                   = 1
+    KVS_ENABLE_GLEW                  = 0
+    KVS_ENABLE_OPENMP                = 0
+    KVS_ENABLE_DEPRECATED            = 0
     
-    KVS_SUPPORT_CUDA      = 0
-    KVS_SUPPORT_GLUT      = 1
-    KVS_SUPPORT_GLFW      = 0
-    KVS_SUPPORT_FFMPEG    = 0
-    KVS_SUPPORT_OPENCV    = 0
-    KVS_SUPPORT_QT        = 1
-    KVS_SUPPORT_PYTHON    = 0
-    KVS_SUPPORT_MPI       = 0
-    KVS_SUPPORT_EGL       = 0
-    KVS_SUPPORT_OSMESA    = 0
+    KVS_SUPPORT_CUDA                 = 0
+    KVS_SUPPORT_GLUT                 = 1
+    KVS_SUPPORT_GLFW                 = 0
+    KVS_SUPPORT_FFMPEG               = 0
+    KVS_SUPPORT_OPENCV               = 0
+    KVS_SUPPORT_QT                   = 1
+    KVS_SUPPORT_OPENXR               = 0
+    KVS_SUPPORT_PYTHON               = 0
+    KVS_SUPPORT_MPI                  = 0
+    KVS_SUPPORT_EGL                  = 0
+    KVS_SUPPORT_OSMESA               = 0
+    KVS_SUPPORT_EXTENDED_FILE_FORMAT = 0
     ```
     
     After editing, add the following command to "~/.bashrc".    
@@ -271,38 +299,3 @@ Open the QTPBVR.pro under the 1. CS-IS-PBVR/QTPBVR/ directory with QtCreator.
     
 1. After the build is completed, make sure that you can execute QTPBVR with the play mark at the bottom left of the screen or Ctrl+R.
     ![Local Image](img/BuildForLinux/BuildForLinux_7.png "workload")
-    
-## Building KVSML Converter
-### Installing Dependent Libraries
-
-In this paper, KVS and VTK are assumed to be pre-installed. <br>
-For the installation method, refer to each library repository.
-
--   [CCSEPBVR/KVS](https://github.com/CCSEPBVR/KVS)
--   [VTK 9.2 or later](https://gitlab.kitware.com/vtk/vtk)
-
-In particular, if you have generated a dynamic library, you can either pass it through the path or copy it to the same directory as the binary on future builds.
-
-### Modifying the Configuration File
-
-Edit CS-IS-PBVR/kvsml_converter/Makefile.def. <br>
-In particular, edit the following variables:
-
-- 'KVS_INCLUDE_PATH' or 'KVS_INCLUDE_OPTION' KVS installation location include directory
-- 'KVS_LIBRARY_PATH' or 'KVS_LIBRARY_OPTION' KVS installation lib directory
-- 'VTK_INCLUDE_PATH' or 'VTK_INCLUDE_OPTION' VTK installation directory <br>
-Specify that the include should be 'vtkSmartPointer.h' instead of e.g. 'vtk-9.2/vtkSmartPointer.h'
-- 'VTK_LIBRARY_PATH' or 'VTK_LIBRARY_PATH' The lib directory where VTK is installed
-- Enable 'CVT_ENABLE_MPI' MPI
-
-### Build
-
-Run 'make' on CS-IS-PBVR/kvsml_converter.
-
-### Installation
-
-After the build succeeds, execute 'make install'. 
-
-### Building the Function Manual
-
-If you have Doxygen installed, you can use the 'doxygen' command to generate manuals in HTML and Latex formats. 

@@ -19,38 +19,32 @@ The structure of the CS-IS-PBVR/CS_server/ directory is as follows:
 ```
 CS-IS-PBVR
 └── CS_server
+    ├── main.cpp
     ├── Makefile *2     - Compile the source code under the CS_server
     ├── pbvr.conf *2    - make configuration file
     ├── pbvr.sln
     ├── pbvr.v12.suo
- ├── Client             - OpenGL version of client program (old client)
- ├── Common             - Protocols, Communications, Common Libraries
- ├── Filter             - Filter program
- ├── FunctionParser     - Math Processing Library
- ├── KMATH              - Parallel Random Number Generation Library KMATH
- ├── KVS                - Visualization Library KVS
- ├── Script          
- ├── Server             - Server program
- ├── arch               - Compiler configuration file for each environment
- └── glui               - GUI widget library
+    ├── Common          - Protocols, Communications, Common Libraries
+    ├── Filter          - Filter program
+    ├── FunctionParser  - Math Processing Library
+    ├── arch            - Compiler configuration file for each environment
+    ├── VisModule       - Integrated Visualization Library KVS*1 and Server program
+    ├── KVSMLConverter  - KVSML Converter
 ```
-
-*1. This KVS is not used in the client program, and this KVS is a proprietary version specialized for parallel visualization processing on the server. 
-※2. In the Windows environment, the solution file pbvr.sln for Visual Studio is used instead of Makefile and pbvr.conf. 
+*1. This KVS is not used in the client program, and this KVS is a proprietary version specialized for parallel visualization processing on the server. <br>
+*2. In the Windows environment, the solution file pbvr.sln for Visual Studio is used instead of Makefile and pbvr.conf. 
 
 Specify the function to be installed by changing the input value of the variable in pbvr.conf.  
 The list of variables in pbvr.conf is shown below.
 
-| Variables | Input Values | Description |
-|---------------------|-------------|-----------------------------------|
-| PBVR_MACHINE        | String | Compilation configuration files under arch/ |
-| PBVR_MAKE_CLIENT    | 0 or 1      | Whether or not the OpenGL version of the client is supported|
-| PBVR_MAKE_FILTER    | 0 or 1      | Is there support for filters? |
-| PBVR_MAKE_SERVER    | 0 or 1      | Server Support |
-| PBVR_SUPPORT_KMATH  | 0 or 1      | KMATH support (server only) *1 |
-| PBVR_SUPPORT_VTK    | 0 or 1      | VTK Support (Filter Only) |
+| Variables                 | Input Values | Description                                 |
+|---------------------------|--------------|---------------------------------------------|
+| PBVR_MACHINE              | String       | Compilation configuration files under arch/ |
+| PBVR_MAKE_FILTER          | 0 or 1       | Is there support for filters?               |
+| PBVR_MAKE_SERVER          | 0 or 1       | Server Support                              |
+| PBVR_MAKE_KVSML_CONVERTER | 0 or 1       | Is there support for KVSML Converter?       |
+| PBVR_SUPPORT_VTK          | 0 or 1       | VTK Support (Filter Only)                   |
 
-※1. Since the parallel random number generation library KMATH cannot be used in the Windows version of the server, the sequential random number integer library TinyMT is used.  
 In the variable PBVR_MACHINE, specify the configuration file of MakeFile stored under the arch/ directory according to the compilation environment.
 
 | File Name | Description |
@@ -72,11 +66,11 @@ Execute the pbvr.sln under the 1. CS-IS-PBVR/CS_server directory and start MSVC.
     * Common
     * Filter
     * FunctionParser
-    * KVS_Core
-    * Server
+    * KVSMLConverter
+    * VisModule
     
-    An example of enabling OpenMP support in the Server project file is shown below.
-    1. Right-click on Server.
+    An example of enabling OpenMP support in the VisModule project file is shown below.
+    1. Right-click on VisModule.
     ![Local Image](img/BuildForWindows/BuildForWindows_1.png "workload")
     
     1. Select a property.
@@ -94,6 +88,12 @@ Execute the pbvr.sln under the 1. CS-IS-PBVR/CS_server directory and start MSVC.
 1. After the build is completed, make sure that the executable module of pbvr_filter.exe (filter) and pbvr_server.exe (server) is generated under CS-IS-PBVR\CS_server x64\Release.
 
 ### Filter build for VTK
+VTK 6.0 or later is required to build a filter for VTK. For information on installing the VTK library, refer to the [VTK website](http://www.vtk.org/). Also, when installing, perform the following settings in CMake-gui.
+
+1. Turn on the BUILD_SHARED_LIBS option.
+1. Set the CMAKE_BUILD_TYPE option to "Release".
+1. Set the CMAKE_INSTALL_PREFIX to the location where you want to install VTK.
+
 Set the following environment variables:
 
 | Variables | Value |
@@ -103,6 +103,31 @@ Set the following environment variables:
 | VTK_INCLUDE_PATH  | d:\environments\VTK\include\vtk-n.n |
 
 Here, enter the version of VTK to be used in n.n, and rewrite the path according to the installation environment of the VTK library. 
+
+### Building KVSML Converter
+KVS and VTK are assumed to be pre-installed. <br>
+For the installation method, refer to each library repository.
+ - [CCSEPBVR/KVS](https://github.com/CCSEPBVR/KVS)
+ - [VTK 9.2 or later](https://gitlab.kitware.com/vtk/vtk)
+
+The following settings must be made in CMake-gui when installing VTK.
+ - Turn on the BUILD_SHARED_LIBS option.
+ - Set the CMAKE_BUILD_TYPE option to "Release".
+ - Set the CMAKE_INSTALL_PREFIX to the location where you want to install VTK.
+
+1.Set the following environment variables
+
+| Variables         | Value                       |
+|-------------------|-----------------------------|
+| KVS_DIR           | d:\environments\KVS\install |
+| VTK_DIR           | d:\environments\VTK         |
+| VTK_VERSION       | n.n                         |
+| PATH              | d:\environments\VTK\bin     |
+
+Here, enter the version of VTK to be used in n.n, and rewrite the path according to the installation environment of the VTK library. 
+
+2.Run 'nmake /A' on CS-IS-PBVR/CS_server/KVSMLConverter.<br>
+3.After the build is completed, make sure that the executable module of kvsml-converter.exe is generated under CS-IS-PBVR/CS_server/KVSMLConverter/Example/Release.
 
 ## Building the Client
 This client program is built using the improved [proprietary version of KVS](https://github.com/TO0603/KVS) instead of the original KVS.
@@ -158,23 +183,24 @@ Edit KVS/kvs.conf as follows:
 #  KVS enable/support flags
 #  $Id: kvs.conf 1525 2013-04-11 02:58:08Z naohisa.sakamoto@gmail.com $
 #=============================================================================
-KVS_ENABLE_OPENGL     = 1
-KVS_ENABLE_GLU        = 1
-KVS_ENABLE_GLEW       = 1
-KVS_ENABLE_OPENMP     = 0
-KVS_ENABLE_DEPRECATED = 0
+KVS_ENABLE_OPENGL                = 1
+KVS_ENABLE_GLU                   = 1
+KVS_ENABLE_GLEW                  = 1
+KVS_ENABLE_OPENMP                = 0
+KVS_ENABLE_DEPRECATED            = 0
 
-KVS_SUPPORT_CUDA      = 0
-KVS_SUPPORT_GLUT      = 1
-KVS_SUPPORT_GLFW      = 0
-KVS_SUPPORT_FFMPEG    = 0
-KVS_SUPPORT_OPENCV    = 0
-KVS_SUPPORT_QT        = 1
-KVS_SUPPORT_OPENXR    = 0 # Set to 1 if ImGui and OpenXR-SDK are installed.
-KVS_SUPPORT_PYTHON    = 0
-KVS_SUPPORT_MPI       = 0
-KVS_SUPPORT_EGL       = 0
-KVS_SUPPORT_OSMESA    = 0
+KVS_SUPPORT_CUDA                 = 0
+KVS_SUPPORT_GLUT                 = 1
+KVS_SUPPORT_GLFW                 = 0
+KVS_SUPPORT_FFMPEG               = 0
+KVS_SUPPORT_OPENCV               = 0
+KVS_SUPPORT_QT                   = 1
+KVS_SUPPORT_OPENXR               = 0 # Set to 1 if ImGui and OpenXR-SDK are installed.
+KVS_SUPPORT_PYTHON               = 0
+KVS_SUPPORT_MPI                  = 0
+KVS_SUPPORT_EGL                  = 0
+KVS_SUPPORT_OSMESA               = 0
+KVS_SUPPORT_EXTENDED_FILE_FORMAT = 0 
 ```
 
 After editing, set the following user environment variables and restart the prompt.
@@ -215,39 +241,3 @@ Open the QTPBVR.pro under the 1. CS-IS-PBVR/QTPBVR/ directory with QtCreator.
     
 1. After the build is completed, make sure that you can execute QTPBVR with the play mark at the bottom left of the screen or Ctrl+R.
     ![Local Image](img/BuildForWindows/BuildForWindows_12.png "workload")
-    
-## Building KVSML Converter
-### Installing Dependent Libraries
-
-In this paper, KVS and VTK are assumed to be pre-installed. <br>
-For the installation method, refer to each library repository.
-
--   [CCSEPBVR/KVS](https://github.com/CCSEPBVR/KVS)
--   [VTK 9.2 or later](https://gitlab.kitware.com/vtk/vtk)
-
-In particular, if you have generated a dynamic library, you can either pass it through the path or copy it to the same directory as the binary on future builds.
-
-### Modifying the Configuration File
-
-CS-IS-PBVR/kvsml_converter/Makefile.vs.defを編集する。 <br>
-In particular, edit the following variables:
-
-- 'KVS_INCLUDE_PATH' or 'KVS_INCLUDE_OPTION' KVS installation location include directory
-- 'KVS_LIBRARY_PATH' or 'KVS_LIBRARY_OPTION' KVS installation lib directory
-- 'VTK_INCLUDE_PATH' or 'VTK_INCLUDE_OPTION' VTK installation directory <br>
-Specify that the include should be 'vtkSmartPointer.h' instead of e.g. 'vtk-9.2/vtkSmartPointer.h'
-- 'VTK_LIBRARY_PATH' or 'VTK_LIBRARY_PATH' The lib directory where VTK is installed
-- Enable 'CVT_ENABLE_MPI' MPI
-
-### Build
-
-Run 'nmake /A' on CS-IS-PBVR/kvsml_converter.
-
-### Installation
-
-After the build is successful, execute 'nmake install'. 
-
-### Building the Function Manual
-
-If you have Doxygen installed, you can use the 'doxygen' command to generate manuals in HTML and Latex formats.
-

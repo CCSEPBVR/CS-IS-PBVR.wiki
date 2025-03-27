@@ -10,6 +10,8 @@ The KVSML converter is a library that converts various file formats used as outp
 -   [CCSEPBVR/KVS](https://github.com/CCSEPBVR/KVS)
 -   [VTK 9.2 or later](https://gitlab.kitware.com/vtk/vtk)
 
+<!--
+
 ## Recommended Environment
 
 - OpenMPI or MS MPI
@@ -137,21 +139,25 @@ It is stored below Example/Input.
 | convert\*.xml     | Input files for kvsml-converter and kvsml-converter-mpi. |
 | merge-config0.xml | Example of a merge configuration file for multi-block data |
 
-## Simple execution of sample code
+-->
 
-After a successful build, a binary called kvsml-example will be generated in Example/Release, or in /bin.<br>
-This binary takes a specific file under Example/Input as input and executes the sample code example below. <br>
-Here, the simplest vtu2kvsml is executed below.
+## How to do it
+
+After a successful build, a binary called kvsml-converter will be generated in Example/Release, or in /bin.<br>
+The binary converts a input file to KVSML format and saves it in a output directory.<br>
+The output file is a set of KVSML files and PFI/PFL files describing its metadata.<br>
+Here is how to do it.
 
 ```bash
-<path>/kvsml-example vtu2kvsml <path to Example/Input> <output destination>
+<path>/kvsml-converter <path to Example/Input> <output destination>
 ```
 
-If the root directory of kvsml-example is the current directory, the following command is used.
+If the current directory is CS-IS-PBVR/CS_server/KVSMLConverter, the following command is used.
 
 ```bash
-# Destination./fire_ug
-Example/Release/kvsml-example vtu2kvsml ./Example/Input ./fire_ug
+# path to input file:Example/Input/VTKExamples/src/Testing/Data/fire_ug.vtu
+# Destination:fire_ug
+Example/Release/kvsml-converter ./Example/Input/VTKExamples/src/Testing/Data/fire_ug.vtu ./fire_ug
 ```
 
 When executed, the following files will be created.
@@ -164,6 +170,30 @@ When executed, the following files will be created.
 -   fire_ug.pfi
 - fire_ug.pfl
 
+Convert .vtu time series files to KVSML format as an example of a time series file.<br>
+Use wildcards(*) to specify time series files as input files.<br>
+For macOS or Linux, input files must be enclosed in single quotes.<br>
+For Windows, input files must be specified without single quotation marks.<br>
+If the current directory is CS-IS-PBVR/CS_server/KVSMLConverter, the following command is used.
+
+```bash
+# path to input file:Example/Input/Tetra/tetra_only_*.vtu
+# Destination:Tetra
+(macOS or Linux):Example/Release/kvsml-converter 'Example/Input/Tetra/tetra_only_*.vtu' Tetra
+(Windows):Example\Release\kvsml-converter.exe Example\Input\Tetra\tetra_only_*.vtu Tetra
+```
+
+When executed, the following files will be created.
+
+-   A set of KVSML files.(*:0~9)
+    -   tetra_only_1_0000*_0000001_0000001.kvsml
+    -   tetra_only_1_00000_0000001_0000001_coord.dat
+    -   tetra_only_1_00000_0000001_0000001_connect.dat
+    -   tetra_only_1_0000*_0000001_0000001_value.dat
+-   tetra_only_1.pfi
+-   tetra_only.pfl
+
+<!--
 ## Sample List
 
 The following example is stored below.
@@ -193,7 +223,7 @@ The following example is stored below.
 | VtuExample.cpp       | PointVtu2Kvsml          | Reads VTU format files for points only.                           |
 | VtuExample.cpp       | LineVtu2Kvsml           | Reads VTU format files for lines only.                            |
 | VtuExample.cpp       | TriangleVtu2Kvsml       | Reads VTU format files for triangles only.                        |
-
+-->
 
 ## List of input examples
 
