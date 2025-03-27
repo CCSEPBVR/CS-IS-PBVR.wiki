@@ -193,7 +193,6 @@ When executed, the following files will be created.
 -   tetra_only_1.pfi
 -   tetra_only.pfl
 
-<!--
 ## Sample List
 
 The following example is stored below.
@@ -201,8 +200,8 @@ The following example is stored below.
 | File Name            | Function Name           | Overview                                                             |
 |----------------------|-------------------------|----------------------------------------------------------------------|
 | AVSExample.cpp       | AvsUcd2Kvsml            | Reads AVS UCD files.                                               |
-| CgnsExample.cpp      | Cgns2Kvsml              | Reads CGNS files (not executable from kvsml-converter).           |
-| EnSightExample.cpp    | Case2Kvsml             | Reads EnSight Gold binary files (not executable from kvsml-converter). |
+| CgnsExample.cpp      | Cgns2Kvsml              | Reads CGNS files                                                  |
+| EnSightExample.cpp    | Case2Kvsml             | Reads EnSight Gold binary files                                   |
 | Plot3dExample.cpp    | Plot3d2Kvsml            | Reads PLOT3D files.                                               |
 | PvtsExample.cpp      | Pvts2Kvsml              | Reads PVTS format files.                                          |
 | PvtuExample.cpp      | Pvtu2Kvsml              | Reads a single PVTU format file.                                  |
@@ -223,7 +222,6 @@ The following example is stored below.
 | VtuExample.cpp       | PointVtu2Kvsml          | Reads VTU format files for points only.                           |
 | VtuExample.cpp       | LineVtu2Kvsml           | Reads VTU format files for lines only.                            |
 | VtuExample.cpp       | TriangleVtu2Kvsml       | Reads VTU format files for triangles only.                        |
--->
 
 ## List of input examples
 
