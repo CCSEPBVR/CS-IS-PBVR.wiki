@@ -84,7 +84,7 @@ pbvr.confの変数一覧を以下に示す。
 ### VTK用のフィルタビルド
 VTK用のフィルタのビルドにはVTK6.0以上が必要である。
 VTKライブラリのインストールについては[VTKウェブサイト](http://www.vtk.org/)を参照すること。
-また、インストールにあたってはCMake-guiにおいて以下の設定を行うこと。
+また、インストールにあたってはccmakeにおいて以下の設定を行うこと。
 
 1. BUILD_SHARED_LIBSオプションをオンにする。
 1. CMAKE_BUILD_TYPEオプションほ”Release”にする。
@@ -99,6 +99,34 @@ export VTK_INCLUDE_PATH=/usr/local/include/vtk-n.n
 ```
 
 ここで、n.nには使用するVTKのバージョンを入力し、PATHはVTKライブラリのインストール環境に合わせて書き換えること。
+
+### KVSMLコンバータのビルド
+KVS及びVTKは事前にインストールされているものとする。<br>
+インストール方法は各ライブラリリポジトリを参考にする。
+
+-   [CCSEPBVR/KVS](https://github.com/CCSEPBVR/KVS)
+-   [VTK 9.2以降](https://gitlab.kitware.com/vtk/vtk)
+
+また、VTKのインストールにあたってはccmakeにおいて以下の設定を行うこと。
+1. BUILD_SHARED_LIBSオプションをオンにする。
+2. CMAKE_BUILD_TYPEオプションほ”Release”にする。
+3. CMAKE_INSTALL_PREFIXをVTKをインストールする場所に設定する。
+
+1.以下の環境変数を設定する。
+
+```
+export KVS_DIR=<BASE_DIR>/KVS/install
+export VTK_DIR=/usr/local
+export VTK_VERSION=n.n
+```
+
+2.CS-IS-PBVR/CS_Server/pbvr.confのPBVR_MAKE_KVSML_COMVERTERを1に設定する。<br>
+3.CS-IS-PBVR/CS_server配下で下記のコマンドでビルドを行うとサーバ・フィルタと一緒にビルドされる。<br>
+```
+make -j 16
+```
+4.以下の場所に実行モジュールが作成される。<br>
+CS-IS-PBVR/CS_server/KVSMLConverter/Example/Release/kvsml-converter
 
 ## デーモン・粒子サンプラのビルド
 任意のディレクトリにクローンされたソースコードパッケージの中でCS-IS-PBVR/IS_DaemonAndSampler/ディレクトリは以下のpbvr.conf、MakeFileによってコンパイルされる。
@@ -267,31 +295,3 @@ KVSは描画基盤ソフトウェアとしてOpenGLを利用する。
     
 1. ビルド完了後、画面左下の再生マークまたはCtrl+RでQTPBVRの実行ができることを確認する。
     ![Local Image](img/BuildForLinux/BuildForLinux_7.png "workload")
-    
-## KVSMLコンバータのビルド
-### 依存ライブラリのインストール
-
-本稿ではKVS及びVTKは事前にインストールされているものとする。<br>
-インストール方法は各ライブラリリポジトリを参考にする。
-
--   [CCSEPBVR/KVS](https://github.com/CCSEPBVR/KVS)
--   [VTK 9.2以降](https://gitlab.kitware.com/vtk/vtk)
-
-### 環境変数の変更
-
-KVSMLコンバータに必要な設定を以下に示す。
-
-```
-export KVS_DIR=<BASE_DIR>/KVS/install
-export VTK_DIR=/usr/local
-export VTK_VERSION=n.n
-```
-
-### ビルド
-
-CS-IS-PBVR/CS_server/KVSMLConverterで `make` を実行する。
-
-### インストール
-
-CS-IS-PBVR/CS_server/KVSMLConverter/Makefile.defのINSTALL_PREFIXでインストール先を設定する<br>
-ビルド成功後、 `make install` を実行する。

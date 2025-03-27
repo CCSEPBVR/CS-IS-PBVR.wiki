@@ -100,6 +100,35 @@ export VTK_INCLUDE_PATH=/usr/local/include/vtk-n.n
 
 ここで、n.nには使用するVTKのバージョンを入力し、PATHはVTKライブラリのインストール環境に合わせて書き換えること。
 
+### KVSMLコンバータのビルド
+KVS及びVTKは事前にインストールされているものとする。<br>
+インストール方法は各ライブラリリポジトリを参考にする。
+
+-   [CCSEPBVR/KVS](https://github.com/CCSEPBVR/KVS)
+-   [VTK 9.2以降](https://gitlab.kitware.com/vtk/vtk)
+
+また、VTKのインストールにあたってはccmakeにおいて以下の設定を行うこと。
+1. BUILD_SHARED_LIBSオプションをオンにする。
+2. CMAKE_BUILD_TYPEオプションほ”Release”にする。
+3. CMAKE_INSTALL_PREFIXをVTKをインストールする場所に設定する。
+
+1.以下の環境変数を設定する。
+
+```
+export KVS_DIR=<BASE_DIR>/KVS/install
+export VTK_DIR=/usr/local
+export VTK_VERSION=n.n
+export DYLD_LIBRARY_PATH=/usr/local/lib:$DYLD_LIBRARY_PATH
+```
+
+2.CS-IS-PBVR/CS_Server/pbvr.confのPBVR_MAKE_KVSML_COMVERTERを1に設定する。<br>
+3.CS-IS-PBVR/CS_server配下で下記のコマンドでビルドを行うとサーバ・フィルタと一緒にビルドされる。<br>
+```
+make -j 16
+```
+4.以下の場所に実行モジュールが作成される。<br>
+CS-IS-PBVR/CS_server/KVSMLConverter/Example/Release/kvsml-converter
+
 ## クライアントのビルド
 クライアントプログラムは可視化ライブラリ[KVS](https://github.com/naohisas/KVS)と統合開発環境Qt Creatorを利用してビルドする。
 
@@ -177,34 +206,3 @@ export VTK_INCLUDE_PATH=/usr/local/include/vtk-n.n
     
 1. ビルド完了後、画面左下の再生マークまたはCtrl+RでQTPBVRの実行ができることを確認する。
     ![Local Image](img/BuildForMac/BuildForMac_7.png "workload")
-
-## KVSMLコンバータのビルド
-### 依存ライブラリのインストール
-
-本稿ではKVS及びVTKは事前にインストールされているものとする。<br>
-インストール方法は各ライブラリリポジトリを参考にする。
-
--   [CCSEPBVR/KVS](https://github.com/CCSEPBVR/KVS)
--   [VTK 9.2以降](https://gitlab.kitware.com/vtk/vtk)
-
-特に動的ライブラリを生成した場合、パスを通すか今後のビルド時に動的ライブラリをバイナリと同一のディレクトリにコピーする。
-
-### 環境変数の変更
-
-KVSMLコンバータに必要な設定を以下に示す。
-
-```
-export KVS_DIR=<BASE_DIR>/KVS/install
-export VTK_DIR=/usr/local
-export VTK_VERSION=n.n
-export DYLD_LIBRARY_PATH=/usr/local/lib:$DYLD_LIBRARY_PATH
-```
-
-### ビルド
-
-CS-IS-PBVR/CS_server/KVSMLConverterで `make` を実行する。
-
-### インストール
-
-CS-IS-PBVR/CS_server/KVSMLConverter/Makefile.defのINSTALL_PREFIXでインストール先を設定する<br>
-ビルド成功後、 `make install` を実行する。

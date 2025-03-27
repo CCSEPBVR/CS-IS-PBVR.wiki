@@ -105,6 +105,31 @@ VTKライブラリのインストールについては[VTKウェブサイト](ht
 
 ここで、n.nには使用するVTKのバージョンを入力し、パスはVTKライブラリのインストール環境に合わせて書き換えること。
 
+### KVSMLコンバータのビルド
+KVS及びVTKは事前にインストールされているものとする。<br>
+インストール方法は各ライブラリリポジトリを参考にする。
+-   [CCSEPBVR/KVS](https://github.com/CCSEPBVR/KVS)
+-   [VTK 9.2以降](https://gitlab.kitware.com/vtk/vtk)
+
+また、VTKのインストールにあたってはCMake-guiにおいて以下の設定を行うこと。
+- BUILD_SHARED_LIBSオプションをオンにする。
+- CMAKE_BUILD_TYPEオプションほ”Release”にする。
+- CMAKE_INSTALL_PREFIXをVTKをインストールする場所に設定する。
+
+1.以下の環境変数を設定する。
+
+| 変数              | 値                           |
+|-------------------|-----------------------------|
+| KVS_DIR           | d:\environments\KVS\install |
+| VTK_DIR           | d:\environments\VTK         |
+| VTK_VERSION       | n.n                         |
+| PATH              | d:\environments\VTK\bin     |
+
+ここで、n.nには使用するVTKのバージョンを入力し、パスはVTKライブラリのインストール環境に合わせて書き換えること。
+
+2.CS-IS-PBVR/CS_server/KVSMLConverterに移動し `nmake /A` を実行してビルドする。<br>
+3.CS-IS-PBVR/CS_server/KVSMLConverter/Example/Releaseにkvsml-converter.exeの実行モジュールが生成されることを確認する。
+
 ## クライアントのビルド
 本クライアントプログラムは、オリジナルのKVSではなく改良した[独自バージョンのKVS](https://github.com/TO0603/KVS)を利用してビルドされる。
 * GLUTのインストール  
@@ -217,27 +242,3 @@ c:¥>cd <BASE_DIR>¥lib¥KVS
     
 1. ビルド完了後、画面左下の再生マークまたはCtrl+RでQTPBVRの実行ができることを確認する。
     ![Local Image](img/BuildForWindows/BuildForWindows_12.png "workload")
-    
-## KVSMLコンバータのビルド
-### 依存ライブラリのインストール
-KVS及びVTKは事前にインストールされているものとする。<br>
-インストール方法は各ライブラリリポジトリを参考にする。
--   [CCSEPBVR/KVS](https://github.com/CCSEPBVR/KVS)
--   [VTK 9.2以降](https://gitlab.kitware.com/vtk/vtk)
-
-### 環境変数の設定
-以下の環境変数を設定する
-| 変数              | 値                           |
-|-------------------|-----------------------------|
-| KVS_DIR           | d:\environments\KVS\install |
-| VTK_DIR           | d:\environments\VTK\        |
-| VTK_VERSION       | n.n                         |
-| PATH              | d:\environments\VTK\bin     |
-
-### ビルド
-CS-IS-PBVR/CS_server/KVSMLConverterに移動し `nmake /A` を実行する。
-
-### インストール
-CS-IS-PBVR/CS_server/KVSMLConverter/Makefile.vc.defのINSTALL_PREFIXでインストール先を設定する<br>
-ビルド成功後、 `nmake install` を実行する。
-
