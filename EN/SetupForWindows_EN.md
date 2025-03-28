@@ -147,3 +147,15 @@ After the installation is complete, set the following user environment variables
 |variable|value|
 |:--|:--|
 |Path|C:¥Qt¥6.2.4¥msvc2019_64¥bin
+
+## QtCreator Settings  
+
+Open QtCreator and select **[Edit] -> Preferences**.  
+![Local Image](img/SetupForWindows/SetupForWindows_8.png "workload")  
+
+In the **Kits** settings, check that the C and C++ compilers are set to **Microsoft Visual C++ Compiler 17.X.XXXX (amd64)**.  
+![Local Image](img/SetupForWindows/SetupForWindows_9.png "workload")  
+
+If it is not **17.X.XXXX**, click the combo box and select **17.X.XXXX (amd64)**.  
+Then, click the **Apply** button.  
+![Local Image](img/SetupForWindows/SetupForWindows_10.png "workload")  

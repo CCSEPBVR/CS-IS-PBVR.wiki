@@ -484,16 +484,42 @@ Object Manipulation Method
 * Zoom Out Hold down the left and right Index triggers and move the left and right controllers apart.
 <p align="center"> <img src="img/Client/Client_29.png" alt="workload" width=50%> </p>
 
-* Remote Desktop
-<p align="center"> <img src="img/Client/Client_30.png" alt="workload" width=50%> </p>
+### Glyph Editor
+<p align="center">
+<img src="img/Client/Client_32.png" alt="workload" width=50%>
+</p>
 
-* Show/Hide Switch using the Y/B buttons on the controller.
-* Operation Control the mouse cursor with the pointer extending from the controller.
-* Execute Click using the Index trigger of the controller with the pointer extended.
+- **Glyph Type**: Change the shape of the glyph. (Arrow, Diamond, Sphere)  
+- **Scale Factor**: Adjust the size of the glyph uniformly.  
 
-Virtual Keyboard
-* Operation Select buttons using the pointer extending from the controller.
-* Execute Execute by pressing the Index trigger of the controller with the pointer extended.
-* Note You cannot close windows in PBVR by selecting the "×" button in the upper-right corner of each window using the VR pointer. To close a window, select the window and then use the "Escape" key on the virtual keyboard or the "Alt + F4" button to close the window.
+- **Direction**: Select three variables from q1 to qN to define the "direction" of the glyph.  
 
-<p align="center"> <img src="img/Client/Client_31.png" alt="workload" width=50%> </p>
+- **Size**: Define the "size" of the glyph by choosing from the following options:  
+  - **Constant**: All glyphs have the same size.  
+  - **Variables Array**: Select one or more variables from q1 to qN.  
+  - **Number of variable**: Choose the number of variables to use.  
+
+- **Distribution**: Choose how the glyphs are distributed.  
+  - **Uniform Distribution**: Distribute glyphs using a uniform random distribution.  
+    - **Number of Sample Points**: Choose the number of glyphs to generate.  
+    - **Seeds**: Enter an integer seed for the random number generator.  
+  - **All Points**: Place glyphs at all grid points.  
+  - **Every Nth Points**: Place glyphs at every N-th grid point.  
+    - **Stride**: Enter an integer value for N (maximum value: 10,000).  
+
+- **Color Data**: Create a colormap to define the "color" of the glyph.  
+  - **Constant**: All glyphs have the same color (white).  
+  - **Variables Array**: Select one or more variables from q1 to qN.  
+  - **Number of variable**: Choose the number of variables to use.  
+  - **Apply Button**: Apply the settings.  
+
+### Plot Over Line
+<p align="center">
+<img src="img/Client/Client_33.png" alt="workload" width=50%>
+</p>
+
+- **Resolution**: Graph resolution.  
+- **Start Point**: Starting point of the line segment.  
+- **End Point**: Ending point of the line segment.  
+- **Apply Button**: Apply the settings.  
+

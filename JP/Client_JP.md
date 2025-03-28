@@ -494,23 +494,6 @@ VR空間ないの操作にVRコントローラの以下のスティック/ボタ
 <img src="img/Client/Client_29.png" alt="workload" width=50%>
 </p>
 
-リモートデスクトップ
-<p align="center">
-<img src="img/Client/Client_30.png" alt="workload" width=50%>
-</p>
-
-* 表示・非表示 コントローラのY/Bボタンで切り替え。
-* 操作 コントローラから伸びているポインターでマウスカーソルの操作
-* 実行 ポインターが伸びているコントローラのIndexトリガーでクリック操作
-
-バーチャルキーボード
-* 操作 コントローラから伸びているポインターでボタンの選択
-* 実行 ポインターず伸びているコントローラのIndexトリガーで実行
-※PBVRの各種ウィンドウの右上の×ボタンをVR上のポインターで選択して閉じることはできません。  閉じる場合はウィンドウを選択後にバーチャルキーボードの「Escape」キー、または「Alt + F4」の「×」キーでウィンドウを閉じてください。
-<p align="center">
-<img src="img/Client/Client_31.png" alt="workload" width=50%>
-</p>
-
 ### グリフエディタ
 <p align="center">
 <img src="img/Client/Client_32.png" alt="workload" width=50%>
