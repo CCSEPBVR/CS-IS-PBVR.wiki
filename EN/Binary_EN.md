@@ -8,6 +8,17 @@ sudo xattr -rc *
 ```
 
 ## CS
+### KVSML Converter
+The load module of the KVSML Converter is available in a sequential version.
+It can be used by copying the load module of each environment to an appropriate directory in the PATH.
+The SGI8600 login node can use the load module for Linux.
+The configuration of the load module is as follows.(v.x.x.x is version.)
+| Models        | Parallelization | Directory Name/Load Module Name           |
+|---------------|-----------------|-------------------------------------------|
+| Linux 64bit   | Serial process  | v.x.x.x_Linux/kvsml-converter             |
+| Mac 64bit     | Serial process  | v.x.x.x_Mac/kvsml-converter               |
+| Windows 64bit | Serial process  | v.x.x.x_Windows_DESKTOP/kvsml-converter   |
+
 ### Filters
 The load module of the filter program is available in a sequential version, an OpenMP version for thread parallel processing, and an MPI + OpenMP version for massively parallel processing.
 It can be used by copying the load module of each environment to an appropriate directory in the PATH.
