@@ -513,6 +513,10 @@ Object Manipulation Method
   - **Number of variable**: Choose the number of variables to use.  
   - **Apply Button**: Apply the settings.  
 
+<p align="center">
+<img src="img/Client/Client_35.png" alt="workload" width=50%>
+</p>
+
 ### Plot Over Line
 <p align="center">
 <img src="img/Client/Client_33.png" alt="workload" width=50%>
@@ -523,3 +527,6 @@ Object Manipulation Method
 - **End Point**: Ending point of the line segment.  
 - **Apply Button**: Apply the settings.  
 
+<p align="center">
+<img src="img/Client/Client_34.png" alt="workload" width=50%>
+</p>

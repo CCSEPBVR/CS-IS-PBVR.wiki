@@ -523,6 +523,10 @@ VR空間ないの操作にVRコントローラの以下のスティック/ボタ
   * Variables Array: 変数q1 ~ qNの中から1 ~ N個以上選択する。
   * Number of variable:使用する変数の個数を選択選択できる。
   * Applyボタン:設定を反映する。
+  
+<p align="center">
+<img src="img/Client/Client_35.png" alt="workload" width=50%>
+</p>
 
 ### プロットオーバーライン
 <p align="center">
@@ -534,3 +538,6 @@ VR空間ないの操作にVRコントローラの以下のスティック/ボタ
 * End Point: 線分の終点
 * Applyボタン:設定を反映する。
 
+<p align="center">
+<img src="img/Client/Client_34.png" alt="workload" width=50%>
+</p>
