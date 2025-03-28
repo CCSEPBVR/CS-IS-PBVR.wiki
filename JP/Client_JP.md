@@ -527,9 +527,13 @@ VR空間ないの操作にVRコントローラの以下のスティック/ボタ
   * Number of variable:使用する変数の個数を選択選択できる。
  
 * Distribution グリフの配置方法を選択する。
-  * Uniform Distribution: 生成するグリフ数を選択する。
-  * All Points:
-  * Every Nth Points:
+  * Uniform Distribution:一様乱数でグリフを配置する。
+    * Number of Sample Points:生成するグリフ数を選択する。
+    * Seeds:乱数のシードを任意の整数で入力する。
+  * All Points:全格子点上にグリフを配置する。
+  * Every Nth Points:格子点上のN個おきにグリフを配置する。
+    * Stride:Nの値を任意の整数で入力する。(上限値10000)
+  
 
 * Color Data グリフの「色」を定義するカラーマップを作成
   * Constant: 全て同じ色(白色)
@@ -539,7 +543,7 @@ VR空間ないの操作にVRコントローラの以下のスティック/ボタ
 
 ### プロットオーバーライン
 <p align="center">
-<img src="img/Client/Client_32.png" alt="workload" width=50%>
+<img src="img/Client/Client_33.png" alt="workload" width=50%>
 </p>
 
 * Resolution: グラフの解像度
