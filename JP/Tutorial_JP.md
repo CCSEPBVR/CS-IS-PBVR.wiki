@@ -316,3 +316,17 @@ PBVRにおける伝達関数の合成機能を説明する。
 <p align="center">
 <img src="img/Tutorial/Tutorial_15.svg" alt="workload" width="500"">
 </p>
+
+### グリフの可視化
+CCSEの[Webページ](https://ccse.jaea.go.jp/software/PBVR/)からダウンロードできる空気流体の[サンプルデータ](https://ccse.jaea.go.jp/software/PBVR/reikkyaku_simu/reikkyaku_simu.tar.gz)を用いて、流速ベクトルを矢印グリフで可視化する例を示す。グリフパネルで、グリフの方向、大きさ、色に指定する変数を図のように選択する。グリフの配置方法も選択可能である。
+
+<p align="center">
+<img src="img/Client/Client_35.png" alt="workload" width=50%>
+</p>
+
+### プロットオーバーライン
+サンプルデータに含まれる非構造格子データspx.inpを用いて、任意の線分上のスカラー値をグラフで可視化する例を示す。Plot Over Lineパネルで図のように線分の端点を指定することで、線分上のスカラー値の分布をグラフで表示できる。
+
+<p align="center">
+<img src="img/Client/Client_35.png" alt="workload" width=50%>
+</p>
