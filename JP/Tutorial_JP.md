@@ -328,5 +328,5 @@ CCSEの[Webページ](https://ccse.jaea.go.jp/software/PBVR/)からダウンロ�
 サンプルデータに含まれる非構造格子データspx.inpを用いて、任意の線分上のスカラー値をグラフで可視化する例を示す。Plot Over Lineパネルで図のように線分の端点を指定することで、線分上のスカラー値の分布をグラフで表示できる。
 
 <p align="center">
-<img src="img/Client/Client_35.png" alt="workload" width=50%>
+<img src="img/Client/Client_34.png" alt="workload" width=50%>
 </p>
