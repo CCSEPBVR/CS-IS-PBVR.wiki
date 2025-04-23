@@ -11,7 +11,7 @@ cd CS-IS-PBVR
 git checkout release/vX.X.X
 ```
 
-## フィルタ・サーバのビルド
+## サーバ・フィルタ・KVSMLコンバータのビルド
 任意のディレクトリにクローンされたソースコードパッケージの中でCS-IS-PBVR/CS_Server/ディレクトリは以下のpbvr.conf、Makefileによってコンパイルされる。
 pbvr.confファイルによりmakeを設定し、フィルタ、サーバプログラムをビルドする。
 CS-IS-PBVR/CS_server/ディレクトリの構成は以下の通りである。
@@ -60,6 +60,7 @@ pbvr.confの変数一覧を以下に示す。
 | Makefile_machine_fugaku_clang    | 富岳（ARM）clangモードでのコンパイルの設定        |
 | Makefile_machine_fugaku_trad     | 富岳（ARM）tradモードでのコンパイルの設定         |
 
+### サーバ・フィルタのビルド
 1. CS-IS-PBVR/CS_serverディレクトリ配下のpbvr.slnを実行し、MSVCを起動する。
 
 1. OpenMPにより並列化されたプログラムを生成する場合は、下記プロジェクトファイルのOpenMPのサポートを有効化する。
@@ -86,6 +87,37 @@ pbvr.confの変数一覧を以下に示す。
 ![Local Image](img/BuildForWindows/BuildForWindows_5.png "workload")
 
 1. ビルド完了後、CS-IS-PBVR¥CS_server¥x64¥Release配下に、pbvr_filter.exe(フィルタ)、pbvr_server.exe(サーバ)の実行モジュールが生成されることを確認する。
+
+### データ形式を拡張したサーバのビルド
+サーバプログラムは独自のKVSML形式によるボリュームデータのみ処理できるが、<br>
+KVS・VTKライブラリを使用してサーバプログラムの対応データ形式を拡張することもできる。<br>
+使用方法については[チュートリアル](Tutorial_JP#データ形式を拡張したサーバを使用した際のクライアントでのファイル指定方法)に記載している。
+
+KVS及びVTKは事前にインストールされているものとする。<br>
+インストール方法は各ライブラリリポジトリを参考にする。
+-   [CCSEPBVR/KVS](https://github.com/CCSEPBVR/KVS)
+-   [VTK 9.2以降](https://gitlab.kitware.com/vtk/vtk)
+
+また、VTKのインストールにあたってはCMake-guiにおいて以下の設定を行うこと。
+- BUILD_SHARED_LIBSオプションをオンにする。
+- CMAKE_BUILD_TYPEオプションを”Release”にする。
+- CMAKE_INSTALL_PREFIXをVTKをインストールする場所に設定する。
+
+1.以下の環境変数を設定する。
+   
+| 変数              | 値                                  |
+|-------------------|-------------------------------------|
+| KVS_DIR           | d:\environments\KVS\install         |
+| VTK_VERSION       | n.n                                 |
+| VTK_LIB_PATH      | d:\environments\VTK\lib             |
+| VTK_INCLUDE_PATH  | d:\environments\VTK\include\vtk-n.n |
+| PATH              | d:\environments\VTK\bin             |
+
+ここで、n.nには使用するVTKのバージョンを入力し、パスはVTKライブラリのインストール環境に合わせて書き換えること。
+
+2.CS-IS-PBVR/CS_serverディレクトリ配下のpbvr.slnを実行し、MSVCを起動する。<br>
+3.プロジェクト「VisModule_vtk」を右クリックし、「ビルド」を選択。<br>
+4.ビルド完了後、CS-IS-PBVR\CS_server\x64\Release配下に、pbvr_server.exe(サーバ)の実行モジュールが生成されることを確認する。
 
 ### VTK用のフィルタビルド
 VTK用のフィルタのビルドにはVTK6.0以上が必要である。
@@ -119,12 +151,13 @@ KVS及びVTKは事前にインストールされているものとする。<br>
 
 1.以下の環境変数を設定する。
 
-| 変数              | 値                           |
-|-------------------|-----------------------------|
-| KVS_DIR           | d:\environments\KVS\install |
-| VTK_DIR           | d:\environments\VTK         |
-| VTK_VERSION       | n.n                         |
-| PATH              | d:\environments\VTK\bin     |
+| 変数              | 値                                  |
+|-------------------|-------------------------------------|
+| KVS_DIR           | d:\environments\KVS\install         |
+| VTK_VERSION       | n.n                                 |
+| VTK_LIB_PATH      | d:\environments\VTK\lib             |
+| VTK_INCLUDE_PATH  | d:\environments\VTK\include\vtk-n.n |
+| PATH              | d:\environments\VTK\bin             |
 
 ここで、n.nには使用するVTKのバージョンを入力し、パスはVTKライブラリのインストール環境に合わせて書き換えること。
 

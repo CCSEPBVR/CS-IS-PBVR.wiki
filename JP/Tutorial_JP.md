@@ -330,3 +330,25 @@ CCSEの[Webページ](https://ccse.jaea.go.jp/software/PBVR/)からダウンロ�
 <p align="center">
 <img src="img/Client/Client_34.png" alt="workload" width=50%>
 </p>
+
+### データ形式を拡張したサーバを使用した際のクライアントでのファイル指定方法
+データ形式を拡張していないサーバでは.pfiファイルをクライアントのコネクトパネルで指定していた。<br>
+データ形式を拡張したサーバでは可視化したいデータをそのままクライアントのコネクトパネルに指定することができる。<br>
+<figure style="display:inline-block; margin-right:0px; text-align:center;">
+  <img src="img/Tutorial/Tutorial_17.png" width="500">
+  <figcaption>拡張無し</figcaption>
+</figure>
+<figure style="display:inline-block; text-align:center;">
+  <img src="img/Tutorial/Tutorial_16.png" width="500">
+  <figcaption>拡張あり</figcaption>
+</figure>
+
+ファイル名に含まれるタイムステップの部分をアスタリスクにすることで時系列ファイルとして扱うことができる
+<figure style="display:inline-block; margin-right:0px; text-align:center;">
+  <img src="img/Tutorial/Tutorial_19.png" width="500">
+  <figcaption>拡張無し</figcaption>
+</figure>
+<figure style="display:inline-block; text-align:center;">
+  <img src="img/Tutorial/Tutorial_18.png" width="500">
+  <figcaption>拡張あり</figcaption>
+</figure>

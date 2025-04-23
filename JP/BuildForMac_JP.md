@@ -11,7 +11,7 @@ cd CS-IS-PBVR
 git checkout release/vX.X.X
 ```
 
-## フィルタ・サーバのビルド
+## サーバ・フィルタ・KVSMLコンバータのビルド
 任意のディレクトリにクローンされたソースコードパッケージの中でCS-IS-PBVR/CS_Server/ディレクトリは以下のpbvr.conf、Makefileによってコンパイルされる。
 pbvr.confファイルによりmakeを設定し、フィルタ、サーバプログラムをビルドする。
 CS-IS-PBVR/CS_server/ディレクトリの構成は以下の通りである。
@@ -59,6 +59,7 @@ pbvr.confの変数一覧を以下に示す。
 | Makefile_machine_fugaku_clang    | 富岳（ARM）clangモードでのコンパイルの設定        |
 | Makefile_machine_fugaku_trad     | 富岳（ARM）tradモードでのコンパイルの設定         |
 
+### サーバ・フィルタのビルド
 1. CS-IS-PBVR/CS_server/ディレクトリ配下のpbvr.confを、各環境で使用する機能に合わせて編集する。
 
     gccコンパイラを使用してOpenMPにより並列化されたフィルタ、サーバプログラムをビルドする例を示す。
@@ -77,9 +78,45 @@ pbvr.confの変数一覧を以下に示す。
     make -j 16
     ```
 
-    CS-IS-PBVR/CS_server配下で下記のように実行モジュールが作成される。  
+1. CS-IS-PBVR/CS_server配下で下記のように実行モジュールが作成される。  
     フィルタ:Filter/pbvr_filter  
     サーバ:pbvr_server
+
+### データ形式を拡張したサーバのビルド
+サーバプログラムは独自のKVSML形式によるボリュームデータのみ処理できるが、<br>
+KVS・VTKライブラリを使用してサーバプログラムの対応データ形式を拡張することもできる。<br>
+使用方法については[チュートリアル](Tutorial_JP#データ形式を拡張したサーバを使用した際のクライアントでのファイル指定方法)に記載している。
+
+KVS及びVTKは事前にインストールされているものとする。<br>
+インストール方法は各ライブラリリポジトリを参考にする。
+
+-   [CCSEPBVR/KVS](https://github.com/CCSEPBVR/KVS)
+-   [VTK 9.2以降](https://gitlab.kitware.com/vtk/vtk)
+
+また、VTKのインストールにあたってはccmakeにおいて以下の設定を行うこと。
+1. BUILD_SHARED_LIBSオプションをオンにする。
+2. CMAKE_BUILD_TYPEオプションを”Release”にする。
+3. CMAKE_INSTALL_PREFIXをVTKをインストールする場所に設定する。
+
+1.以下の環境変数を設定する。
+
+```
+export KVS_DIR=<BASE_DIR>/KVS/install
+export VTK_LIB_PATH=/usr/local/lib 
+export VTK_INCLUDE_PATH=/usr/local/include/vtk-n.n 
+export DYLD_LIBRARY_PATH=/usr/local/lib:$DYLD_LIBRARY_PATH
+```
+
+ここで、n.nには使用するVTKのバージョンを入力し、PATHはVTKライブラリのインストール環境に合わせて書き換えること。
+
+2.KVS/kvs.confの`KVS_SUPPORT_EXTENDED_FILE_FORMAT`を1に設定してKVSをビルド・インストールする。<br>
+3.CS-IS-PBVR/CS_server配下で下記のコマンドでビルドを行う<br>
+```
+make -j 16
+```
+
+4.CS-IS-PBVR/CS_server配下に下記のように実行モジュールが作成される。<br>
+サーバー：pbvr_server
 
 ### VTK用のフィルタビルド
 VTK用のフィルタのビルドにはVTK6.0以上が必要である。
@@ -116,8 +153,8 @@ KVS及びVTKは事前にインストールされているものとする。<br>
 
 ```
 export KVS_DIR=<BASE_DIR>/KVS/install
-export VTK_DIR=/usr/local
-export VTK_VERSION=n.n
+export VTK_LIB_PATH=/usr/local/lib 
+export VTK_INCLUDE_PATH=/usr/local/include/vtk-n.n 
 export DYLD_LIBRARY_PATH=/usr/local/lib:$DYLD_LIBRARY_PATH
 ```
 
