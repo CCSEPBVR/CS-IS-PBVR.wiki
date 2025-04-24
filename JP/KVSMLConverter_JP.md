@@ -188,7 +188,7 @@ Windowsの場合, 入力ファイルはシングルクォーテーションで�
 -   tetra_only_1.pfi
 -   tetra_only.pfl
    
-# サンプル一覧
+## サンプル一覧
 
 以下 Example 以下に格納されています.
 
@@ -237,6 +237,80 @@ Windowsの場合, 入力ファイルはシングルクォーテーションで�
 | Vertex                 | 節点要素非構造格子                                                                         |
 | Vti                    | 時系列構造格子                                                                             |
 | VTKExamples            | [Kitware/vtk-examples](https://gitlab.kitware.com/vtk/vtk-examples) (外部リポジトリ)           |
+
+## Ensight Gold形式のサンプルデータの作成方法について
+Ensight Gold形式のサンプルデータとしてOpenFOAMのチュートリアル「depthCharge3D」のシミュレーション結果を利用している。<br>
+シミュレーションの実行方法とデータの出力方法を説明する。
+
+### 環境設定
+このチュートリアルはJAEA所有のスパコン(SGI8600)で実行した。<br>
+別サーバーで動作させる場合、モジュール等は別途読み替えるように。<br>
+【モジュール】　gnu/9.5.0　 openmpi/4.1.4<br>
+【OpenFOAM】　v2206（ESI版）(プリインストール済 ``/home/app/OpenFOAM/OpenFOAM-v2206``)<br>
+【shell】 bash<br>
+なおモジュールのロードコマンドは以下の通り。
+
+```
+module purge; module load gnu/9.5.0　openmpi/4.1.4 
+```
+
+### OpenFOAMコマンドの有効化
+OpenFOAMのインストールディレクトリのパスを($install_dir_foam)とすると、コピーコマンドは以下の通り、
+
+```
+cp -r /home/app/OpenFOAM/OpenFOAM-v2206  ($install_dir_foam)
+cp -r /home/app/OpenFOAM/ThirdParty-v2206  ($install_dir_foam)
+```
+
+ここから、OpenFOAMコマンドを有効化する。まず、一度`bashrc`を実行する。
+
+```
+source ($install_dir_foam)/OpenFOAM-v2206/etc/bashrc
+```
+
+OpenFOAMディレクトリ内の`Allwmake`を実行する。
+
+```
+cd OpenFOAM-v2206
+./Allwmake
+```
+
+`bashrc`を再び実行することで有効化準備は完了。以下のコマンドでヘルプログが出たら有効化されている。
+
+```
+source ($install_dir_foam)/OpenFOAM-v2206/etc/bashrc
+icoFOAM –help 
+```
+
+### シミュレーションの実行
+シミュレーションを実行する。実行方法は以下の通り。
+```
+# チュートリアル「depthCharge3D」のディレクトリに移動
+cd $(install_dir_foam)/OpenFOAM-v2206/tutorials/multiphase/compressibleInterFoam/laminar/depthCharge3D
+
+# 初期条件をコピー
+cp -r 0.orig 0
+
+# メッシュを生成する
+blockMesh
+setFields　# 計算ドメインをサブドメインに分割し各サブドメインを割り当てる
+decomposePar # メッシュを分割する
+
+# シミュレーションを実行する
+mpirun -np 4 compressibleInterFoam -parallel > output.log
+tail -f output.log # シミュレーション状況を確認する
+```
+
+### サンプルデータの作成
+シミュレーション結果からサンプルデータを作成する。実行方法は以下の通り。<br>
+`time`オプションで変換するデータの時間を指定することができる。<br>
+`no-boundary`オプションで外側のポリゴンデータを取り除き、内側のボリュームデータのみを変換する。
+
+```
+reconstructPar -time 0:0.1　# すべてのプロセッサのデータをまとめる
+foamToEnsight -no-boundary -time 0:0.1 # Ensight Gold形式に変換する 
+foamToVTK -no-boundary -time 0:0.1 # VTK形式に変換する
+```
 
 ## リンク
 
