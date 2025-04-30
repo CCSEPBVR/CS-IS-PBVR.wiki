@@ -85,8 +85,7 @@ Server: pbvr_server
 
 ### Building a server with an extended data format
 The server program supports only volume data in the original KVSML format, <br>
-but data formats can be extended by using the KVS and VTK libraries.<br>
-Usage instructions are provided in the [tutorial].
+but data formats can be extended by using the KVS and VTK libraries.
 
 KVS and VTK are assumed to be pre-installed. <br>
 For the installation method, refer to each library repository.
