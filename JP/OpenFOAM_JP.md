@@ -1,3 +1,15 @@
+# OpenFOAMの出力結果の可視化方法
+OpenFOAMの計算結果のデータをPBVRで可視化するには、PBVRで処理可能なファイル形式（VTK、EnSight Gold、CGNS等）に変換する必要がある。そのためにOpenFOAMの機能であるfoamToVTKやfoamToEnsightを利用する。<br>
+実行例は以下の通り。(OpenFOAMコマンドは有効になっており、シミュレーションは完了しているものとする。)
+```
+foamToEnsight -no-boundary -time 0:1 # Ensight Gold形式に変換する 
+foamToVTK -no-boundary -time 0:1 # VTK形式に変換する
+```
+`time`オプションで変換するデータの時間を指定することができる。
+`no-boundary`オプションで外側のポリゴンデータを取り除き、内側のボリュームデータのみを変換する。
+PBVRでは外側のポリゴンを含むデータを表示できないので、内側のボリュームデータのみを変換する。
+OpenFOAMのバージョンによっては対応していないコマンド・オプションが存在するのでマニュアルやヘルプコマンドで確認する必要がある。コマンド・オプションが存在しない場合、`paraFoam`コマンドを使用してParaView用のファイルを作成し、ParaViewで変換したいファイル形式で出力する方法もある。
+
 # OpenFOAMへのpbvr組み込み
 
 OpenFOAMにpbvr付属のFoamToPbvrアダプターを挿入することで、OpenFOAMソルバーが可視化用粒子を生成できるようになる、このアダプターは以下のFilterディレクトリに格納されており、粒子サンプラ同様、粒子生成ライブラリを参照、リンクすることで使用可能となる。
