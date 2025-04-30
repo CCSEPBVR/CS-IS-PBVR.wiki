@@ -321,7 +321,7 @@ icoFoam –help
 ```
 
 ### シミュレーションの実行
-シミュレーションを実行する。実行方法は以下の通り。
+実行方法は以下の通り。
 ```
 # チュートリアル「depthCharge3D」のディレクトリに移動
 cd $(install_dir_foam)/OpenFOAM-v2206/tutorials/multiphase/compressibleInterFoam/laminar/depthCharge3D

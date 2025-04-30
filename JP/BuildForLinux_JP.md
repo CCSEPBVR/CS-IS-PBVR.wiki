@@ -103,6 +103,7 @@ KVS及びVTKは事前にインストールされているものとする。<br>
 
 ```
 export KVS_DIR=<BASE_DIR>/KVS/install
+export VTK_VERSION=n.n 
 export VTK_LIB_PATH=/usr/local/lib 
 export VTK_INCLUDE_PATH=/usr/local/include/vtk-n.n 
 export LD_LIBRARY_PATH=/usr/local/lib:$LD_LIBRARY_PATH
@@ -154,6 +155,7 @@ KVS及びVTKは事前にインストールされているものとする。<br>
 
 ```
 export KVS_DIR=<BASE_DIR>/KVS/install
+export VTK_VERSION=n.n 
 export VTK_LIB_PATH=/usr/local/lib 
 export VTK_INCLUDE_PATH=/usr/local/include/vtk-n.n 
 export LD_LIBRARY_PATH=/usr/local/lib:$LD_LIBRARY_PATH

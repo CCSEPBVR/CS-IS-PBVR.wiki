@@ -11,7 +11,7 @@ cd CS-IS-PBVR
 git checkout release/vX.X.X
 ```
 
-## Building the Filter Server
+## Building the server, filter, and KVSML converter
 Among the source code packages cloned to any directory, the CS-IS-PBVR/CS_Server/ directory is compiled by the following pbvr.conf and Makefile.
 Configure make with the pbvr.conf file, build the filter and server program.
 The structure of the CS-IS-PBVR/CS_server/ directory is as follows:
@@ -60,6 +60,7 @@ In the variable PBVR_MACHINE, specify the configuration file of MakeFile stored 
 | Makefile_machine_fugaku_clang    | Configuring Compilation in ARM Clang Mode |
 | Makefile_machine_fugaku_trad     | Configuring Compilation in Fugaku (ARM) trad Mode |
 
+### Building the server and filter
 Edit pbvr.conf under the CS-IS-PBVR/CS_server/ directory according to the functions to be used in each environment.<br>
 
 An example of using the gcc compiler to build a filter and server program parallelized by OpenMP is shown below.
@@ -81,6 +82,43 @@ make -j 16
 An executable module is created under CS-IS-PBVR/CS_server as shown below.  
 Filter: Filter/pbvr_filter  
 Server: pbvr_server
+
+### Building a server with an extended data format
+The server program supports only volume data in the original KVSML format, <br>
+but data formats can be extended by using the KVS and VTK libraries.<br>
+Usage instructions are provided in the [tutorial].
+
+KVS and VTK are assumed to be pre-installed. <br>
+For the installation method, refer to each library repository.
+ - [CCSEPBVR/KVS](https://github.com/CCSEPBVR/KVS)
+ - [VTK 9.2 or later](https://gitlab.kitware.com/vtk/vtk)
+
+The following settings must be made in ccmake when installing VTK.
+1. Turn on the BUILD_SHARED_LIBS option.
+2. Set the CMAKE_BUILD_TYPE option to "Release".
+3. Set the CMAKE_INSTALL_PREFIX to the location where you want to install VTK.
+
+1.The settings required for the VTK filter are shown below.
+
+```
+export KVS_DIR=<BASE_DIR>/KVS/install
+export VTK_VERSION=n.n 
+export VTK_LIB_PATH=/usr/local/lib 
+export VTK_INCLUDE_PATH=/usr/local/include/vtk-n.n 
+export DYLD_LIBRARY_PATH=/usr/local/lib:$DYLD_LIBRARY_PATH
+```
+
+Here, enter the version of VTK to be used in n.n, and rewrite the path according to the installation environment of the VTK library. 
+
+2.Set `KVS_SUPPORT_EXTENDED_FILE_FORMAT` in KVS/kvs.conf to 1, then build and install KVS.<br>
+3.Build under CS-IS-PBVR/CS_server with the following command.<br>
+
+```
+make -j 16
+```
+
+4.An executable module is created under CS-IS-PBVR/CS_server as shown below.<br>
+Server：pbvr_server
 
 ### Filter build for VTK
 VTK 6.0 or later is required to build a filter for VTK.
@@ -116,8 +154,9 @@ The following settings must be made in ccmake when installing VTK.
 
 ```
 export KVS_DIR=<BASE_DIR>/KVS/install
-export VTK_DIR=/usr/local
 export VTK_VERSION=n.n
+export VTK_LIB_PATH=/usr/local/lib 
+export VTK_INCLUDE_PATH=/usr/local/include/vtk-n.n 
 export DYLD_LIBRARY_PATH=/usr/local/lib:$DYLD_LIBRARY_PATH
 ```
 

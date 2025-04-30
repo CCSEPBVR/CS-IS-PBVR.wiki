@@ -266,4 +266,87 @@ You can increase the number of variables by copying and pasting the black frame 
  <img src="img/OpenFOAM/OpenFOAM_8.png" alt="workload" width=40%>
  </p>
 
+## How to create sample data in the Ensight Gold format
+The "depthCharge3D" tutorial from OpenFOAM is used as sample data in the Ensight Gold format for CS-PBVR.
+The following explains how to execute the simulation and export the data.
 
+### Preferences
+In this case, the sample code is run on a supercomputer (SGI8600) owned by JAEA.<br>
+When operating on a separate server, the module, etc. should be read separately.<br>
+【Module】gnu/9.5.0 openmpi/4.1.4 <br>
+【OpenFOAM】v2206 (ESI version) (pre-installed ``/home/app/OpenFOAM/OpenFOAM-v2206``)<br>
+【shell】bash<br>
+The module loading command is as follows.
+
+```
+module purge; module load gnu/9.5.0　openmpi/4.1.4 
+```
+
+### Enabling OpenFOAM Commands
+
+If the path of the OpenFOAM installation directory is ($install_dir_foam), the copy command is as follows.
+
+```
+cp -r /home/app/OpenFOAM/OpenFOAM-v2206  ($install_dir_foam)
+cp -r /home/app/OpenFOAM/ThirdParty-v2206  ($install_dir_foam)
+```
+
+Make sure that WM_COMPILER is set to Gcc in $(install_dir_foam)/OpenFOAM-v2206/etc/bashrc.
+<p align="center">
+<img src="img/OpenFOAM/OpenFOAM_10.png" alt="workload" width=60%>
+</p>
+
+Set `projectDir` to `$(install_dir_foam)`/OpenFOAM-v2206 in `$(install_dir_foam)`/OpenFOAM-v2206/etc/bashrc.
+<p align="center">
+<img src="img/OpenFOAM/OpenFOAM_9.png" alt="workload" width=60%>
+</p>
+
+From here, enable the OpenFOAM command. First, run /etc/bashrc once. 
+```
+source ($install_dir_foam)/OpenFOAM-v2206/etc/bashrc
+```
+
+Run ./allwmake in the OpenFOAM directory.
+
+```
+cd OpenFOAM-2206
+./Allwmake
+```
+
+Ready to enable by running /etc/bashrc again. When the help log appears with the following command, it is enabled.
+
+```
+source ($install_dir_foam)/OpenFOAM-v2206/etc/bashrc
+icoFOAM –help 
+```
+
+### Running the Simulation
+The execution method is as follows.
+
+```
+# Move to the "depthCharge3D" tutorial directory
+cd $(install_dir_foam)/OpenFOAM-v2206/tutorials/multiphase/compressibleInterFoam/laminar/depthCharge3D
+
+# Copy initial conditions
+cp -r 0.orig 0
+
+# Generate the mesh
+blockMesh
+setFields  # Divide the computational domain into subdomains and assign each subdomain
+decomposePar # Partition the mesh
+
+# Run the simulation
+mpirun -np 4 compressibleInterFoam -parallel > output.log
+tail -f output.log # Check the simulation status
+```
+
+### Creating Sample Data
+Create sample data from the simulation results. The execution method is as follows.<br>
+You can specify the time of the data to be converted with the `time` option.<br>
+The `no-boundary` option removes the outer polygon data and converts only the inner volume data.
+
+```
+reconstructPar -time 0:0.1  # Combine the data from all processors
+foamToEnsight -no-boundary -time 0:0.1 # Convert to Ensight Gold format
+foamToVTK -no-boundary -time 0:0.1 # Convert to VTK format
+```

@@ -17,8 +17,7 @@ In CS/IS-PBVR, the GUI on the user PC is built with a common program.
 
 ## CS-PBVR Supported Data Formats
 The CS-PBVR consists of a server program that converts volume data into particles for visualization and a client program that displays images.
-The server program can only process volume data in its own KVSML format.
-And the KVSML converter to support a variety of data formats can convert the following data formats to KVSML format.
+The server program supports the following data formats.
 
 * VTK Legacy (ASCII, binary)
 * VTK XML（ASCII、binary）
@@ -30,7 +29,10 @@ And the KVSML converter to support a variety of data formats can convert the fol
 
 ![Local Image](img/Introduction/Introduction_2.png "workload")
 
-In addition, in order to process large-scale data on storage in parallel, there is a filter program for spatially dividing volume data and outputting it as KVSML format.
+The server program supports the KVSML format, which is a custom XML-based data format for visualization. 
+By using a KVSML converter, which is an independent program from PBVR, the aforementioned data formats can be converted into the KVSML format. 
+Since the KVSML converter supports parallel reading using MPI, it enables efficient data loading when processing large-scale data on high-performance computing systems.
+Additionally, there is a filter program that divides volume data spatially and outputs it in KVSML format, allowing for parallel processing of large-scale data stored on storage systems.
 
 ## Simulations Supported by IS-PBVR
 IS-PBVR supports OpenFOAM, and by inserting visualization functions into the simulation source code, visualization processing in the same environment can be performed at the same time as calculation.

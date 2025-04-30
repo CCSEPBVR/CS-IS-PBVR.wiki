@@ -11,7 +11,7 @@ cd CS-IS-PBVR
 git checkout release/vX.X.X
 ```
 
-## Building the Filter Server
+## Building the server, filter, and KVSML converter
 Among the source code packages cloned to any directory, the CS-IS-PBVR/CS_Server/ directory is compiled by the following pbvr.conf and Makefile.
 Configure make with the pbvr.conf file, build the filter and server program.
 The structure of the CS-IS-PBVR/CS_server/ directory is as follows:
@@ -60,6 +60,7 @@ In the variable PBVR_MACHINE, specify the configuration file of MakeFile stored 
 | Makefile_machine_fugaku_clang    | Configuring Compilation in ARM Clang Mode |
 | Makefile_machine_fugaku_trad     | Configuring Compilation in Fugaku (ARM) trad Mode |
 
+### Building the server and filter
 Execute the pbvr.sln under the 1. CS-IS-PBVR/CS_server directory and start MSVC.
 
 1. If you want to generate a program parallelized by OpenMP, enable OpenMP support in the following project files.
@@ -85,7 +86,38 @@ Execute the pbvr.sln under the 1. CS-IS-PBVR/CS_server directory and start MSVC.
 1. Build - Select Build > Solution to start the build.
 ![Local Image](img/BuildForWindows/BuildForWindows_5.png "workload")
 
-1. After the build is completed, make sure that the executable module of pbvr_filter.exe (filter) and pbvr_server.exe (server) is generated under CS-IS-PBVR\CS_server x64\Release.
+1. After the build is completed, make sure that the executable module of pbvr_filter.exe (filter) and pbvr_server.exe (server) is generated under CS-IS-PBVR\CS_server\x64\Release.
+
+### Building a server with an extended data format
+The server program supports only volume data in the original KVSML format, <br>
+but data formats can be extended by using the KVS and VTK libraries.<br>
+Usage instructions are provided in the [tutorial].
+
+KVS and VTK are assumed to be pre-installed. <br>
+For the installation method, refer to each library repository.
+ - [CCSEPBVR/KVS](https://github.com/CCSEPBVR/KVS)
+ - [VTK 9.2 or later](https://gitlab.kitware.com/vtk/vtk)
+
+The following settings must be made in ccmake when installing VTK.
+1. Turn on the BUILD_SHARED_LIBS option.
+2. Set the CMAKE_BUILD_TYPE option to "Release".
+3. Set the CMAKE_INSTALL_PREFIX to the location where you want to install VTK.
+
+1.The settings required for the VTK filter are shown below.
+
+| Variables         | Value                               |
+|-------------------|-------------------------------------|
+| KVS_DIR           | d:\environments\KVS\install         |
+| VTK_VERSION       | n.n                                 |
+| VTK_LIB_PATH      | d:\environments\VTK\lib             |
+| VTK_INCLUDE_PATH  | d:\environments\VTK\include\vtk-n.n |
+| PATH              | d:\environments\VTK\bin             |
+
+Here, enter the version of VTK to be used in n.n, and rewrite the path according to the installation environment of the VTK library. 
+
+2.Execute the pbvr.sln under the 1. CS-IS-PBVR/CS_server directory and start MSVC.<br>
+3.Right-click on the project VisModule_vtk and select Build.<br>
+4.After the build is completed, make sure that the executable module of pbvr_server.exe is generated under CS-IS-PBVR\CS_server\x64\Release.
 
 ### Filter build for VTK
 VTK 6.0 or later is required to build a filter for VTK. For information on installing the VTK library, refer to the [VTK website](http://www.vtk.org/). Also, when installing, perform the following settings in CMake-gui.
@@ -117,12 +149,13 @@ The following settings must be made in CMake-gui when installing VTK.
 
 1.Set the following environment variables
 
-| Variables         | Value                       |
-|-------------------|-----------------------------|
-| KVS_DIR           | d:\environments\KVS\install |
-| VTK_DIR           | d:\environments\VTK         |
-| VTK_VERSION       | n.n                         |
-| PATH              | d:\environments\VTK\bin     |
+| Variables         | Value                               |
+|-------------------|-------------------------------------|
+| KVS_DIR           | d:\environments\KVS\install         |
+| VTK_VERSION       | n.n                                 |
+| VTK_LIB_PATH      | d:\environments\VTK\lib             |
+| VTK_INCLUDE_PATH  | d:\environments\VTK\include\vtk-n.n |
+| PATH              | d:\environments\VTK\bin             |
 
 Here, enter the version of VTK to be used in n.n, and rewrite the path according to the installation environment of the VTK library. 
 
