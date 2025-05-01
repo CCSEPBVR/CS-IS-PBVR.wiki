@@ -1,3 +1,18 @@
+# How to Visualize OpenFOAM Output Results
+To visualize calculation results from OpenFOAM using PBVR, you need to convert the data into a file format that PBVR support, such as VTK, EnSight Gold, or CGNS. For this purpose, you can use OpenFOAM commands like foamToVTK or foamToEnsight.<br>
+Examples are shown below (for how to enable OpenFOAM commands, refer to [this article](#how-to-create-sample-data-in-the-ensight-gold-format)):
+
+```
+foamToEnsight -no-boundary -time 0:1  # Convert to EnSight Gold format
+foamToVTK -no-boundary -time 0:1      # Convert to VTK format
+```
+
+The `time` option allows you to specify the time range of the data to convert.
+The `no-boundary` option removes the outer polygon data and converts only the inner volume data.
+PBVR cannot display data that includes outer polygons, so only the inner volume data should be converted.
+Note that depending on the version of OpenFOAM, some commands or options may not be supported. You should check the manual or use help commands to verify.
+If certain commands or options are not available, you can use the `paraFoam` command to generate files for ParaView, and then export them in a format suitable for PBVR from within ParaView.
+
 # Integrating pbvr into OpenFOAM
 
 By inserting the FoamToPbvr adapter that comes with pbvr into OpenFOAM, the OpenFOAM solver can generate particles for visualization, which is stored in the Filter directory and can be used by referencing and linking to the particle generation library like the particle sampler. The adapter converts the variable array of computed physical values into the vtkUnstructuredGrid class using the vtk library and passes it to the particle sampler.
