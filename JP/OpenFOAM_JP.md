@@ -1,6 +1,6 @@
 # OpenFOAMの出力結果の可視化方法
 OpenFOAMの計算結果のデータをPBVRで可視化するには、PBVRで処理可能なファイル形式（VTK、EnSight Gold、CGNS等）に変換する必要がある。そのためにOpenFOAMの機能であるfoamToVTKやfoamToEnsightを利用する。<br>
-実行例は以下の通り。(OpenFOAMコマンドは有効になっており、シミュレーションは完了しているものとする。)
+実行例は以下の通り。(OpenFOAMコマンドを有効にする方法については、[この記事](#ensight-gold形式のサンプルデータの作成方法について)を参照。)
 ```
 foamToEnsight -no-boundary -time 0:1 # Ensight Gold形式に変換する 
 foamToVTK -no-boundary -time 0:1 # VTK形式に変換する
