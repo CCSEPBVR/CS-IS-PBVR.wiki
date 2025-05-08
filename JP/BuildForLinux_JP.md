@@ -94,6 +94,11 @@ KVS及びVTKは事前にインストールされているものとする。<br>
 -   [CCSEPBVR/KVS](https://github.com/CCSEPBVR/KVS)
 -   [VTK 9.2以降](https://gitlab.kitware.com/vtk/vtk)
 
+ただしKVSをビルドする際にGCCコンパイラ以外のコンパイラを使用する場合は以下の環境変数を変更する必要がある。
+| 環境変数 | GCC(g++)   | Intel(icpc) | Fujitsu(FCCpx) |
+| :-----: | :--------: | :---------: | :------------: |
+| KVS_CPP | g++        | icpc        | FCCpx          |
+
 また、VTKのインストールにあたってはccmakeにおいて以下の設定を行うこと。
 1. BUILD_SHARED_LIBSオプションをオンにする。
 2. CMAKE_BUILD_TYPEオプションを”Release”にする。
@@ -145,6 +150,12 @@ KVS及びVTKは事前にインストールされているものとする。<br>
 
 -   [CCSEPBVR/KVS](https://github.com/CCSEPBVR/KVS)
 -   [VTK 9.2以降](https://gitlab.kitware.com/vtk/vtk)
+
+ただしKVSをビルドする際にGCCコンパイラ以外のコンパイラを使用する場合は以下の環境変数を変更する必要がある。
+KVSMLコンバータをビルドする際にもこの環境変数は使用する。
+| 環境変数 | GCC(g++)   | Intel(icpc) | Fujitsu(FCCpx) |
+| :-----: | :--------: | :---------: | :------------: |
+| KVS_CPP | g++        | icpc        | FCCpx          |
 
 また、VTKのインストールにあたってはccmakeにおいて以下の設定を行うこと。
 1. BUILD_SHARED_LIBSオプションをオンにする。
