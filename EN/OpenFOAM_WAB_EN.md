@@ -1,4 +1,4 @@
-[200~# Visualization procedure of OpenFOAM's wind around building sample code
+# Visualization procedure of OpenFOAM's wind around building sample code
 
 By inserting the FoamToPbvr adapter that comes with pbvr into OpenFOAM, the OpenFOAM solver can generate particles for visualization, which is stored in the Filter directory and can be used by referencing and linking to the particle generation library like the particle sampler. The adapter converts the variable array of computed physical values into the vtkUnstructuredGrid class using the vtk library and passes it to the particle sampler.
 The following shows the operation procedure of the OpenFOAM wind around building sample code attached to PBVR. 
