@@ -1,4 +1,4 @@
-# OpenFOAMの都市風況サンプルコードの可視化手順
+# OpenFOAMの都市風況サンプルコードの可視化手順 (v3.4.0)
 
 OpenFOAMにpbvr付属のFoamToPbvrアダプターを挿入することで、OpenFOAMソルバーが可視化用粒子を生成できるようになる、このアダプターはFilterディレクトリに格納されており、粒子サンプラ同様、粒子生成ライブラリを参照、リンクすることで使用可能となる。アダプターは計算された物理値の変数配列をvtkライブラリを用いてvtkUnstructuredGridクラスに変換し、粒子サンプラへと引き渡す。
 以下ではPBVRに付属したOpenFOAMの都市風況サンプルコードの動作手順を示す。
@@ -6,6 +6,8 @@ OpenFOAMにpbvr付属のFoamToPbvrアダプターを挿入することで、Open
 ## 環境設定
 
 本事例ではJAEA所有のスパコン(SGI8600)でサンプルコードを動作させる。別サーバーで動作させる場合、モジュール等は別途読み替えるように。
+
+【コードのバージョン】 release_v3.4.0
 
 【モジュール】　gnu/9.5.0　 openmpi/4.1.4 
 
@@ -30,7 +32,7 @@ module purge; module load gnu/9.5.0　openmpi/4.1.4
 インストールディレクトリにて、git cloneを実施する。
 
 ```
-git clone git@github.com:CCSEPBVR/CS-IS-PBVR.git 
+git clone git@github.com:CCSEPBVR/CS-IS-PBVR.git -b release_v3.4.0
 ```
 
 
