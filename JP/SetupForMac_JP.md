@@ -1,4 +1,26 @@
 # Macでの環境構築
+## Homebrewを使ったインストール(CS-PBVR)
+macOS・Linuxで使用することができるパッケージ管理ツールHomebrewを使ってCS-PBVRをインストールすることができる。<br>
+HomebrewのTapという機能を使用しパッケージを作成しており、公式のパッケージではない。<br>
+Homebrewには[要件](https://docs.brew.sh/Installation)が設定されている。また、[Support Tiers](https://docs.brew.sh/Support-Tiers)が設定されておりTier1をサポートしている。<br>
+以下のコマンドを実行してインストールする。通常版・データ形式拡張版どちらかを選択してインストールする。<br>
+データ形式拡張版ではフィルタプログラム・KVSMLコンバータを使用せずにサンプルデータを可視化することができる。<br>
+大規模データはフィルタプログラム・KVSMLコンバータを使用し、KVSML形式に変換して可視化することを推奨する。
+```
+brew tap ccsepbvr/pbvr
+brew install pbvr # 通常版
+brew install pbvr-extended-fileformat #データ形式拡張版
+```
+以下のコマンドが実行できるようになる。<br>
+サーバ・クライアント・フィルタプログラムの使い方は[こちら](https://github.com/CCSEPBVR/CS-IS-PBVR/wiki/Tutorial_JP)。
+KVSMLコンバータの使い方は[こちら](https://github.com/CCSEPBVR/CS-IS-PBVR/wiki/KVSMLConverter_JP)。
+サンプルデータは[こちら](https://github.com/CCSEPBVR/CS-IS-PBVR/releases/tag/SampleData)。
+```
+pbvr_server # サーバプログラム
+pbvr_client # クライアントプログラム
+pbvr_filter # フィルタプログラム
+kvsml-converter # KVSMLコンバータ
+```
 ## コンパイラのインストール
 Linux環境でPBVRをビルドする場合、gcc(g++)、make並びにXcodeを利用する。
 コンパイラをインストールしていない場合はターミナルで以下のコマンドを実行してインストールを行う。
