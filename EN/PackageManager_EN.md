@@ -90,8 +90,8 @@ For large-scale data, it is recommended to use the filter program and KVSML conv
 
 ### Execution
 The following commands become available.<br>
-Usage of the server, client, and filter program is described [here](https://github.com/CCSEPBVR/CS-IS-PBVR/wiki/Tutorial_JP).  
-Usage of the KVSML converter is described [here](https://github.com/CCSEPBVR/CS-IS-PBVR/wiki/KVSMLConverter_JP).  
+Usage of the server, client, and filter program is described [here](https://github.com/CCSEPBVR/CS-IS-PBVR/wiki/Tutorial_JP).<br>
+Usage of the KVSML converter is described [here](https://github.com/CCSEPBVR/CS-IS-PBVR/wiki/KVSMLConverter_JP).<br>
 Sample data is available [here](https://github.com/CCSEPBVR/CS-IS-PBVR/releases/tag/SampleData).
 
 ```
