@@ -16,6 +16,7 @@
 - [Tutorial unimplemented](Tutorial_EN)
 - [Apply to OpenFOAM(Foundation)](OpenFOAM_EN)
 - [Apply to OpenFOAM(esi)](OpenFOAM_WAB_EN)
+- [Package Manager](PackageManager_EN)
 
 ## JP  
 - [はじめに](Introduction_JP)
