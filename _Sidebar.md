@@ -35,3 +35,4 @@
 - [チュートリアル](Tutorial_JP)
 - [OpenFOAM（財団版）への適用](OpenFOAM_JP)
 - [OpenFOAM（esi版）への適用](OpenFOAM_WAB_JP)
+- [パッケージマネージャー](PackageManager_JP)
