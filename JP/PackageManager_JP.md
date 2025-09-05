@@ -1,10 +1,10 @@
 # パッケージマネージャー
 ## はじめに
-CS-PBVRはパッケージマネージャーのHomebrewとSpackに対応している。
+CS-PBVRはパッケージマネージャーのHomebrewとSpackに対応している。<br>
 HomebrewとSpackでのCS-PBVRのインストール方法を説明する。
 
 ## Homebrewを使ったインストール(CS-PBVR)
-macOS・Linuxで使用することができるパッケージ管理ツールHomebrewを使ってCS-PBVRをインストールすることができる。<br>
+macOS・Linuxで使用することができるパッケージ管理ツールHomebrewを使ってCS-PBVRをインストールできる。<br>
 HomebrewのTapという機能を使用しパッケージを作成しており、公式のパッケージではない。<br>
 Homebrewには[要件](https://docs.brew.sh/Installation)が設定されている。<br>
 また、[Support Tiers](https://docs.brew.sh/Support-Tiers)が設定されておりTier1をサポートしている。<br>
@@ -21,8 +21,8 @@ brew install pbvr-extended-fileformat #データ形式拡張版
 
 ### 実行方法
 以下のコマンドが実行できるようになる。<br>
-サーバ・クライアント・フィルタプログラムの使い方は[こちら](https://github.com/CCSEPBVR/CS-IS-PBVR/wiki/Tutorial_JP)。
-KVSMLコンバータの使い方は[こちら](https://github.com/CCSEPBVR/CS-IS-PBVR/wiki/KVSMLConverter_JP)。
+サーバ・クライアント・フィルタプログラムの使い方は[こちら](https://github.com/CCSEPBVR/CS-IS-PBVR/wiki/Tutorial_JP)。<br>
+KVSMLコンバータの使い方は[こちら](https://github.com/CCSEPBVR/CS-IS-PBVR/wiki/KVSMLConverter_JP)。<br>
 サンプルデータは[こちら](https://github.com/CCSEPBVR/CS-IS-PBVR/releases/tag/SampleData)。
 ```
 pbvr_server # サーバプログラム
