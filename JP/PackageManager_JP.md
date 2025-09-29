@@ -16,17 +16,31 @@ aptのパッケージを作成したOSはUbuntu 18.10。<br>
 yumのパッケージを作成したOSはCentOS 8.5。<br>
 それぞれのパッケージを作成したアーキテクチャはx86_64(amd64)。
 
-### aptでのインストール方法
-`/etc/apt/sources.list.d/pbvr.list`を新規作成し、以下の文字列を貼り付けて保存する。
+### aptでのインストール・アンインストール方法
+`/etc/apt/sources.list.d/pbvr.list`を新規作成し、以下の文字列を貼り付けて保存し、レポジトリを追加する。
 ```
 deb [arch=amd64 trusted=yes] https://ccsepbvr.github.io/apt-yum-pbvr/apt stable main
+```
+以下のコマンドでパッケージリストを更新する
+```
+sudo apt update # パッケージリストを更新
 ```
 以下のコマンドでインストールする。
 ```
 sudo apt install -y pbvr
 ```
+以下のコマンドでアンインストールする
+```
+sudo apt purge pbvr
+sudo apt autoremove # 依存パッケージを含む
+```
+以下のコマンドで追加したレポジトリを削除する
+```
+sudo rm /etc/apt/sources.list.d/pbvr.list
+sudo apt update
+```
 
-### yum(dnf)でのインストール方法
+### yum(dnf)でのインストール・アンインストール方法
 `/etc/yum.repos.d/pbvr.repo`を新規作成し、以下の文字列を貼り付けて保存する。
 ```
 [pbvr-repo]
@@ -35,10 +49,25 @@ baseurl=https://ccsepbvr.github.io/apt-yum-pbvr/yum
 enabled=1
 gpgcheck=0
 ```
+以下のコマンドでパッケージリストを更新する
+```
+sudo dnf makecache
+```
 以下のどちらかのコマンドでインストールする。
 ```
 sudo yum install -y pbvr
 sudo dnf install -y pbvr
+```
+以下のコマンドでアンインストールする
+```
+sudo dnf remove pbvr
+sudo dnf autoremove # 依存パッケージを含む
+```
+以下のコマンドで追加したレポジトリを削除する
+```
+sudo rm /etc/yum.repos.d/pbvr.repo
+sudo dnf clean all
+sudo dnf makecache
 ```
 
 ## Homebrewを使ったインストール(CS-PBVR)
