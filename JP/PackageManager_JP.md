@@ -6,17 +6,17 @@ apt/yumとHomebrewとSpackでのCS-PBVRのインストール方法を説明す�
 ## apt/yumを使ったインストール(CS-PBVR)
 Linuxで使用することができるパッケージ管理システムapt/yumを使ってCS-PBVRをインストールできる。<br>
 aptはDebian・Ubuntuなどで使用することができる。<br>
-yum(dnf)はRed Hat Enterprise Linux, CentOSなどで使用することができる。<br>
-パッケージはglibc 2.28で作成している。glibc 2.28よりも古いバージョンのglibcを使用しているOSでは実行することができない。<br>
+yum(dnf)はRed Hat Enterprise Linux・CentOSなどで使用することができる。<br>
+パッケージはglibc 2.28で作成している。glibc 2.28よりも古いバージョンでは実行することができない。<br>
 以下のコマンドでglibcのバージョンを確認することができる。<br>
 ```
 ldd --version
 ```
-aptのパッケージを作成したOSはubuntu 18.10。<br>
+aptのパッケージを作成したOSはUbuntu 18.10。<br>
 yumのパッケージを作成したOSはCentOS 8.5。<br>
 それぞれのパッケージを作成したアーキテクチャはx86_64(amd64)。
 
-### インストール方法[apt]
+### aptでのインストール方法
 `/etc/apt/sources.list.d/pbvr.list`を新規作成し、以下の文字列を貼り付けて保存する。
 ```
 deb [arch=amd64 trusted=yes] https://ccsepbvr.github.io/apt-yum-pbvr/apt stable main
@@ -26,7 +26,7 @@ deb [arch=amd64 trusted=yes] https://ccsepbvr.github.io/apt-yum-pbvr/apt stable 
 sudo apt install -y pbvr
 ```
 
-### インストール方法[yum]
+### yum(dnf)でのインストール方法
 `/etc/yum.repos.d/pbvr.repo`を新規作成し、以下の文字列を貼り付けて保存する。
 ```
 [pbvr-repo]

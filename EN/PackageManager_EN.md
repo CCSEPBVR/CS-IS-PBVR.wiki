@@ -1,7 +1,45 @@
 # Package Manager
 ## Introduction
-CS-PBVR supports the package managers Homebrew and Spack.<br>
-This section explains how to install CS-PBVR using Homebrew and Spack.
+CS-PBVR supports the package managers apt, yum, Homebrew and Spack.<br>
+This section explains how to install CS-PBVR using apt, yum, Homebrew and Spack.
+
+## Installing with apt/yum(CS-PBVR)
+CS-PBVR can be installed using the apt/yum package management systems available on Linux.<br>
+apt is available on Debian, Ubuntu, and similar distributions.<br>
+yum (dnf) is available on Red Hat Enterprise Linux, CentOS, and similar distributions.<br>
+The packages were built with glibc 2.28. They cannot run on versions older than glibc 2.28.<br>
+You can check your glibc version with the following command:
+```
+ldd --version
+```
+The apt package was built on Ubuntu 18.10.<br>
+The yum package was built on CentOS 8.5.<br>
+Both packages were built for the x86_64 (amd64) architecture.
+
+### Installation with apt
+Create a new file at `/etc/apt/sources.list.d/pbvr.list`, paste the following content into it, and save it:
+```
+deb [arch=amd64 trusted=yes] https://ccsepbvr.github.io/apt-yum-pbvr/apt stable main
+```
+Then install the package with:
+```
+sudo apt install -y pbvr
+```
+
+### Installation with yum (dnf)
+Create a new file at `/etc/yum.repos.d/pbvr.repo`, paste the following content into it, and save it:
+```
+[pbvr-repo]
+name=pbvr
+baseurl=https://ccsepbvr.github.io/apt-yum-pbvr/yum
+enabled=1
+gpgcheck=0
+```
+Then install the package using either of the following commands:
+```
+sudo yum install -y pbvr
+sudo dnf install -y pbvr
+```
 
 ## Installing with Homebrew (CS-PBVR)
 You can install CS-PBVR using Homebrew, a package management tool available on macOS and Linux.<br>
