@@ -16,17 +16,31 @@ The apt package was built on Ubuntu 18.10.<br>
 The yum package was built on CentOS 8.5.<br>
 Both packages were built for the x86_64 (amd64) architecture.
 
-### Installation with apt
+### Install and Uninstall with apt
 Create a new file at `/etc/apt/sources.list.d/pbvr.list`, paste the following content into it, and save it:
 ```
 deb [arch=amd64 trusted=yes] https://ccsepbvr.github.io/apt-yum-pbvr/apt stable main
+```
+Update the package list with the following command:
+```
+sudo apt update
 ```
 Then install the package with:
 ```
 sudo apt install -y pbvr
 ```
+Uninstall the package using:
+```
+sudo apt purge pbvr
+sudo apt autoremove  # Includes dependent packages
+```
+Remove the added repository with:
+```
+sudo rm /etc/apt/sources.list.d/pbvr.list
+sudo apt update
+```
 
-### Installation with yum (dnf)
+### Install and Uninstall with yum (dnf)
 Create a new file at `/etc/yum.repos.d/pbvr.repo`, paste the following content into it, and save it:
 ```
 [pbvr-repo]
@@ -35,10 +49,38 @@ baseurl=https://ccsepbvr.github.io/apt-yum-pbvr/yum
 enabled=1
 gpgcheck=0
 ```
+Update the package cache with:
+```
+sudo dnf makecache
+```
 Then install the package using either of the following commands:
 ```
 sudo yum install -y pbvr
 sudo dnf install -y pbvr
+```
+Uninstall the package using:
+```
+sudo dnf remove pbvr
+sudo dnf autoremove  # Includes dependent packages
+```
+Remove the added repository with:
+```
+sudo rm /etc/yum.repos.d/pbvr.repo
+sudo dnf clean all
+sudo dnf makecache
+```
+
+
+### Execution
+The following commands become available.<br>
+Usage of the server, client, and filter program is described [here](https://github.com/CCSEPBVR/CS-IS-PBVR/wiki/Tutorial_EN).<br>
+Usage of the KVSML converter is described [here](https://github.com/CCSEPBVR/CS-IS-PBVR/wiki/KVSMLConverter_EN).<br>
+Sample data is available [here](https://github.com/CCSEPBVR/CS-IS-PBVR/releases/tag/SampleData).
+```
+pbvr_server # Server program
+pbvr_client # Client program
+pbvr_filter # Filter program
+kvsml-converter # KVSML converter
 ```
 
 ## Installing with Homebrew (CS-PBVR)

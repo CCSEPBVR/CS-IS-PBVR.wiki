@@ -70,6 +70,18 @@ sudo dnf clean all
 sudo dnf makecache
 ```
 
+### 実行方法
+以下のコマンドが実行できるようになる。<br>
+サーバ・クライアント・フィルタプログラムの使い方は[こちら](https://github.com/CCSEPBVR/CS-IS-PBVR/wiki/Tutorial_JP)。<br>
+KVSMLコンバータの使い方は[こちら](https://github.com/CCSEPBVR/CS-IS-PBVR/wiki/KVSMLConverter_JP)。<br>
+サンプルデータは[こちら](https://github.com/CCSEPBVR/CS-IS-PBVR/releases/tag/SampleData)。
+```
+pbvr_server # サーバプログラム
+pbvr_client # クライアントプログラム
+pbvr_filter # フィルタプログラム
+kvsml-converter # KVSMLコンバータ
+```
+
 ## Homebrewを使ったインストール(CS-PBVR)
 macOS・Linuxで使用することができるパッケージ管理ツールHomebrewを使ってCS-PBVRをインストールできる。<br>
 HomebrewのTapという機能を使用しパッケージを作成しており、公式のパッケージではない。<br>
