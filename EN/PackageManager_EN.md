@@ -140,13 +140,13 @@ Installation has been confirmed on the following supercomputers:
 To install using official Spack
 ```
 git clone https://github.com/CCSEPBVR/spack-pbvr.git # Clone repository
-spack repo add /path/to/spack-pbvr # Add repository to Spack
+spack repo add /path/to/spack-pbvr/repos/spack_repo/pbvr # Add repository to Spack
 spack install pbvr %gcc@8.5.0 # Install with gcc@8.5.0 compiler
 ```
 To install using Fujitsu compiler-compatible Spack
 ```
 git clone https://github.com/CCSEPBVR/spack-pbvr-fujitsu.git # Clone repository
-spack repo add /path/to/spack-pbvr-fujitsu # Add repository to Spack
+spack repo add /path/to/spack-pbvr-fujitsu/repos/spack_repo/pbvr_fujitsu # Add repository to Spack
 spack install pbvr %gcc@8.5.0 # Install with gcc@8.5.0 compiler
 spack install pbvr %fj@4.12.0 # Install with fj@4.12.0 compiler
 ```

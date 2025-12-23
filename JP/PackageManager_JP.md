@@ -139,13 +139,13 @@ Spackには公式のSpackと富岳などで使用するための富士通コン�
 公式のSpackでインストールする方法は以下の通り
 ```
 git clone https://github.com/CCSEPBVR/spack-pbvr.git # レポジトリのクローン
-spack repo add /path/to/spack-pbvr # Spackにレポジトリを追加
+spack repo add /path/to/spack-pbvr/repos/spack_repo/pbvr # Spackにレポジトリを追加
 spack install pbvr %gcc@8.5.0　# コンパイラgcc@8.5.0を使ってインストール
 ```
 富士通コンパイラに対応したSpackでインストールする方法は以下の通り
 ```
 git clone https://github.com/CCSEPBVR/spack-pbvr-fujitsu.git # レポジトリのクローン
-spack repo add /path/to/spack-pbvr-fujitsu # Spackにレポジトリを追加
+spack repo add /path/to/spack-pbvr-fujitsu/repos/spack_repo/pbvr_fujitsu # Spackにレポジトリを追加
 spack install pbvr %gcc@8.5.0 # コンパイラgcc@8.5.0を使ってインストール
 spack install pbvr %fj@4.12.0 # コンパイラfj@4.12.0を使ってインストール 
 ```
