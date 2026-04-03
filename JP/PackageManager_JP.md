@@ -64,7 +64,7 @@ sudo dnf makecache
 ```
 
 ### 実行方法
-以下のコマンドが実行できるようになる。サーバ・クライアント・フィルタプログラムの使い方は[こちら](Tutorial2_JP)。KVSMLコンバータの使い方は[こちら](KVSMLConverter_JP)。サンプルデータは[こちら](https://github.com/CCSEPBVR/CS-IS-PBVR/releases/tag/SampleData)。
+以下のコマンドが実行できるようになる。サーバ・クライアント・フィルタプログラムの使い方は[こちら](Tutorial_JP)。KVSMLコンバータの使い方は[こちら](KVSMLConverter_JP)。サンプルデータは[こちら](https://github.com/CCSEPBVR/CS-IS-PBVR/releases/tag/SampleData)。
 ```
 pbvr_server     # サーバプログラム
 pbvr_client     # クライアントプログラム

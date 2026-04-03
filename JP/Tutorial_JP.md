@@ -11,7 +11,7 @@
     machineA_trem1> ./pbvr_server
     ```
     <p align="center">
-        <img src="img/Tutorial2/01.png" width="80%">
+        <img src="img/Tutorial/01.png" width="80%">
         <br>
         <em>起動直後</em>
     </p>
@@ -20,7 +20,7 @@
     machineA_trem2> ./pbvr_client
     ```
     <p align="center">
-        <img src="img/Tutorial2/02.png" width="80%">
+        <img src="img/Tutorial/02.png" width="80%">
         <br>
         <em>起動直後</em>
     </p>
@@ -29,7 +29,7 @@
         - 接続先アドレス `ws://127.0.0.1:60000`
     - Connectボタンを押す
     <p align="center">
-        <img src="img/Tutorial2/03.png" width="80%">
+        <img src="img/Tutorial/03.png" width="80%">
         <br>
         <em>起動直後</em>
     </p>
@@ -112,26 +112,26 @@ sample_data/fldに格納されているparam.txtを以下のように編集す�
 
 1. クライアントとサーバを起動
     <p align="center">
-        <img src="img/Tutorial2/04.png" width="80%">
+        <img src="img/Tutorial/04.png" width="80%">
         <br>
         <em>起動直後</em>
     </p>
 1. クライアントとサーバを接続
     <p align="center">
-        <img src="img/Tutorial2/05.png" width="80%">
+        <img src="img/Tutorial/05.png" width="80%">
         <br>
         <em>接続後</em>
     </p>
 1. ボリュームデータ(.pfi)と伝達関数ファイル(.tf/.tfe)を指定して初回導通を行う
 1. ObjectEditorのApplyを押す
     <p align="center">
-        <img src="img/Tutorial2/06.png" width="80%">
+        <img src="img/Tutorial/06.png" width="80%">
         <br>
         <em>Apply押下後</em>
     </p>
 1. 時系列の更新を行う
     <p align="center">
-        <img src="img/Tutorial2/07.png" width="80%">
+        <img src="img/Tutorial/07.png" width="80%">
         <br>
         <em>時系列更新後</em>
     </p>
@@ -143,7 +143,7 @@ sample_data/fldに格納されているparam.txtを以下のように編集す�
 伝達関数を下図のように設計して変数q1の概要を確認する。  
 この例では、伝達関数パネルの左側の色の設計と右側の不透明度の設計の両方にq1を使用して単変量のボリュームレンダリングを行っている。
 <p align="center">
-    <img src="img/Tutorial2/08.png" width="80%">
+    <img src="img/Tutorial/08.png" width="80%">
     <br>
 </p>
 
@@ -162,7 +162,7 @@ sample_data/fldに格納されているparam.txtを以下のように編集す�
 この例では、色の設計に変量q1を使用し、不透明度の設計に変量q2を使用している。  
 不透明度の伝達関数では、変量q2のトーラス状の等値面2枚を抽出し、そこで変量q1の変化を色で示している。
 <p align="center">
-    <img src="img/Tutorial2/09.png" width="80%">
+    <img src="img/Tutorial/09.png" width="80%">
     <br>
 </p>
 
@@ -180,7 +180,7 @@ sample_data/fldに格納されているparam.txtを以下のように編集す�
 多変量ボリュームレンダリングの応用例として断面表示例を示す。  
 この例では、不透明度の設計に座標を使用している。PBVRでは伝達関数の設計に任意の関数を利用可能であり、この例ではX^2+Z^2=constという円筒形を抽出して、そこでの変量q1の変化を示している｡
 <p align="center">
-    <img src="img/Tutorial2/10.png" width="80%">
+    <img src="img/Tutorial/10.png" width="80%">
     <br>
 </p>
 
@@ -201,7 +201,7 @@ PBVRにおける伝達関数の合成機能を説明する。以下の図では�
 一方、不透明度の設計はO1とO2を合成したものにO4をかけてY<0の領域を抽出し、それとO3の円筒面を合成したものが定義される。  
 伝達関数による領域抽出機能は着目する等値面やボリュームレンダリングのみに適用できるので極めて自由度が高い。
 <p align="center">
-    <img src="img/Tutorial2/11.png" width="80%">
+    <img src="img/Tutorial/11.png" width="80%">
     <br>
 </p>
 
@@ -226,7 +226,7 @@ PBVRにおける伝達関数の合成機能を説明する。以下の図では�
 以下に手順を示す。
 1. 保存したい粒子の伝達関数を設計する。(例)
     <p align="center">
-        <img src="img/Tutorial2/08.png" width="80%">
+        <img src="img/Tutorial/08.png" width="80%">
         <br>
     </p>
 
@@ -242,14 +242,14 @@ PBVRにおける伝達関数の合成機能を説明する。以下の図では�
 
 1. `Exportボタン`を押し粒子の保存先を選択する。
     <p align="center">
-        <img src="img/Tutorial2/13.png" width="80%">
+        <img src="img/Tutorial/13.png" width="80%">
         <br>
     </p>
 
 1. 時系列を更新する  
     ※ この時、`Current Time Step`が4になっている場合、`0`に戻してください。
     <p align="center">
-        <img src="img/Tutorial2/14.png" width="80%">
+        <img src="img/Tutorial/14.png" width="80%">
         <br>
     </p>
 
@@ -257,7 +257,7 @@ PBVRにおける伝達関数の合成機能を説明する。以下の図では�
 
 1. 合成を行いたい伝達関数を設計する。(例)
     <p align="center">
-        <img src="img/Tutorial2/09.png" width="80%">
+        <img src="img/Tutorial/09.png" width="80%">
         <br>
     </p>
 
@@ -274,14 +274,14 @@ PBVRにおける伝達関数の合成機能を説明する。以下の図では�
 1. ObjectEditorの`...`ボタンを押し、先ほど作成した粒子を選択する。  
     ※ ファイルダイアログでhoge`.kvsml`ファイルを選択しApplyしてください。
     <p align="center">
-        <img src="img/Tutorial2/15.png" width="80%">
+        <img src="img/Tutorial/15.png" width="80%">
         <br>
     </p>
 1. ObjectEditorの'Apply`ボタンを押す。
 1. 時系列を更新する。
 1. 粒子が合成されて表示されることを確認する。
     <p align="center">
-        <img src="img/Tutorial2/16.png" width="80%">
+        <img src="img/Tutorial/16.png" width="80%">
         <br>
     </p>
 
@@ -292,7 +292,7 @@ SampleData_v3.6.0/VolumeData/spx/old/spx.inpと、その境界形状ポリゴン
     ./kvsml-converter ./spx/old/spx.inp ./spx/out
     ```
     <p align="center">
-        <img src="img/Tutorial2/17.png" width="80%">
+        <img src="img/Tutorial/17.png" width="80%">
         <br>
     </p>
 1. クライアントとサーバを起動
@@ -302,7 +302,7 @@ SampleData_v3.6.0/VolumeData/spx/old/spx.inpと、その境界形状ポリゴン
 1. ObjectEditorのApplyを押す
 1. 時系列の更新を行う
     <p align="center">
-        <img src="img/Tutorial2/18.png" width="80%">
+        <img src="img/Tutorial/18.png" width="80%">
         <br>
         <em>時系列更新後</em>
     </p>
@@ -315,12 +315,12 @@ SampleData_v3.6.0/VolumeData/spx/old/spx.inpと、その境界形状ポリゴン
 1. ObjectEditorのApplyを押す
 1. 時系列の更新を行う
     <p align="center">
-        <img src="img/Tutorial2/19.png" width="80%">
+        <img src="img/Tutorial/19.png" width="80%">
         <br>
         <em>時系列更新後</em>
     </p>
     <p align="center">
-        <img src="img/Tutorial2/20.png" width="80%">
+        <img src="img/Tutorial/20.png" width="80%">
         <br>
         <em>時系列更新後</em>
     </p>
@@ -331,7 +331,7 @@ CCSEのWebページからダウンロードできる空気流体のサンプル�
 ### プロットオーバーライン
 サンプルデータに含まれる非構造格子データspx.inpを用いて、任意の線分上のスカラー値をグラフで可視化する例を示す。Plot Over Lineパネルで図のように線分の端点を指定することで、線分上のスカラー値の分布をグラフで表示できる。
     <p align="center">
-        <img src="img/Tutorial2/21.png" width="80%">
+        <img src="img/Tutorial/21.png" width="80%">
     </p>
 
 ### データ形式を拡張したサーバを使用した際のクライアントでのファイル指定方法
