@@ -25,9 +25,9 @@ module purge; module load gnu/12.4.0 openmpi/5.0.3
 ```
 
 以下のライブラリはインストールしているものとする。
-- uWebSockets(インストール方法は[こちら](./BuildLinux_JP.md#uwebsockets必須))
-- VTK(インストール方法は[こちら](./BuildLinux_JP.md#vtk任意))
-- KVS(インストール方法は[こちら](./BuildLinux_JP.md#kvs必須))
+- uWebSockets(インストール方法は[こちら](./BuildLinux_JP#uwebsockets必須))
+- VTK(インストール方法は[こちら](./BuildLinux_JP#vtk任意))
+- KVS(インストール方法は[こちら](./BuildLinux_JP#kvs必須))
   - **※KVS/kvs.confの`KVS_SUPPORT_EXTENDED_FILE_FORMAT`を1に設定してビルド・インストールする必要がある**
 
 以下の環境変数を設定しているものとする。
@@ -135,7 +135,7 @@ export PARTICLE_DIR=/Path/To/CS-IS-PBVR/Server/Example/C/gcc_mpi_omp/windAround
 “waiting connection… ”　というログが出れば成功。接続待ち状態となっているので、停止せずにクライアント側からの接続操作に移る。
 
 ### ポートフォワーディング・クライアント実行
-遠隔サーバーへのポートフォワーディング、クライアント実行、接続方法については[チュートリアル](./Tutorial_JP.md#ログインノード経由で対話ノードに接続する例pbs環境)を参照する。
+遠隔サーバーへのポートフォワーディング、クライアント実行、接続方法については[チュートリアル](Tutorial_JP#ログインノード経由で対話ノードに接続する例pbs環境)を参照する。
 
 ## サンプルコードの可視化結果
 サンプルコードの可視化結果は以下の図の通りである。この時の可視化パラメータを以下に記載する。
