@@ -1,79 +1,169 @@
 # Introduction
-## Overview
-CS/IS-PBVR is a scientific visualization application designed based on Particle-Based Volume Rendering (PBVR).
-This application is capable of multivariate visualization and three-dimensional point cloud visualization in addition to standard visualization functions such as volume rendering and isosurfaces for 3D volume data obtained from simulations and measuring instruments.
-In addition, the framework for distributed processing of optimized PBVR is characterized by the ability to remotely visualize large-scale time-series volume data in remote locations at high speed.
-As a method of remote visualization, you can choose between client-server (CS) visualization, which visualizes volume data stored in remote storage, and in-situ (IS) visualization, which visualizes simulations simultaneously and in the same environment. 
-This application is being developed at the Center for Computational Science and e-Systems of the Japan Atomic Energy Agency. 
 
-PBVR converts volume data into compressed visualization particles and projects them onto the screen to generate a volumetric rendered image.
-The structure of the CS/IS-PBVR framework is shown in the figure below. CS-PBVR realizes remote visualization by dividing particle generation processing and particle projection processing into a remote server and a user PC at hand, and communicating the particle data for visualization.
-In addition, the interactive data exploration is possible by communicating visualization parameters such as user specified color and opacity functions.
-In IS-PBVR, the particle generation process is tightly coupled to the simulation, and it outputs a particle file on the storage. The in-situ control program running at the login node sends the particle files to the user PC, enabling interactive visualization without interfering with the simulation.
-In addition, the in-situ control program outputs the user specified visualization parameters to a file to the storage, and the particle generation process checks them at the timing of the time step update of the simulation, enabling interactive data exploration.
-In CS/IS-PBVR, the GUI on the user PC is built with a common program.
+CS-IS-PBVR is a scientific visualization application designed based on Particle-Based Volume Rendering (PBVR).  
+This application targets three-dimensional volume data obtained from simulations or measurement instruments. In addition to standard visualization functions such as volume rendering and isosurfaces, it supports multivariate visualization and 3D point cloud visualization.
 
-![Local Image](img/Introduction/Introduction_1.png "workload")
+By utilizing an optimized and distributed PBVR framework, it enables high-speed remote visualization of large-scale time-series volume data stored at remote locations. As remote visualization methods, users can choose between Client-Server (CS) visualization, which visualizes volume data stored on remote storage, and In-Situ (IS) visualization, which performs visualization simultaneously within the same environment as the simulation.
 
-## CS-PBVR Supported Data Formats
-The CS-PBVR consists of a server program that converts volume data into particles for visualization and a client program that displays images.
-The server program supports the following data formats.
+This application is developed at the Center for Computational Science & e-Systems (CCSE), Japan Atomic Energy Agency (JAEA).
 
-* VTK Legacy (ASCII, binary)
-* VTK XML（ASCII、binary）
-* EnSight Gold（ASCII、binary）
-* CGNS (only binaries are present)
-* Plot3D（ASCII、binary）
-* AVS（ASCII、binary）
-* STL(ASCII、binary)
+PBVR generates volume-rendered images by converting volume data into compressed visualization particles and projecting them onto the screen. The framework configuration of CS-IS-PBVR is shown in the figure below.
 
-![Local Image](img/Introduction/Introduction_2.png "workload")
+In CS-PBVR, particle generation and particle projection are divided between a remote server and the user's local PC. Remote visualization is achieved by transmitting visualization particles between them. Visualization parameters specified by the user, such as color and opacity, are also transmitted, enabling interactive data exploration.
 
-The server program supports the KVSML format, which is a custom XML-based data format for visualization. 
-By using a KVSML converter, which is an independent program from PBVR, the aforementioned data formats can be converted into the KVSML format. 
-Since the KVSML converter supports parallel reading using MPI, it enables efficient data loading when processing large-scale data on high-performance computing systems.
-Additionally, there is a filter program that divides volume data spatially and outputs it in KVSML format, allowing for parallel processing of large-scale data stored on storage systems.
+In IS-PBVR, the particle generation process coupled with the simulation outputs particle files to storage. An In-Situ control program running on the login node sends them to the user PC, enabling interactive visualization without interrupting the simulation. Visualization parameters specified by the user are written to storage by the In-Situ control program, and the particle generation process checks them at each simulation time step update, enabling interactive data exploration.
 
-## Simulations Supported by IS-PBVR
-IS-PBVR supports OpenFOAM, and by inserting visualization functions into the simulation source code, visualization processing in the same environment can be performed at the same time as calculation.
-It also supports simulations written in C/C++/Fortran. 
-For simulation meshes, it is possible to handle structured, unstructured, and block structured AMR grids. 
+In CS-IS-PBVR, the GUI running on the user PC is constructed using a common program for both CS and IS modes.
 
-## Support for textured polygon data
-The CS/IS-PBVR client program can display textured polygons.
-The supported formats are FBX and 3DS.
+<p align="center">
+    <img src="img/Introduction/01.png" width="80%">
+</p>
 
-## Source code structure
-The source code of the CS/IS-PBVR GUI application running on the user PC is in the QTPBVR directory, the CS-PBVR server program is in the CS_server directory, and the KVSML converter is in the kvsml_converter directory. The IS-PBVR particle generation program and in-situ control program are stored in the IS_DaemonAndSampler directory. 
-Hereafter, the in-situ control program is simply referred to as a daemon. 
+---
 
-## Structure of this wiki
-The installation method of the distributed binary is described in "Binary".
-The environment setting method and build method on Linux/Windows/Mac for generating binaries from source code are described in "Linux environment settings", "Linux build method", "Windows environment settings", "Windows build method", "Mac environment settings", and "Mac build method".
-Details of the filter program and how to start it are described in "Filter program".
-Details of the CS-PBVR server program and how to start it are described in "Server".
-The settings required for the particle generation program of the IS-PBVR are described in "In-Situ Setup".
-The coding method for inserting the IS-PBVR particle generation program into the simulation source code is described in "Particle Sampler".
-Details of the CS/IS-PBVR client program and how to start it are described in "Client".
-Details of the KVSML converter and how to start it are described in "KVSML converter".
-How to use CS/IS-PBVR is described in the "Tutorial".
+# Supported Data Formats in CS-PBVR
 
-## Operating environment
-CS/IS-PBVR is based on the C++ language, and is developed with OpenGL for image rendering, KVS for visualization processing, and Qt for GUI.
-It runs cross-platform on Linux, Mac, and Windows, and is available on the SGI8600 of supercomputers owned by the organization.
-The following table shows the environments that have been confirmed to work.
+CS-PBVR consists of a server program that converts volume data into visualization particles and a client program that displays images.  
+The server program supports the following data formats:
 
-|Platform|OS |Compiler |Client |CS Server |KVSML Converter |IS Daemon |IS Particle Generation |
-|--------|-------------------|---------|---------|---------|---------|---------|---------|
-|Linux   |Kubuntu 22.04.04   |g++ 11.4.0             |O          |O      |O              |O          |O          |
-|Mac     |OSX14.4.1          |Apple clang 15.0.0     |O          |O      |N/A            |N/A        |N/A        |
-|Windows |Windows11          |MSVC2022               |O          |O      |N/A            |N/A        |N/A        |
-|SGI8600 |Red Hat 7.8        |Intel Parallel, OpenMPI|N/A        |O      |O              |O          |O          |
+- VTK Legacy (ASCII, Binary)
+- VTK XML (ASCII, Binary)
+- EnSight Gold (ASCII, Binary)
+- CGNS (Binary only)
+- Plot3D (ASCII, Binary)
+- AVS (ASCII, Binary)
+- STL (ASCII, Binary)
 
-## Operating environment(OpenXR)
-The VR functionality of this application has been tested and confirmed to work with the following HMDs on a PC equipped with Windows 11, MSVC 2022 compiler, and Qt 6.2.4.
-- Meta Quest2
-- Meta Quest3
-- VIVE Pro
-- VIVE Focus 3
-- PICO4
+<p align="center">
+    <img src="img/Introduction/02.png" width="80%">
+</p>
+
+The server program also supports the KVSML format, an XML-based proprietary visualization data format. By using the KVSML Converter (a program independent of PBVR), the above data formats can be converted into KVSML format.
+
+Since the KVSML Converter supports parallel reading using MPI, it enables efficient loading of large-scale datasets on supercomputers and other large computing systems. In addition, a filter program is provided to spatially partition large-scale volume data and output it in KVSML format for parallel processing on storage systems.
+
+---
+
+# Supported Simulations in IS-PBVR
+
+IS-PBVR supports OpenFOAM. By inserting visualization functions into the simulation source code, visualization processing can be performed simultaneously within the same environment as the computation.
+
+It also supports simulations written in C/C++/Fortran.  
+Regarding simulation meshes, the following types are supported:
+
+- Structured grids  
+- Unstructured grids  
+- Block Structured AMR grids  
+
+---
+
+# Support for Textured Polygon Data
+
+The CS-IS-PBVR client program supports rendering textured polygon data.  
+The following formats are supported:
+
+- FBX format  
+- 3DS format  
+
+---
+
+# Source Code Structure
+
+<!-- FIXME: Please confirm whether the source code structure below is correct (original text preserved for reference). -->
+<!--
+The source code of the CS/IS-PBVR GUI application running on the user PC is stored in the QTPBVR directory.  
+The CS-PBVR server program is stored in the CS_server directory.  
+The KVSML Converter is stored in the kvsml_converter directory.  
+The IS-PBVR particle generation program and the In-Situ control program are stored in the IS_DaemonAndSampler directory.  
+Hereafter, the In-Situ control program is referred to simply as the daemon.
+-->
+
+The source code of the CS-IS-PBVR GUI application running on the user PC is located in the `Client/` directory.  
+The CS-IS-PBVR server program is located in the `Server/` directory.  
+The KVSML Converter is located in the `KVSMLConverter/` directory.
+
+---
+
+# Wiki Structure
+
+## Binary Installation
+
+- [Installation of Distributed Binaries](Binary_EN)
+
+## Build from Source
+
+Environment setup and build instructions for each OS:
+
+- [Windows](BuildWindows_EN)
+- [Mac](BuildMac_EN)
+- [Linux](BuildLinux_EN)
+
+## Programs
+
+- Client program details and startup instructions (CS-IS-PBVR)  
+  [Client](Client_EN)  
+  ├ [MainWindow](MainWindow_EN)  
+  ├ [Preference](Preference_EN)  
+  ├ [Communication](Communication_EN)  
+  ├ [AnimationControl](AnimationControl_EN)  
+  ├ [GlyphEditor](GlyphEditor_EN)  
+  ├ [ObjectEditor](ObjectEditor_EN)  
+  ├ [PlotOverLineEditor](PlotOverLineEditor_EN)  
+  ├ [PlotOverTimeEditor](PlotOverTimeEditor_EN)  
+  ├ [PointSizeControl](PointSizeControl_EN)  
+  ├ [RepetitionLevelControl](RepetitionLevelControl_EN)  
+  ├ [ShadingControl](ShadingControl_EN)  
+  ├ [TransferFunctionEditor](TransferFunctionEditor_EN)  
+  └ [VolumeTransform](VolumeTransform_EN)
+
+- Server program details and startup instructions  
+  [Server](Server_EN)
+
+- KVSML Converter details and startup instructions  
+  [KVSML Converter](KVSMLConverter_EN)
+
+- Filter program details and startup instructions  
+  [Filter](Filter_EN)
+
+## IS-PBVR Developer Information
+
+- Required settings for the particle generation program  
+  [In-Situ Setup](InSituSetup_EN)
+
+- How to integrate the particle sampler into simulation code  
+  [Particle Sampler](ParticleSampler_EN)
+
+## Usage
+
+- [CS-IS-PBVR Tutorial](Tutorial_EN)
+
+---
+
+# System Requirements
+
+CS-IS-PBVR is developed in C++, using OpenGL for rendering, the KVS visualization library for visualization processing, and Qt for the GUI. It runs cross-platform on Windows, Mac, and Linux, and is available on the SGI8600 supercomputer owned by JAEA.
+
+| Platform | OS | Compiler | Client | CS Server | KVSML Converter | IS Daemon | IS Particle Gen |
+|----------|----------------|----------------------------|--------|-----------|----------------|-----------|----------------|
+| Windows  | Windows 11    | MSVC 2022                  | O      | O         | N/A            | N/A       | N/A            |
+| Mac      | macOS 14.4.1  | Apple clang 15.0.0         | O      | O         | N/A            | N/A       | N/A            |
+| Linux    | Kubuntu 22.04 | g++ 11.4.0                 | O      | O         | O              | O         | O              |
+| SGI8600  | Red Hat 7.8   | Intel Parallel, OpenMPI    | N/A    | O         | O              | O         | O              |
+
+---
+
+# System Requirements (OpenXR)
+
+The VR functionality of this application has been verified in the following environment:
+
+- OS: Windows 11  
+- Compiler: MSVC 2022  
+- Qt: 6.2.4  
+
+Operation has been confirmed with the following HMDs:
+
+- Meta Quest 2  
+- Meta Quest 3  
+- VIVE Pro  
+- VIVE Focus 3  
+- PICO 4  

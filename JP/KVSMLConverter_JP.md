@@ -147,12 +147,12 @@ kvsmlConterter/target/output 要素は出力を設定します.<br>
 ```
 
 例として.vtuファイルをKVSML形式に変換します.<br>
-カレントディレクトリがCS-IS-PBVR/CS_server/KVSMLConverterの場合, 以下コマンドとなります.
+カレントディレクトリがCS-IS-PBVR/Server/KVSMLConverterの場合, 以下コマンドとなります.
 
 ```bash
 # 入力ファイルの場所はExample/Input/VTKExamples/src/Testing/Data/fire_ug.vtu
-# 出力先ディレクトリはfire_ug
-Example/Release/kvsml-converter ./Example/Input/VTKExamples/src/Testing/Data/fire_ug.vtu ./fire_ug
+# 出力先ディレクトリはExample/Output/fire_ug
+Example/Release/kvsml-converter ./Example/Input/VTKExamples/src/Testing/Data/fire_ug.vtu ./Example/output/fire_ug
 ```
 
 実行すると, 以下ファイルが作成されます.
@@ -169,13 +169,13 @@ Example/Release/kvsml-converter ./Example/Input/VTKExamples/src/Testing/Data/fir
 入力ファイルとして時系列ファイルを指定する場合はワイルドカード(*)を使用してください.<br>
 macOSかLinuxの場合, 入力ファイルはシングルクォーテーションで囲んで指定してください．<br>
 Windowsの場合, 入力ファイルはシングルクォーテーションで囲まずに指定してください．<br>
-カレントディレクトリがCS-IS-PBVR/CS_server/KVSMLConverterの場合, 以下コマンドとなります.
+カレントディレクトリがCS-IS-PBVR/Server/KVSMLConverterの場合, 以下コマンドとなります.
 
 ```bash
 # 入力ファイルの場所はExample/Input/Tetra/tetra_only_*.vtu
-# 出力先ディレクトリはTetra
-(macOS or Linux):Example/Release/kvsml-converter 'Example/Input/Tetra/tetra_only_*.vtu' Tetra
-(Windows):Example\Release\kvsml-converter.exe Example\Input\Tetra\tetra_only_*.vtu Tetra
+# 出力先ディレクトリはExample\Output\Tetra
+(macOS or Linux):Example/Release/kvsml-converter 'Example/Input/Tetra/tetra_only_*.vtu' Example/Output/Tetra
+(Windows):Example\Release\kvsml-converter.exe Example\Input\Tetra\tetra_only_*.vtu Example\Output\Tetra
 ```
 
 実行すると, 以下ファイルが作成されます.

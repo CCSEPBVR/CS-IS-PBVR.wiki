@@ -1,173 +1,141 @@
-# OpenFOAMの都市風況サンプルコードの可視化手順 (v3.4.0)
-
-OpenFOAMにpbvr付属のFoamToPbvrアダプターを挿入することで、OpenFOAMソルバーが可視化用粒子を生成できるようになる、このアダプターはFilterディレクトリに格納されており、粒子サンプラ同様、粒子生成ライブラリを参照、リンクすることで使用可能となる。アダプターは計算された物理値の変数配列をvtkライブラリを用いてvtkUnstructuredGridクラスに変換し、粒子サンプラへと引き渡す。
-以下ではPBVRに付属したOpenFOAMの都市風況サンプルコードの動作手順を示す。
+# OpenFOAMの都市風況サンプルコードの可視化手順 (v3.6.0)
+OpenFOAMにpbvr付属のFoamToPbvrアダプターを挿入することで、OpenFOAMソルバーが可視化用粒子を生成できるようになる。このアダプターは以下のFilterディレクトリに格納されており、粒子サンプラ同様、粒子生成ライブラリを参照、リンクすることで使用可能となる。アダプターは計算された物理値の変数配列をvtkライブラリを用いてvtkUnstructuredGridクラスに変換し、粒子サンプラへと引き渡す。以下ではPBVRに付属したOpenFOAMの都市風況サンプルコードの動作手順を示す。
+```
+CS-IS-PBVR/Server/Insitulib/unstruct/Filter
+```
 
 ## 環境設定
+本事例ではJAEA所有のスパコン(SGI8600)でサンプルコードを動作させた。
 
-本事例ではJAEA所有のスパコン(SGI8600)でサンプルコードを動作させる。別サーバーで動作させる場合、モジュール等は別途読み替えるように。
+【コードのバージョン】 release_v3.6.0
 
-【コードのバージョン】 release_v3.4.0
+【モジュール】 gnu/12.4.0 openmpi/5.0.3
 
-【モジュール】　gnu/9.5.0　 openmpi/4.1.4 
+【OpenFOAM】 v2206（esi版）(プリインストール済 ``/home/app/OpenFOAM/OpenFOAM-v2206``)
 
-【OpenFOAM】　v2206（esi版）(プリインストール済 ``/home/app/OpenFOAM/OpenFOAM-v2206``)
+【サンプルコード名】 wind around building
 
-【サンプルコード名】 wind around building 
-
-【vtk】 v9.2　(プリインストール済 ``/home/center/viztools/VTK-9.2.2``)
+【vtk】 Version 9.2.2 (プリインストール済 ``/home/center/viztools/VTK-9.2.2``)
 
 【shell】 bash
 
-なおモジュールのロードコマンドは以下の通り。
-
+モジュールのロードコマンドは以下の通り。
 ```
-module purge; module load gnu/9.5.0　openmpi/4.1.4 
-```
-
-## ISPBVRのビルド&インストール
-
-ここではインストールディレクトリのパスを($install_dir_pbvr)とする。
-
-インストールディレクトリにて、git cloneを実施する。
-
-```
-git clone git@github.com:CCSEPBVR/CS-IS-PBVR.git -b release_v3.4.0
+module purge; module load gnu/12.4.0 openmpi/5.0.3
 ```
 
+以下のライブラリはインストールしているものとする。
+- uWebSockets(インストール方法は[こちら](./BuildLinux_JP.md#uwebsockets必須))
+- VTK(インストール方法は[こちら](./BuildLinux_JP.md#vtk任意))
+- KVS(インストール方法は[こちら](./BuildLinux_JP.md#kvs必須))
+  - **※KVS/kvs.confの`KVS_SUPPORT_EXTENDED_FILE_FORMAT`を1に設定してビルド・インストールする必要がある**
 
-OpenFOAM用のライブラリ作成のために、以下のようにpbvrのコンパイル設定を図のように変更する。PBVR_MACHINEをgccに、VTK_PTAHをtrueに変更する。また、必要があればプリインストール済のvtkライブラリへパス設定を行う。（デフォルトで設定済）
-
- <p align="center">
- <img src="img/OpenFOAM/OpenFOAM_1.png" alt="workload" width=60%>
- </p>
-
-
-
-設定が完了次第、コンパイルを実行する。
-
+以下の環境変数を設定しているものとする。
 ```
-make -j 40
+export KVS_DIR=/Path/To/CS-IS-PBVR/KVS/install
+export KVS_UWS_DIR=/Path/To/uWebSockets
+export VTK_VERSION=9.x (例:9.3.1の場合9.3)
+export VTK_INCLUDE_PATH=/Path/To/VTK-9.x.x
+export VTK_LIB_PATH=/Path/To/VTK-9.x.x
 ```
 
+## OpenFOAMの設定
+OpenFOAMにてpbvrのライブラリを用いるために、コンパイル設定をpbvrと一致させる。
 
-## OpenFOAM&ソルバーのコンパイル設定編集
-
-OpenFOAMにてpbvrのライブラリを用いるために、コンパイル設定をpbvrと一致させる。 SGI8600ではプリインストールされたOpenFOAMをローカルにコピーし、設定を変更する。
+### OpenFOAMのソースコードの用意
+設定を変更するのでプリインストールされている場合はローカルにコピーし、設定を変更する。SGI8600の場合は以下のコマンドでコピーする。
+```
+mkdir /Path/To/OpenFOAM
+rsync -r /home/app/OpenFOAM/OpenFOAM-v2206 /Path/To/OpenFOAM
+rsync -r /home/app/OpenFOAM/ThirdParty-v2206 /Path/To/OpenFOAM
+```
 
 ### OpenFOAMコマンドの有効化
-
-OpenFOAMのインストールディレクトリのパスを($install_dir_foam)とすると、コピーコマンドは以下の通り、
-
-```
-rsync -r /home/app/OpenFOAM/OpenFOAM-v2206  ($install_dir_foam)
-rsync -r /home/app/OpenFOAM/ThirdParty-v2206  ($install_dir_foam)
-```
-
-コピーできたら、図の赤線部分のように($install_dir_foam)/OpenFOAM-v2206/etc/bashrcのprojectDirを($install_dir_foam)とし、環境変数WM_COMPIKERをGccに変更する。
+下図の赤線部分のように`/Path/To/OpenFOAM/OpenFOAM-v2206/etc/bashrc`の`WM_COMPILER`を`Gcc`、`projectDir`を`/Path/To/OpenFOAM/OpenFOAM-v2206`と設定する。
 
  <p align="center">
- <img src="img/OpenFOAM/OpenFOAM_WAB_2.png" alt="workload" width=40%>
+ <img src="../img/OpenFOAM/OpenFOAM_WAB_2.png" alt="workload" width=40%>
  </p>
 
-
-
-ここから、OpenFOAMコマンドを有効化する。まず、一度/etc/bashrcを実行する。
+以下のコマンドを実行する。
 ```
-source ($install_dir_foam)/OpenFOAM-v2206/etc/bashrc
-```
-
-OpenFOAMディレクトリ内の./Allwmakeを実行する。
-
-```
-cd OpenFOAM-v2206
-./Allwmake
+source /Path/To/OpenFOAM/OpenFOAM-v2206/etc/bashrc # OpenFOAMコマンド有効化
+cd /Path/To/OpenFOAM/OpenFOAM-v2206
+./Allwmake -j$(nproc)                              # OpenFOAMビルド
+source /Path/To/OpenFOAM/OpenFOAM-v2206/etc/bashrc # OpenFOAMコマンド更新
+icoFOAM –help                                      # OpenFOAMコマンドが使用できるか確認
 ```
 
-/etc/bashrcを再び実行することで有効化準備は完了。以下のコマンドでヘルプログが出たら有効化されている。
-
-```
-source ($install_dir_foam)/OpenFOAM-v2206/etc/bashrc
-icoFOAM –help 
-```
-
-### OpenFOAMのコンパイル設定変更
-
-コンパイル設定ファイル(``($install_dir_foam)/wmake/rules/General/Gcc/c++``)にてコンパイルコマンド部分( CC = … )を図のように変更する。
+### OpenFOAMのコンパイル設定
+`/Path/To/OpenFOAM/OpenFOAM-v2206/wmake/rules/General/Gcc/c++`にて項目`CC`を下図のように変更する。
 ```
 CC          = mpic++$(COMPILER_VERSION) -std=c++14 -m64 -pthread -fopenmp
 ```
-
  <p align="center">
  <img src="img/OpenFOAM/OpenFOAM_WAB_3.png" alt="workload" width=60%>
  </p>
 
-
-### OpenFOAMのコンパイルオプション変更
-
-OpenFOAM用サンプルコードディレクトリ(ここではIS_DaemonAndSampler/Example/C/gcc_mpi_omp/cavity_flow_vtk)に移動し、pbvrのライブラリを用いるためにMake/optionsにてパスを以下のように追加する。
-（サンプルコードではすでに追加済）
-
- <p align="center">
- <img src="img/OpenFOAM/OpenFOAM_4.png" alt="workload" width=150%>
- </p>
-
-以上で、OpenFOAM側の設定は完了。
-
-## サンプルコードのビルド
-
-サンプルコードをビルドする。コンパイル完了後、$FOAM_APPBINにバイナリが生成される。
-
+## ビルド方法
+### PBVRのビルド
+`/Path/To/CS-IS-PBVR/Server/pbvr.conf`の`PBVR_MACHINE`を`Makefile_machine_gcc_mpi_omp`に設定し、以下のコマンドを実行する。
 ```
-wmake -j
+cd /Path/To/CS-IS-PBVR/Server
+make -j$(nproc)
 ```
 
-前処理として、メッシュ生成スクリプト、コマンドを実行する。
-
+### サンプルコードのビルド
+以下のコマンドを実行し、サンプルコードをビルドすると、$FOAM_APPBINにバイナリが生成される。
 ```
-./Allrun.pre 
-decomposePar
-```
-## コードの実行
-
-In-Situセットアップの通りに環境変数を設定する。
-
-```
-export VIS_PARAM_DIR=($install_dir_pbvr)/CS-IS-PBVR/IS_DaemonAndSampler/Example/C/gcc_mpi_omp/windAroundBuildings_v2206
-export  PARTICLE_DIR=($install_dir_pbvr)/CS-IS-PBVR/IS_DaemonAndSampler/Example/C/gcc_mpi_omp/windAroundBuildings_v2206/particle_out
+cd /Path/To/CS-IS-PBVR/Server/Example/C/gcc_mpi_omp/windAroundBuildings_v2206 # サンプルコードのディレクトリに移動
+wclean                                                                        # 必要があれば
+wmake -j$(nproc)
 ```
 
-粒子データ用ディレクトリとしてparticle_outを作成する。
+## 実行方法
+以下の手順で実行することを想定している
+1. サンプルコードの実行
+2. デーモンの実行
+3. ポートフォワーディング
+4. クライアントの起動・接続
+
+### サンプルコードの実行
+以下のコマンドを実行する。
 ```
+cd /Path/To/CS-IS-PBVR/Server/Example/C/gcc_mpi_omp/windAroundBuildings_v2206
 mkdir particle_out
 ```
 
-これでソルバー実行の準備が整ったので、OpenFOAMソルバーを実行する。サンプルコードとしてicoFoam.Cを使用しているので実行コマンドは以下の通り。
+以下の通りに環境変数を設定する。`VIS_PARAM_DIR`は粒子パラメータを参照するための環境変数。`PARTICLE_DIR`は粒子データを格納するための環境変数。
+```
+export VIS_PARAM_DIR=/Path/To/CS-IS-PBVR/Server/Example/C/gcc_mpi_omp/windAroundBuildings_v2206
+export PARTICLE_DIR=/Path/To/CS-IS-PBVR/Server/Example/C/gcc_mpi_omp/windAroundBuildings_v2206/particle_out
+```
 
+以下のコマンドを実行する。
+```
+./Allrun.pre # 前処理
+decomposePar # 領域分割
+```
+
+以下のコマンドでサンプルコードを実行する。
 ```
 mpirun -n 2 simpleFoam -parallel
 ```
 
-## デーモンコードの実行
-
-遠隔サーバーにてデーモンの実行手順をここでは示す。なお、ソルバーとデーモンは同時実行が想定されているので、新規タブでの作業を推奨する(モジュールロードを忘れずに)。
-
-デーモンコードのビルド作業は、ソルバービルド時に同時に行っているため省略する。実行前に環境変数として、以下の２つを設定する。
-
+### デーモンの実行
+新規タブを開き、スパコンに接続し、以下のコマンドを実行する。
 ```
-export VIS_PARAM_DIR=($install_dir_pbvr)/CS-IS-PBVR/IS_DaemonAndSampler/Example/C/gcc_mpi_omp/windAroundBuildings_v2206
-export  PARTICLE_DIR=($install_dir_pbvr)/CS-IS-PBVR/IS_DaemonAndSampler/Example/C/gcc_mpi_omp/windAroundBuildings_v2206/particle_out
+module purge; module load gnu/9.5.0 openmpi/4.1.4
+cd /Path/To/CS-IS-PBVR/Server
+export VIS_PARAM_DIR=/Path/To/CS-IS-PBVR/Server/Example/C/gcc_mpi_omp/windAroundBuildings_v2206
+export PARTICLE_DIR=/Path/To/CS-IS-PBVR/Server/Example/C/gcc_mpi_omp/windAroundBuildings_v2206/particle_out
+./pbvr_server [ポート番号] # ポート番号は任意(デフォルトは60000)
 ```
 
-Daemonディレクトリに移動し、pbvr_daemonを実行する。
-
-```
-cd ($install_dir_pbvr)/CS-IS-PBVR/IS_DaemonAndSampler/Daemon
-./pbvr_daemon
-```
 “waiting connection… ”　というログが出れば成功。接続待ち状態となっているので、停止せずにクライアント側からの接続操作に移る。
 
-遠隔サーバーへのポートフォワーディング、クライアントの実行、接続方法についてはチュートリアルを参照されたし。
+### ポートフォワーディング・クライアント実行
+遠隔サーバーへのポートフォワーディング、クライアント実行、接続方法については[チュートリアル](./Tutorial2_JP.md#ログインノード経由で対話ノードに接続する例pbs環境)を参照する。
 
 ## サンプルコードの可視化結果
 サンプルコードの可視化結果は以下の図の通りである。この時の可視化パラメータを以下に記載する。
@@ -298,7 +266,7 @@ mpirun -n N simpleFoam -parallel
 
 可視化したい計算パラメータを変更、追加したい場合はアダプターを編集する必要がある。
 
-アダプターは``($install_dir_pbvr)/CS-IS-PBVR/IS_DaemonAndSampler /Insitulib/unstruct/Filter``ディレクトリに格納されている。
+アダプターは`/Path/To/CS-IS-PBVR/Server/Insitulib/unstruct/Filter`ディレクトリに格納されている。
 
 以下の図の黒枠部分について、コピー&ペーストし、可視化対象の変数配列をInsertNextValue()に挿入すると変数が増やせる。その際、変数名が重複しないように注意。
 
