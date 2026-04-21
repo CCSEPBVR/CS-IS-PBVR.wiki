@@ -112,9 +112,9 @@ spack install pbvr %gcc@X.X.X　# コンパイラのバージョンを指定し�
 
 ### インストールオプション
 インストール時にオプションを設定することができる。すべてのオプションがデフォルトでONになっている。
-- client：クライアントをビルドする
+- client：クライアントプログラムを生成する
 - mpi：MPI並列化を有効にする
-- extended_fileformat：データ形式拡張(VTK)を有効にする
+- extended_fileformat：データ形式拡張(VTK)を有効にする, KVSMLコンバータを生成する
 
 オプションの設定方法のサンプルは以下の通り。
 ```
@@ -124,11 +124,61 @@ spack install pbvr ~client ~mpi ~extended_fileformat %gcc@X.X.X # すべて無�
 
 データ形式拡張(VTK)を有効にすると、フィルタプログラム・KVSMLコンバータを使用せずにサンプルデータを可視化することができる。大規模データを扱う場合は、フィルタプログラム・KVSMLコンバータを使用し、KVSML形式に変換して可視化することを推奨する。
 
+動作を確認したスパコンで一部使用できないオプションがある。ARMアーキテクチャの計算ノードであるOdyssey(Wisteria)と富岳(計算ノード)ではVTKとQtのインストールに非常に時間がかかり、発生するエラーを解消するためにspackの設定を変更する必要があるためインストールが現実的ではないと判断した。スパコンと利用できるオプションの対応表は以下の通り。
+
+<table>
+  <tr style="text-align: center;">
+    <th rowspan="2"></th>
+    <th rowspan="2">SGI8600</th>
+    <th colspan="2" style="text-align: center;">Wisteria</th>
+    <th colspan="2">Miyabi</th>
+    <th colspan="2" style="text-align: center;">Fugaku</th>
+  </tr>
+  <tr>
+    <th>Odyssey</th>
+    <th>Aquarius</th>
+    <th>C</th>
+    <th>G</th>
+    <th>Prepost</th>
+    <th>Calculate</th>
+  </tr>
+  <tr style="text-align: center;">
+    <td>client</td>
+    <td>○</td>
+    <td>×</td>
+    <td>○</td>
+    <td>○</td>
+    <td>○</td>
+    <td>○</td>
+    <td>×</td>
+  </tr>
+  <tr style="text-align: center;">
+    <td>mpi</td>
+    <td>○</td>
+    <td>○</td>
+    <td>○</td>
+    <td>○</td>
+    <td>○</td>
+    <td>○</td>
+    <td>○</td>
+  </tr>
+  <tr style="text-align: center;">
+    <td>extended_fileformat</td>
+    <td>○</td>
+    <td>×</td>
+    <td>○</td>
+    <td>○</td>
+    <td>○</td>
+    <td>○</td>
+    <td>×</td>
+  </tr>
+</table>
+
 ### 実行方法
 以下のコマンドで実行する。サーバ・クライアント・フィルタプログラムの使い方は[こちら](Tutorial_JP)。KVSMLコンバータの使い方は[こちら](KVSMLConverter_JP)。サンプルデータは[こちら](https://github.com/CCSEPBVR/CS-IS-PBVR/releases/tag/SampleData)。
 ```
 pbvr_server     # サーバプログラム
-pbvr_client     # クライアントプログラム
+pbvr_client     # クライアントプログラム(+client)
 pbvr_filter     # フィルタプログラム
-kvsml-converter # KVSMLコンバータ
+kvsml-converter # KVSMLコンバータ(+extended_fileformat)
 ```
