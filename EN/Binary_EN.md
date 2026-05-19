@@ -1,96 +1,147 @@
 # Binaries
-The GUI programs and server-side programs that constitute CS-IS-PBVR run on Windows, Mac, and Linux environments, and sequential as well as OpenMP-parallelized binaries are provided. In addition, highly parallelized binaries using MPI + OpenMP are available for the SGI8600 and Fugaku supercomputers.
 
-* If the message ".app is damaged and cannot be opened. You should move it to the Trash." appears on Mac
-    
-    Please execute the following commands in the root directory of the extracted folder:
-    ```
-    cd v3.X.X_Mac
-    sudo xattr -rc
-    ```
+The client-side binaries of CS-IS-PBVR run on Windows, Mac, and Linux.  
+The server-side binaries (server, filter, KVSML converter, and particle sampler) run on Windows, Mac, Linux, SGI8600 (supercomputer), Wisteria (The University of Tokyo supercomputer), Miyabi (The University of Tokyo supercomputer), and Fugaku.
 
-# CS-IS Common
+The client-side binaries are parallelized using QThread.  
+The server-side binaries are parallelized using OpenMP on Windows, Mac, and Linux, and massively parallelized using MPI + OpenMP on SGI8600, Wisteria, Miyabi, and Fugaku.
+
+The program is implemented in C++.
+
+---
+
+## Download
+
+Download from the following URL:
+```
+https://github.com/CCSEPBVR/CS-IS-PBVR/releases
+```
+
+Find the desired version from the list and download it from **Assets**.  
+**(The latest version is recommended.)**
+
+---
+
+### Asset Structure
+
+| File                          | Description              |
+|-------------------------------|--------------------------|
+| v3.x.x_Windows.zip            | For Windows              |
+| v3.x.x_Windows_OPENXR.zip     | For Windows (OpenXR)     |
+| v3.x.x_Mac.tar.gz             | For Mac                  |
+| v3.x.x_Linux.tar.gz           | For Linux                |
+| v3.x.x_SGI8600.tar.gz         | For SGI8600              |
+| v3.x.x_Wisteria_Odyssey.tar.gz  | For Odyssey (Wisteria)  |
+| v3.x.x_Wisteria_Aquarius.tar.gz | For Aquarius (Wisteria) |
+| v3.x.x_Miyabi-C.tar.gz        | For Miyabi-C             |
+| v3.x.x_Miyabi-G.tar.gz        | For Miyabi-G             |
+| v3.x.x_FugakuPrePost.tar.gz   | For Fugaku pre/post nodes |
+| v3.x.x_FugakuCalc.tar.gz      | For Fugaku compute nodes |
+
+---
+
 ## Client
-The client program load module is parallelized using QThread.  
-It can be used by copying the load module for each environment to an appropriate directory included in your PATH.  
-The load module configuration is as follows:
 
-| Platform        | Load Module Name        |
-|----------------|-------------------------|
-| Windows 64bit | pbvr_client_win         |
-| Mac 64bit     | pbvr_client_mac         |
-| Linux 64bit   | pbvr_client_linux       |
+The client can be used by copying the load module for each environment into a directory included in the PATH.
+
+The structure of the load modules is as follows:
+
+| Platform       | Directory / Module Name                     |
+|---------------|---------------------------------------------|
+| Windows 64bit | v3.x.x_Windows_DESKTOP\pbvr_client          |
+| Mac 64bit     | v3.x.x_Mac/pbvr_client                      |
+| Linux 64bit   | v3.x.x_Linux/pbvr_client.app/AppRun         |
+
+---
+
+### Notes for Running the Client on Mac
+
+If the message  
+`"The app is damaged and cannot be opened. You should move it to the Trash."`  
+appears, run the following command in the extracted directory:
+```
+cd v3.x.x_Mac
+sudo xattr -rc
+```
+
+
+If it still cannot be opened, run:
+```
+cd v3.x.x_Mac
+open pbvr_client.app
+./pbvr_client.app/Contents/MacOS/pbvr_client
+```
+
+---
 
 ## Server
-The server program is implemented in C++ and is available in a sequential version, an OpenMP version for thread-level parallelization, and an MPI + OpenMP version for massively parallel processing.  
-It can be used by copying the load module for each environment to an appropriate directory included in your PATH.  
-The load module configuration is as follows:
 
-| Platform       | Parallelization | Load Module Name              |
-|---------------|----------------|-------------------------------|
-| Windows 64bit | Sequential     | pbvr_server_win               |
-|               | OpenMP         | pbvr_server_omp_win           |
-| Mac 64bit     | Sequential     | pbvr_server_mac               |
-|               | OpenMP         | pbvr_server_mac_omp           |
-| Linux 64bit   | Sequential     | pbvr_server_linux             |
-|               | OpenMP         | pbvr_server_linux_omp         |
-| SGI8600※1     | MPI+OpenMP     | pbvr_server_s86_mpi_omp       |
-| Fugaku        | MPI+OpenMP     | pbvr_server_fugaku_mpi_omp    |
+The server can be used by copying the load module for each environment into a directory included in the PATH.  
+(**Note: Since v3.6.0, the daemon has been integrated into the server.**)
 
-※1. Load modules for supercomputers are intended for compute nodes only.  
-For login nodes or post-processing nodes consisting of Linux servers, use the Linux load module.
+| Platform               | Parallelization | Directory / Module Name                |
+|------------------------|----------------|----------------------------------------|
+| Windows 64bit          | OpenMP         | v3.x.x_Windows_DESKTOP\pbvr_server    |
+| Mac 64bit              | OpenMP         | v3.x.x_Mac/pbvr_server                |
+| Linux 64bit            | OpenMP         | v3.x.x_Linux/pbvr_server              |
+| SGI8600                | MPI+OpenMP     | v3.x.x_SGI8600/pbvr_server            |
+| Wisteria (Odyssey)     | MPI+OpenMP     | v3.x.x_Wisteria_Odyssey/pbvr_server   |
+| Wisteria (Aquarius)    | MPI+OpenMP     | v3.x.x_Wisteria_Aquarius/pbvr_server  |
+| Miyabi-C               | MPI+OpenMP     | v3.x.x_Miyabi-C/pbvr_server           |
+| Miyabi-G               | MPI+OpenMP     | v3.x.x_Miyabi-G/pbvr_server           |
+| Fugaku pre/post nodes  | MPI+OpenMP     | v3.x.x_FugakuPrePost/pbvr_server      |
+| Fugaku compute nodes   | MPI+OpenMP     | v3.x.x_FugakuPrePost/pbvr_server      |
 
-# CS
+---
+
 ## KVSML Converter
-A sequential version of the KVSML converter load module is provided.  
-It can be used by copying the load module for each environment to an appropriate directory included in your PATH.  
-On the SGI8600 login node, the Linux load module can be used.  
-The load module configuration is as follows (v.X.X.X indicates the version):
 
-| Platform        | Parallelization | Directory Name / Load Module Name           |
-|----------------|----------------|---------------------------------------------|
-| Windows 64bit | Sequential     | v.x.x.x_Windows_DESKTOP/kvsml-converter     |
-| Mac 64bit     | Sequential     | v.x.x.x_Mac/kvsml-converter                 |
-| Linux 64bit   | Sequential     | v.x.x.x_Linux/kvsml-converter               |
+The converter can be used by copying the load module for each environment into a directory included in the PATH.
+
+| Platform               | Parallelization | Directory / Module Name                |
+|------------------------|----------------|----------------------------------------|
+| Windows 64bit          | Serial         | v3.x.x_Windows_DESKTOP\kvsml-converter |
+| Mac 64bit              | Serial         | v3.x.x_Mac/kvsml-converter             |
+| Linux 64bit            | Serial         | v3.x.x_Linux/kvsml-converter           |
+| SGI8600                | Serial         | v3.x.x_SGI8600/kvsml-converter         |
+| Wisteria (Odyssey)     | Serial         | v3.x.x_Wisteria_Odyssey/kvsml-converter|
+| Wisteria (Aquarius)    | Serial         | v3.x.x_Wisteria_Aquarius/kvsml-converter|
+| Miyabi-C               | Serial         | v3.x.x_Miyabi-C/kvsml-converter        |
+| Miyabi-G               | Serial         | v3.x.x_Miyabi-G/kvsml-converter        |
+| Fugaku pre/post nodes  | Serial         | v3.x.x_FugakuPrePost/kvsml-converter   |
+| Fugaku compute nodes   | Serial         | v3.x.x_FugakuPrePost/kvsml-converter   |
+
+---
 
 ## Filter
-The filter program load modules are available in a sequential version, an OpenMP version for thread-level parallelization, and an MPI + OpenMP version for massively parallel processing.  
-It can be used by copying the load module for each environment to an appropriate directory included in your PATH.  
-The load module configuration is as follows:
 
-| Platform        | Parallelization | Load Module Name            |
-|----------------|----------------|-----------------------------|
-| Windows 64bit | Sequential     | pbvr_filter_win             |
-|               | OpenMP         | pbvr_filter_omp_win         |
-| Mac 64bit     | Sequential     | pbvr_filter_mac             |
-|               | OpenMP         | pbvr_filter_mac_omp         |
-| Linux 64bit   | Sequential     | pbvr_filter_linux           |
-|               | OpenMP         | pbvr_filter_linux_omp       |
-| SGI8600 ※1    | MPI+OpenMP     | pbvr_filter_s86_mpi_omp     |
-| Fugaku        | MPI+OpenMP     | pbvr_filter_fugaku_mpi_omp  |
+The filter can be used by copying the load module for each environment into a directory included in the PATH.
 
-※1. Load modules for supercomputers are intended for compute nodes only.  
-For login nodes or post-processing nodes consisting of Linux servers, use the Linux load module.
+| Platform               | Parallelization | Directory / Module Name                |
+|------------------------|----------------|----------------------------------------|
+| Windows 64bit          | OpenMP         | v3.x.x_Windows_DESKTOP\pbvr_filter    |
+| Mac 64bit              | OpenMP         | v3.x.x_Mac/pbvr_filter                |
+| Linux 64bit            | OpenMP         | v3.x.x_Linux/pbvr_filter              |
+| SGI8600                | MPI+OpenMP     | v3.x.x_SGI8600/pbvr_filter            |
+| Wisteria (Odyssey)     | MPI+OpenMP     | v3.x.x_Wisteria_Odyssey/pbvr_filter   |
+| Wisteria (Aquarius)    | MPI+OpenMP     | v3.x.x_Wisteria_Aquarius/pbvr_filter  |
+| Miyabi-C               | MPI+OpenMP     | v3.x.x_Miyabi-C/pbvr_filter           |
+| Miyabi-G               | MPI+OpenMP     | v3.x.x_Miyabi-G/pbvr_filter           |
+| Fugaku pre/post nodes  | MPI+OpenMP     | v3.x.x_FugakuPrePost/pbvr_filter      |
+| Fugaku compute nodes   | MPI+OpenMP     | v3.x.x_FugakuPrePost/pbvr_filter      |
 
-# IS
-<!-- FIXME: Is an explanation of the daemon necessary? Original text -->
-<!-- 
-## Daemon
-The daemon program is implemented in C++ and an OpenMP version for parallel processing is provided.  
-It can be used by copying the load module for each environment to an appropriate directory included in your PATH.  
-The load module configuration is as follows:
-
-| Platform | Parallelization | Load Module Name       |
-|----------|----------------|------------------------|
-| SGI8600  | OpenMP        | pbvr_daemon_s86        |
-| Fugaku   | OpenMP        | pbvr_daemon_fugaku     |
--->
+---
 
 ## Particle Sampler
-The particle sampler is implemented in C++ and an MPI + OpenMP version for massively parallel processing is provided.  
-It can be used by copying the load module for each environment to an appropriate directory included in your PATH.
 
-| Platform | Parallelization | Load Module Name        |
-|----------|----------------|--------------------------|
-| SGI8600  | MPI+OpenMP     | pbvr_sampler_s86         |
-| Fugaku   | MPI+OpenMP     | pbvr_sampler_fugaku      |
+The particle sampler can be used by copying the load module for each environment into a directory included in the PATH.
+
+| Platform               | Parallelization | Directory / Module Name                                                        |
+|------------------------|----------------|---------------------------------------------------------------------------------|
+| SGI8600                | MPI+OpenMP     | v3.x.x_SGI8600/InSituLib/[struct or unstruct]/libInSituPBVR.a                  |
+| Wisteria (Odyssey)     | MPI+OpenMP     | v3.x.x_Wisteria_Odyssey/InSituLib/[struct or unstruct]/libInSituPBVR.a         |
+| Wisteria (Aquarius)    | MPI+OpenMP     | v3.x.x_Wisteria_Aquarius/InSituLib/[struct or unstruct]/libInSituPBVR.a        |
+| Miyabi-C               | MPI+OpenMP     | v3.x.x_Miyabi-C/InSituLib/[struct or unstruct]/libInSituPBVR.a                 |
+| Miyabi-G               | MPI+OpenMP     | v3.x.x_Miyabi-G/InSituLib/[struct or unstruct]/libInSituPBVR.a                 |
+| Fugaku pre/post nodes  | MPI+OpenMP     | v3.x.x_FugakuPrePost/InSituLib/[struct or unstruct]/libInSituPBVR.a            |
+| Fugaku compute nodes   | MPI+OpenMP     | v3.x.x_FugakuPrePost/InSituLib/[struct or unstruct]/libInSituPBVR.a            |
