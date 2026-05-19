@@ -148,6 +148,33 @@ git clone git@github.com:CCSEPBVR/CS-IS-PBVR.git
     source ~/.bashrc
     ```
 
+## VTK (Optional)
+1. Download and extract the VTK source code  
+   [Download link (version 9.3.1)](https://gitlab.kitware.com/vtk/vtk/-/archive/v9.3.1/vtk-v9.3.1.zip?ref_type=tags)
+
+2. Build
+    ```
+    cd /Path/To/VTK-9.3.1
+    mkdir build
+    cd build
+    cmake .. -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=../install
+    make -j$(nproc)
+    make install
+    ```
+
+3. Add the following to ~/.bashrc
+    ```
+    export VTK_VERSION=9.3
+    export VTK_LIB_PATH=/Path/To/VTK-9.3.1/install/lib
+    export VTK_INCLUDE_PATH=/Path/To/VTK-9.3.1/install/include/vtk-9.3
+    export LD_LIBRARY_PATH=/Path/To/VTK-9.3.1/install/lib:$LD_LIBRARY_PATH
+    ```
+
+4. Apply the environment variables
+    ```
+    source ~/.bashrc
+    ```
+
 # Build Client
 - Build with Qt Creator
     1. Open CS-IS-PBVR/Client/pbvr_client.pro in Qt Creator
@@ -212,8 +239,8 @@ Select the appropriate file depending on the compiler (gcc / Intel, etc.) and pa
     | Makefile_machine_intel_omp | OpenMP build settings using Intel compiler |
     | Makefile_machine_mac_gcc | Sequential build settings using gcc on macOS |
     | Makefile_machine_mac_gcc_omp | OpenMP build settings using gcc on macOS |
-    | Makefile_machine_miyabi_c_mpi_omp | MPI+OpenMP build settings on Miyabi (C compiler) |
-    | Makefile_machine_miyabi_g_mpi_omp | MPI+OpenMP build settings on Miyabi (GNU compiler) |
+    | Makefile_machine_miyabi_c_mpi_omp | MPI+OpenMP build settings on Miyabi-C |
+    | Makefile_machine_miyabi_g_mpi_omp | MPI+OpenMP build settings on Miyabi-G |
     | Makefile_machine_s86 | Sequential build settings on s86 environment |
     | Makefile_machine_s86_mpi_omp | MPI+OpenMP build settings on s86 environment |
     | Makefile_machine_s86_omp | OpenMP build settings on s86 environment |
@@ -227,7 +254,7 @@ Select the appropriate file depending on the compiler (gcc / Intel, etc.) and pa
     PBVR_SUPPORT_VTK=0
     ```
 
-1. Build VizModule and FunctionParser
+2. Build VizModule and FunctionParser
     ```
     cd CS-IS-PBVR/Server/VizModule
     make clean && make -j$(nproc)
@@ -235,12 +262,36 @@ Select the appropriate file depending on the compiler (gcc / Intel, etc.) and pa
     make clean && make -j$(nproc)
     ```
 
-1. Build Server Program
+3. Build Server Program
     ```
     cd CS-IS-PBVR/Server
     make clean && make -j$(nproc)
     ```
 
+    To build a server with extended data format support, the following two steps must be completed **before building the server program**:
+
+    1. Install VTK (see details [here](#vtk-optional))  
+    2. Set `KVS_SUPPORT_EXTENDED_FILE_FORMAT` to `1` in `CS-IS-PBVR/KVS/kvs.conf`, then build and install KVS  
+
+4. Build the KVSML Converter (※ VTK is required)
+    ```
+    cd CS-IS-PBVR/Server/KVSMLConverter
+    make clean && make -j$(nproc)
+    ```
+
+5. Build the filter program
+    ```
+    cd CS-IS-PBVR/Server/Filter
+    make clean && make -j$(nproc)
+    ```
+
+6. Output locations of executables
+    The executables are generated at the following locations:
+    ```
+    CS-IS-PBVR/Server/pbvr_server # Server program
+    CS-IS-PBVR/Server/Filter/pbvr_filter # Filter program
+    CS-IS-PBVR/Server/KVSMLConverter/Example/Release/kvsml-converter # KVSML Converter
+    ```
 # Build InSituLib (Required when building CS-IS-PBVR/Server/Example)
 ```
 cd CS-IS-PBVR/Server/InSituLib
