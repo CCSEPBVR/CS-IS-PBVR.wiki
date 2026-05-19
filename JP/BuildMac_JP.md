@@ -174,7 +174,7 @@ brew install libomp
     export VTK_VERSION=9.3 
     export VTK_LIB_PATH=/Path/To/VTK-9.3.1/install/lib 
     export VTK_INCLUDE_PATH=/Path/To/VTK-9.3.1/install/include/vtk-9.3
-    export DYLD_LIBRARY_PATH=/Path/To/VTK-9.3.1/install/lib:$LD_LIBRARY_PATH
+    export DYLD_LIBRARY_PATH=/Path/To/VTK-9.3.1/install/lib:$DYLD_LIBRARY_PATH
     ```
 4. 環境変数の適応
     ```
