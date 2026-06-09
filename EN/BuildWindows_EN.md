@@ -71,8 +71,6 @@
 git clone git@github.com:CCSEPBVR/CS-IS-PBVR.git
 ```
 
-
-
 # Install PBVR Dependencies
 ## ASSIMP (Optional)
 1. [Download](https://github.com/assimp/assimp/releases/tag/v5.0.0)

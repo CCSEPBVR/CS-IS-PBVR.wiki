@@ -1,182 +1,213 @@
-# Package Manager
-## Introduction
-CS-PBVR supports the package managers apt, yum, Homebrew and Spack.<br>
-This section explains how to install CS-PBVR using apt, yum, Homebrew and Spack.
+# Package Managers
 
-## Installing with apt/yum(CS-PBVR)
-CS-PBVR can be installed using the apt/yum package management systems available on Linux.<br>
-apt is available on Debian, Ubuntu, and similar distributions.<br>
-yum (dnf) is available on Red Hat Enterprise Linux, CentOS, and similar distributions.<br>
-The packages were built with glibc 2.28. They cannot run on versions older than glibc 2.28.<br>
-You can check your glibc version with the following command:
-```
+## Introduction
+CS-PBVR supports the package managers apt/dnf(yum), Homebrew, and Spack. This document explains how to install CS-PBVR using apt/dnf(yum), Homebrew, and Spack. **Since yum was replaced by dnf starting from RHEL (Red Hat Enterprise Linux) 8, the following explanations use the notation dnf(yum) as simply dnf.**
+
+## Installation Using apt/dnf (CS-PBVR)
+CS-PBVR can be installed using the Linux package management systems apt/dnf. apt can be used on Debian-based distributions (Ubuntu, Kubuntu, Debian, etc.). dnf can be used on RHEL-based distributions (AlmaLinux, CentOS, Rocky Linux, etc.). The packages are built with glibc 2.28. They cannot run on versions older than glibc 2.28. You can check the glibc version with the following command:
+
+```bash
 ldd --version
 ```
-The apt package was built on Ubuntu 18.10.<br>
-The yum package was built on CentOS 8.5.<br>
-Both packages were built for the x86_64 (amd64) architecture.
 
-### Install and Uninstall with apt
-Create a new file at `/etc/apt/sources.list.d/pbvr.list`, paste the following content into it, and save it:
-```
+The OS used to build the apt package is Ubuntu 20.04. The OS used to build the dnf package is AlmaLinux 8. The architecture used to build both packages is x86_64 (amd64).
+
+### Installation / Uninstallation with apt
+Create a new file `/etc/apt/sources.list.d/pbvr.list`, paste the following text into it, and save it to add the repository.
+
+```bash
 deb [arch=amd64 trusted=yes] https://ccsepbvr.github.io/apt-yum-pbvr/apt stable main
 ```
-Update the package list with the following command:
+
+Update the package list with the following command.
+
+```bash
+sudo apt update # Update package list
 ```
-sudo apt update
-```
-Then install the package with:
-```
+
+Install with the following command.
+
+```bash
 sudo apt install -y pbvr
 ```
-Uninstall the package using:
-```
+
+Uninstall with the following commands.
+
+```bash
 sudo apt purge pbvr
-sudo apt autoremove  # Includes dependent packages
+sudo apt autoremove # Remove dependent packages as well
 ```
-Remove the added repository with:
-```
+
+Remove the added repository with the following commands.
+
+```bash
 sudo rm /etc/apt/sources.list.d/pbvr.list
 sudo apt update
 ```
 
-### Install and Uninstall with yum (dnf)
-Create a new file at `/etc/yum.repos.d/pbvr.repo`, paste the following content into it, and save it:
-```
+### Installation / Uninstallation with dnf
+Create a new file `/etc/yum.repos.d/pbvr.repo`, paste the following text into it, and save it.
+
+```bash
 [pbvr-repo]
 name=pbvr
 baseurl=https://ccsepbvr.github.io/apt-yum-pbvr/yum
 enabled=1
 gpgcheck=0
 ```
-Update the package cache with:
-```
+
+Update the package list with the following command.
+
+```bash
 sudo dnf makecache
 ```
-Then install the package using either of the following commands:
-```
+
+Install with either of the following commands.
+
+```bash
 sudo yum install -y pbvr
 sudo dnf install -y pbvr
 ```
-Uninstall the package using:
-```
+
+Uninstall with the following commands.
+
+```bash
 sudo dnf remove pbvr
-sudo dnf autoremove  # Includes dependent packages
+sudo dnf autoremove # Remove dependent packages as well
 ```
-Remove the added repository with:
-```
+
+Remove the added repository with the following commands.
+
+```bash
 sudo rm /etc/yum.repos.d/pbvr.repo
 sudo dnf clean all
 sudo dnf makecache
 ```
 
+### How to Run
+The following commands become available. For how to use the server, client, and filter programs, see [here](Tutorial_JP). For how to use the KVSML converter, see [here](KVSMLConverter_JP). Sample data is available [here](https://github.com/CCSEPBVR/CS-IS-PBVR/releases/tag/SampleData).
 
-### Execution
-The following commands become available.<br>
-Usage of the server, client, and filter program is described [here](https://github.com/CCSEPBVR/CS-IS-PBVR/wiki/Tutorial_EN).<br>
-Usage of the KVSML converter is described [here](https://github.com/CCSEPBVR/CS-IS-PBVR/wiki/KVSMLConverter_EN).<br>
-Sample data is available [here](https://github.com/CCSEPBVR/CS-IS-PBVR/releases/tag/SampleData).
-```
-pbvr_server # Server program
-pbvr_client # Client program
-pbvr_filter # Filter program
+```bash
+pbvr_server     # Server program
+pbvr_client     # Client program
+pbvr_filter     # Filter program
 kvsml-converter # KVSML converter
 ```
 
-## Installing with Homebrew (CS-PBVR)
-You can install CS-PBVR using Homebrew, a package management tool available on macOS and Linux.<br>
-The package is created using Homebrew’s Tap feature and is not an official package.<br>
-Homebrew has its own [requirements](https://docs.brew.sh/Installation).<br>
-It also defines [Support Tiers](https://docs.brew.sh/Support-Tiers), and Tier 1 is supported.<br>
+## Installation Using Homebrew (CS-PBVR)
+CS-PBVR can be installed using Homebrew, a package management tool available on macOS and Linux. The package is provided using Homebrew’s Tap feature and is not an official package. Homebrew has its own [requirements](https://docs.brew.sh/Installation). It also defines [Support Tiers](https://docs.brew.sh/Support-Tiers), and Tier 1 is supported.
 
 ### Installation
-Run the following commands to install. You can choose either the standard version or the extended file format version.<br>
-The extended file format version allows you to visualize sample data without using the filter program or KVSML converter.<br>
-For large-scale data, it is recommended to use the filter program and KVSML converter to convert the data into KVSML format for visualization.
-```
+Run the following commands to install. Choose either the standard version or the extended file format version. The extended file format version allows visualization of sample data without using the filter program or KVSML converter. For handling large-scale data, it is recommended to use the filter program and KVSML converter to convert the data into KVSML format before visualization.
+
+```bash
 brew tap ccsepbvr/pbvr
-brew install pbvr # Normal version
+brew install pbvr # Standard version
 brew install pbvr-extended-fileformat # Extended file format version
 ```
 
-### Execution
-The following commands become available.<br>
-Usage of the server, client, and filter program is described [here](https://github.com/CCSEPBVR/CS-IS-PBVR/wiki/Tutorial_EN).<br>
-Usage of the KVSML converter is described [here](https://github.com/CCSEPBVR/CS-IS-PBVR/wiki/KVSMLConverter_EN).<br>
-Sample data is available [here](https://github.com/CCSEPBVR/CS-IS-PBVR/releases/tag/SampleData).
-```
-pbvr_server # Server program
-pbvr_client # Client program
-pbvr_filter # Filter program
+### How to Run
+The following commands become available. For how to use the server, client, and filter programs, see [here](Tutorial_JP). For how to use the KVSML converter, see [here](KVSMLConverter_JP). Sample data is available [here](https://github.com/CCSEPBVR/CS-IS-PBVR/releases/tag/SampleData).
+
+```bash
+pbvr_server     # Server program
+pbvr_client     # Client program
+pbvr_filter     # Filter program
 kvsml-converter # KVSML converter
 ```
 
-## Installing with Spack (CS-PBVR)
-You can install CS-PBVR using Spack, a package management tool for HPC environments.<br>
-Spack allows adding repositories, and by adding an original repository, CS-PBVR can be installed.
-
-### Official Spack and Fujitsu Compiler-Compatible Spack
-There are two versions of Spack: the official one, and one adapted for the Fujitsu compiler (used on systems such as Fugaku).<br>
-The Fujitsu compiler-compatible version of Spack is developed by [RIKEN](https://github.com/RIKEN-RCCS), forked from the official Spack.<br>
-The official Spack repository on GitHub is [here](https://github.com/spack/spack).<br>
-The Fujitsu compiler-compatible Spack repository is [here](https://github.com/RIKEN-RCCS/spack).<br>
-The original repository to be added differs between the official Spack and the Fujitsu compiler-compatible Spack.<br>
-Original repository for official Spack is [here](https://github.com/CCSEPBVR/spack-pbvr-fujitsu).<br>
-Original repository for Fujitsu compiler-compatible Spack is [here](https://github.com/CCSEPBVR/spack-pbvr-fujitsu).
-
-### Verified Compilers
-Installation has been confirmed with the following compilers:
-- gcc@8.5.0 (official Spack, Fujitsu compiler-compatible Spack)
-- fj@4.12.0 (Fujitsu compiler-compatible Spack)
+## Installation Using Spack (CS-PBVR)
+CS-PBVR can be installed using Spack, a package management tool for HPC environments. Spack supports adding external repositories, and by adding a custom repository, CS-PBVR can be installed.
 
 ### Verified Supercomputers
-Installation has been confirmed on the following supercomputers:
-- SGI8600 (JAEA, official Spack)
-- Wisteria (University of Tokyo, Fujitsu compiler-compatible Spack)
-- Miyabi (University of Tokyo, official Spack)
-- Fugaku (RIKEN, Fujitsu compiler-compatible Spack)
+Installation has been confirmed on the following supercomputers.
+
+- SGI8600 (JAEA)
+- Wisteria (University of Tokyo)
+- Miyabi (University of Tokyo)
+- Fugaku (RIKEN)
 
 ### Installation
-To install using official Spack
-```
+The installation procedure using the official Spack is as follows.
+
+```bash
 git clone https://github.com/CCSEPBVR/spack-pbvr.git # Clone repository
 spack repo add /path/to/spack-pbvr/repos/spack_repo/pbvr # Add repository to Spack
-spack install pbvr %gcc@8.5.0 # Install with gcc@8.5.0 compiler
-```
-To install using Fujitsu compiler-compatible Spack
-```
-git clone https://github.com/CCSEPBVR/spack-pbvr-fujitsu.git # Clone repository
-spack repo add /path/to/spack-pbvr-fujitsu/repos/spack_repo/pbvr_fujitsu # Add repository to Spack
-spack install pbvr %gcc@8.5.0 # Install with gcc@8.5.0 compiler
-spack install pbvr %fj@4.12.0 # Install with fj@4.12.0 compiler
+spack install pbvr %gcc@X.X.X # Install with specified compiler version
 ```
 
 ### Installation Options
-Options can be set during installation.<br>
-All options are enabled by default.<br>
-The Fujitsu compiler (fj@4.12.0) currently does not support `client` and `extended_fileformat`.
-- client: Build the client
+Options can be configured during installation. All options are enabled by default.
+
+- client: Build the client program
 - mpi: Enable MPI parallelization
-- extended_fileformat: Enable extended file formats (VTK)
+- extended_fileformat: Enable extended file format support (VTK) and build the KVSML converter
 
-Example of setting options:
+Examples of option settings are shown below.
+
+```bash
+spack install pbvr +client +mpi +extended_fileformat %gcc@X.X.X # Enable all (default)
+spack install pbvr ~client ~mpi ~extended_fileformat %gcc@X.X.X # Disable all
 ```
-spack install pbvr +client +mpi +extended_fileformat %gcc@8.5.0 # Enable all (default)
-spack install pbvr ~client ~mpi ~extended_fileformat %gcc@8.5.0 # Disable all
-```
 
-When the extended file format (VTK) is enabled, sample data can be visualized without using the filter program or KVSML converter.<br>
-For large-scale data, it is recommended to use the filter program and KVSML converter to convert the data into KVSML format for visualization.
+When extended file format support (VTK) is enabled, sample data can be visualized without using the filter program or KVSML converter. For handling large-scale data, it is recommended to use the filter program and KVSML converter to convert the data into KVSML format before visualization.
 
-### Execution
-The following commands become available.<br>
-Usage of the server, client, and filter program is described [here](https://github.com/CCSEPBVR/CS-IS-PBVR/wiki/Tutorial_JP).<br>
-Usage of the KVSML converter is described [here](https://github.com/CCSEPBVR/CS-IS-PBVR/wiki/KVSMLConverter_JP).<br>
-Sample data is available [here](https://github.com/CCSEPBVR/CS-IS-PBVR/releases/tag/SampleData).
+Some options are not available on certain verified supercomputers. On Odyssey (Wisteria) and Fugaku compute nodes, which use ARM architecture, installing VTK and Qt takes a very long time and requires changes to the Spack configuration to resolve installation errors. Therefore, installation was judged to be impractical. The correspondence between supercomputers and available options is shown below.
 
-```
-pbvr_server # Server program
-pbvr_client # Client program
-pbvr_filter # Filter program
-kvsml-converter # KVSML converter
+<table>
+  <tr style="text-align: center;">
+    <th rowspan="2"></th>
+    <th rowspan="2">SGI8600</th>
+    <th colspan="2" style="text-align: center;">Wisteria</th>
+    <th colspan="2">Miyabi</th>
+    <th colspan="2" style="text-align: center;">Fugaku</th>
+  </tr>
+  <tr>
+    <th>Odyssey</th>
+    <th>Aquarius</th>
+    <th>C</th>
+    <th>G</th>
+    <th>Prepost</th>
+    <th>Compute</th>
+  </tr>
+  <tr style="text-align: center;">
+    <td>client</td>
+    <td>○</td>
+    <td>×</td>
+    <td>○</td>
+    <td>○</td>
+    <td>○</td>
+    <td>○</td>
+    <td>×</td>
+  </tr>
+  <tr style="text-align: center;">
+    <td>mpi</td>
+    <td>○</td>
+    <td>○</td>
+    <td>○</td>
+    <td>○</td>
+    <td>○</td>
+    <td>○</td>
+    <td>○</td>
+  </tr>
+  <tr style="text-align: center;">
+    <td>extended_fileformat</td>
+    <td>○</td>
+    <td>×</td>
+    <td>○</td>
+    <td>○</td>
+    <td>○</td>
+    <td>○</td>
+    <td>×</td>
+  </tr>
+</table>
+
+### How to Run
+Run with the following commands. For how to use the server, client, and filter programs, see [here](Tutorial_JP). For how to use the KVSML converter, see [here](KVSMLConverter_JP). Sample data is available [here](https://github.com/CCSEPBVR/CS-IS-PBVR/releases/tag/SampleData).
+
+```bash
+pbvr_server     # Server program
+pbvr_client     # Client program (+client)
+pbvr_filter     # Filter program
+kvsml-converter # KVSML converter (+extended_fileformat)
 ```
