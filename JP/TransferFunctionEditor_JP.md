@@ -16,24 +16,24 @@
 - **Importボタン**:作成した伝達関数ファイルを読み込む
 - **Applyボタン**:作成した伝達関数ファイルを適用する
 
-#### Color Functionカテゴリ
+## Color Functionカテゴリ
 - **Synthesizer**:色関数C1~C[N]による合成式を指定する※1
 - **Function**:編集する色関数C1~C[N]を選択する
 - **...ボタン**:Color Function Editorを表示して選択中の色関数C1~C[N]の引数となる合成変量を作成する
 
-#### Color Mapカテゴリ
+## Color Mapカテゴリ
 - **C[N] Min:Max**: 合成変量に対して、色関数を割り当てる最小最大値を指定する
 - **C[N] Server side Range Min:Max**: 合成変量の最小最大値を表示する
 - **同期ボタン**:有効時、強制的にC[N]Server side Range Min:Maxの値が採用される。
 - **Edit Color Map**:選択中の色関数に対するカラーマップを作成するためのColor Map Editorを開く
 - **ヒストグラム**:C[N]Min:Maxで指定した最小最大値の範囲のヒストグラムが表示される
 
-#### Opacity Functionカテゴリ
+## Opacity Functionカテゴリ
 - **Synthesizer**:不透明度関数O1~O[N]による合成式を指定する※1
 - **Function**:編集する不透明度関数O1~O[N]を選択する
 - **...ボタン**:Opacity Function Editorを表示して選択中の不透明度関数O1~O[N]の引数となる合成変量を作成する
 
-#### Opacity Mapカテゴリ
+## Opacity Mapカテゴリ
 - **O[N] Min:Max**: 合成変量に対して、不透明度関数を割り当てる最小最大値を指定する
 - **O[N] Server side Range Min:Max**: 合成変量の最小最大値を表示する
 - **同期ボタン**:有効時、強制的にO[N]Server side Range Min:Maxの値が採用される。
@@ -45,7 +45,7 @@
 
 ※1:[N]はNumber of Transfer Functionsで指定した伝達関数の制限数の値である。
 
-### Color Function Editor
+## Color Function Editor
 Color Function Editorではユーザが指定した代数式を使用して物理量を合成できる。
 合成した物理量は色関数C1~C[N]の引数となる。
 代数式で使用できる変量の名称は以下に示される。
@@ -62,7 +62,7 @@ Color Function Editorではユーザが指定した代数式を使用して物�
 - **Cancel**:設定を反映せず本パネルを閉じる
 - **OK**:設定を反映して本パネルを閉じる
 
-### Opacity Function Editor
+## Opacity Function Editor
 Opacity Function Editorではユーザが指定した代数式を使用して物理量を合成できる。
 合成した物理量は色関数O1~O[N]の引数となる。
 代数式で使用できる変量の名称は以下に示される。
@@ -79,14 +79,14 @@ Opacity Function Editorではユーザが指定した代数式を使用して物
 - **Cancel**:設定を反映せず本パネルを閉じる
 - **OK**:設定を反映して本パネルを閉じる
 
-### Color Map Editor
-#### Presets
+## Color Map Editor
+### Presets
 PresetsではC1~C[N]に対応するカラーマップをあらかじめ用意されているカラーマップから選択できる
 <p align="center">
 <img src="img/TransferFunctionEditor/TransferFunctionEditor_4.svg" alt="workload" width=70%>
 </p>
 
-#### Freeform Curve
+### Freeform Curve
 Freeform CurveではC1~C[N]に対応するカラーマップをマウスによる自由曲線入力で作成できる。
 <p align="center">
 <img src="img/TransferFunctionEditor/TransferFunctionEditor_5.svg" alt="workload" width=70%>
@@ -97,7 +97,7 @@ Freeform CurveではC1~C[N]に対応するカラーマップをマウスによ�
 - **Undoボタン**:マウスの操作を一つ取り消す
 - **Redoボタン**:取り消したマウス操作を再実行する
 
-#### Expression
+### Expression
 ExpressionではC1~C[N]に対応するカラーマップを数式記述で作成できる
 <p align="center">
 <img src="img/TransferFunctionEditor/TransferFunctionEditor_6.svg" alt="workload" width=70%>
@@ -109,7 +109,7 @@ ExpressionではC1~C[N]に対応するカラーマップを数式記述で作成
 
 色関数の変数はxであり色関数の定義域は0から1の範囲である。
 
-#### Control Points
+### Control Points
 Control PointsではC1~C[N]に対応するカラーマップバーを制御点指定で作成できる
 <p align="center">
 <img src="img/TransferFunctionEditor/TransferFunctionEditor_7.svg" alt="workload" width=70%>
@@ -123,26 +123,26 @@ Control PointsではC1~C[N]に対応するカラーマップバーを制御点�
 
 各制御点は区分線形関数で補間される、また定義域は0から1の範囲である。
 
-### Opacity Map Editor
-#### Freeform Curve
+## Opacity Map Editor
+### Freeform Curve
 Freeform CurveタブではO1~O[N]に対応するオパシティマップをマウスによる自由曲線入力で作成できる。
 <p align="center">
 <img src="img/TransferFunctionEditor/TransferFunctionEditor_8.svg" alt="workload" width=70%>
 </p>
 
-#### Expression
+### Expression
 ExpressionではO1~O[N]に対応するオパシティマップを数式記述で作成できる
 <p align="center">
 <img src="img/TransferFunctionEditor/TransferFunctionEditor_9.svg" alt="workload" width=70%>
 </p>
 
-#### Control Points
+### Control Points
 Control PointsではO1~O[N]に対応するオパシティマップバーを制御点指定で作成できる
 <p align="center">
 <img src="img/TransferFunctionEditor/TransferFunctionEditor_10.svg" alt="workload" width=70%>
 </p>
 
-### 関数エディタ
+## 関数エディタ
 伝達関数エディタにおける伝達関数合成、変量合成、カラーマップ曲線、不透明度曲線の入力に使用される関数エディタで使用できる組み込み関数は以下の通り。
 
 |演算|書式|

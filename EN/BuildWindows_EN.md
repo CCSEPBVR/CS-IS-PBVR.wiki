@@ -261,6 +261,34 @@ git clone git@github.com:CCSEPBVR/CS-IS-PBVR.git
     |--------|-----|
     | VCPKG_ROOT | \Path\To\vcpkg |
 
+## VTK (Optional)
+This section describes the procedure for installing VTK Version 9.3.1 by configuring it with CMake-gui and building it with Visual Studio.
+1. Set `Where is the source code` to `/Path/To/VTK-9.3.1`
+2. Set `Where to the build the binaries` to `/Path/To/VTK-9.3.1/build`
+3. Set the following items
+   - BUILD_SHARED_LIBS: ON
+   - CMAKE_BUILD_TYPE: Release
+   - CMAKE_INSTALL_PREFIX: /Path/To/VTK-9.3.1/install
+4. Press the "Configure" button
+5. Press the "Generate" button
+6. Press the "Open Project" button to open Visual Studio
+7. Right-click the `ALL_BUILD` project and select `Build` to start the build
+8. Right-click the `INSTALL` project and select `Build` to start installation
+9. Add environment variables
+   | Variable Name     | Value                                      |
+   |-------------------|--------------------------------------------|
+   | VTK_VERSION       | 9.3                                        |
+   | VTK_LIB_PATH      | /Path/To/VTK-9.3.1/install/lib             |
+   | VTK_INCLUDE_PATH  | /Path/To/VTK-9.3.1/install/include/vtk-9.3 |
+   | PATH              | /Path/To/VTK-9.3.1/install/bin             |
+
+If the build fails, comment out or delete lines 130 to 132 of `vtkSMPToolslmpl.txx` under `Header Files` in the `CommonCore` project.
+```
+130: //--------------------------------------------------------------------------------
+131: template <>
+132: bool vtkSMPToolsImpl<BackendType::STDThread>::IsParallelScope();
+```
+
 # Build Client
 - Build with Qt Creator
     1. Open CS-IS-PBVR/Client/pbvr_client.pro in Qt Creator
@@ -307,8 +335,9 @@ git clone git@github.com:CCSEPBVR/CS-IS-PBVR.git
         <img src="img/BuildWindows/19.png" width="80%">
     </p>
 
-1. Build the solution
-    <p align="center">
-        <img src="img/BuildWindows/15.png" width="80%">
-    </p>
-1. Confirm execution with Ctrl + F5
+1. To build the server without extended data format support, right-click the `pbvr_server` project and select `Build`. To build the server with extended data format support, right-click the `pbvr_server_vtk` project and select `Build`.
+
+1. Confirm that it can be executed with Ctrl + F5. The project shown in bold in the figure below is executed. To change the project to execute, right-click the solution, select `Configure Startup Projects`, and change `Single startup project` in the dialog shown below.
+
+<img src="img/BuildWindows/20.png" width="45%">
+<img src="img/BuildWindows/21.png" width="45%">

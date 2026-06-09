@@ -19,46 +19,31 @@ This enables highly flexible and expressive visualization.
 - **Import Button**: Loads a transfer function file  
 - **Apply Button**: Applies the created transfer function  
 
----
-
 ## Color Function Category
-
 - **Synthesizer**: Specifies the composition formula using color functions C1–C[N] ※1  
 - **Function**: Selects the color function C1–C[N] to edit  
 - **... Button**: Opens the Color Function Editor to create composite variables used as arguments for the selected color function  
 
----
-
 ## Color Map Category
-
 - **C[N] Min:Max**: Specifies the minimum and maximum values for applying the color function to the composite variable  
 - **C[N] Server-side Range Min:Max**: Displays the minimum and maximum values of the composite variable  
 - **Sync Button**: When enabled, forces the use of the server-side range values  
 - **Edit Color Map**: Opens the Color Map Editor to define the colormap for the selected color function  
 - **Histogram**: Displays a histogram within the range specified by C[N] Min:Max  
 
----
-
 ## Opacity Function Category
-
 - **Synthesizer**: Specifies the composition formula using opacity functions O1–O[N] ※1  
 - **Function**: Selects the opacity function O1–O[N] to edit  
 - **... Button**: Opens the Opacity Function Editor to create composite variables used as arguments for the selected opacity function  
 
----
-
 ## Opacity Map Category
-
 - **O[N] Min:Max**: Specifies the minimum and maximum values for applying the opacity function to the composite variable  
 - **O[N] Server-side Range Min:Max**: Displays the minimum and maximum values of the composite variable  
 - **Sync Button**: When enabled, forces the use of the server-side range values  
 - **Edit Opacity Map**: Opens the Opacity Map Editor to define the opacity map for the selected function  
 - **Histogram**: Displays a histogram within the range specified by O[N] Min:Max  
 
----
-
 ## Available Operators in Algebraic Expressions
-
 +, -, *, /, ^, sqrt(), cbrt(), log(), log10(), exp(), abs(), floor(), ceil(),  
 sin(), cos(), tan(), asin(), sinh(), cosh(), tanh(), asinh(), acosh(), atanh(),  
 heavi(), rectfunc()  
@@ -67,10 +52,7 @@ heavi(), rectfunc()
 
 ※1: [N] is the maximum number specified in *Number of Transfer Functions*
 
----
-
 ## Color Function Editor
-
 The Color Function Editor allows users to compose physical quantities using algebraic expressions.  
 The composed quantity is used as the argument of color functions C1–C[N].
 
@@ -88,10 +70,7 @@ Available variables:
 - **Cancel**: Closes without applying changes  
 - **OK**: Applies changes and closes  
 
----
-
 ## Opacity Function Editor
-
 The Opacity Function Editor allows users to compose physical quantities using algebraic expressions.  
 The composed quantity is used as the argument of opacity functions O1–O[N].
 
@@ -109,22 +88,15 @@ Available variables:
 - **Cancel**: Closes without applying changes  
 - **OK**: Applies changes and closes  
 
----
-
 ## Color Map Editor
-
 ### Presets
-
 Select a predefined colormap for C1–C[N].
 
 <p align="center">
 <img src="img/TransferFunctionEditor/TransferFunctionEditor_4.svg" alt="workload" width=70%>
 </p>
 
----
-
 ### Freeform Curve
-
 Create a colormap for C1–C[N] by drawing freehand curves with the mouse.
 
 <p align="center">
@@ -136,10 +108,7 @@ Create a colormap for C1–C[N] by drawing freehand curves with the mouse.
 - **Undo Button**: Undo the last operation  
 - **Redo Button**: Redo the undone operation  
 
----
-
 ### Expression
-
 Create a colormap for C1–C[N] using mathematical expressions.
 
 <p align="center">
@@ -152,10 +121,7 @@ Create a colormap for C1–C[N] using mathematical expressions.
 
 The variable is **x**, and the domain of the color function is [0, 1].
 
----
-
 ### Control Points
-
 Create a colormap using control points for C1–C[N].
 
 <p align="center">
@@ -170,42 +136,29 @@ Create a colormap using control points for C1–C[N].
 
 Control points are interpolated using piecewise linear functions over the domain [0, 1].
 
----
-
 ## Opacity Map Editor
-
 ### Freeform Curve
-
 Create an opacity map for O1–O[N] by drawing freehand curves.
 
 <p align="center">
 <img src="img/TransferFunctionEditor/TransferFunctionEditor_8.svg" alt="workload" width=70%>
 </p>
 
----
-
 ### Expression
-
 Create an opacity map for O1–O[N] using mathematical expressions.
 
 <p align="center">
 <img src="img/TransferFunctionEditor/TransferFunctionEditor_9.svg" alt="workload" width=70%>
 </p>
 
----
-
 ### Control Points
-
 Create an opacity map using control points for O1–O[N].
 
 <p align="center">
 <img src="img/TransferFunctionEditor/TransferFunctionEditor_10.svg" alt="workload" width=70%>
 </p>
 
----
-
 ## Function Editor
-
 The following built-in functions are available in the function editor used for transfer function composition, variable composition, colormap curves, and opacity curves.
 
 | Operation | Syntax |

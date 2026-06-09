@@ -195,6 +195,9 @@ git clone git@github.com:CCSEPBVR/CS-IS-PBVR.git
             <img src="img/BuildLinux/06.png" width="80%">
         </p>
     1. Confirm execution
+        <p align="center">
+            <img src="img/BuildLinux/07.png" width="80%">
+        </p>
 
 - Build from Command Line
     ```

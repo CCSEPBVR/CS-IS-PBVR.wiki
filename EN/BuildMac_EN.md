@@ -274,30 +274,24 @@ Select the appropriate file depending on the compiler (gcc / Intel, etc.) and pa
     make clean && make -j$(nproc)
     ```
 
-4. Build the server program
-    ```
-    cd CS-IS-PBVR/Server
-    make clean && make -j$(nproc)
-    ```
-
     To build a server with extended data format support, the following two steps must be completed **before building the server program**:
 
     1. Install VTK (see details [here](#vtk-optional))  
     2. Set `KVS_SUPPORT_EXTENDED_FILE_FORMAT` to `1` in `CS-IS-PBVR/KVS/kvs.conf`, then build and install KVS  
 
-5. Build the KVSML Converter (※ VTK is required)
+4. Build the KVSML Converter (※ VTK is required)
     ```
     cd CS-IS-PBVR/Server/KVSMLConverter
     make clean && make -j$(nproc)
     ```
 
-6. Build the filter program
+5. Build the filter program
     ```
     cd CS-IS-PBVR/Server/Filter
     make clean && make -j$(nproc)
     ```
 
-7. Output locations of executables
+6. Output locations of executables
 The executables are generated at the following locations:
     ```
     CS-IS-PBVR/Server/pbvr_server # Server program
