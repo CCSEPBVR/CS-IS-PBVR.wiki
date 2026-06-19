@@ -175,6 +175,8 @@ git clone git@github.com:CCSEPBVR/CS-IS-PBVR.git
     source ~/.bashrc
     ```
 
+- When building on Fugaku calculate nodes, you need to have Spack’s Mesa loaded.
+
 # Build Client
 - Build with Qt Creator
     1. Open CS-IS-PBVR/Client/pbvr_client.pro in Qt Creator

@@ -169,6 +169,8 @@ git clone git@github.com:CCSEPBVR/CS-IS-PBVR.git
     source ~/.bashrc
     ```
 
+- 富岳の計算ノードでビルドする時にはspackのmesaをロードしておく必要がある
+
 # クライアントのビルド
 - Qt Creatorでのビルド
     1. CS-IS-PBVR/Client/pbvr_client.proをQt Creatorで開く
