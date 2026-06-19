@@ -117,11 +117,11 @@ The compiler and MPI used on each supercomputer are as follows.
 | System        | Compiler          | MPI                     |
 |---------------|-------------------|-------------------------|
 | SGI8600       | intel/2024.2.0    | mpt/2.29                |
-| Odyssey       | gcc-toolset/10    | fjmpi/1.2.41            |
+| Odyssey       | gcc-toolset/10    | fjmpi/1.2.42            |
 | Aquarius      | intel/2024.0.0    | impi/2021.11.0          |
 | Miyabi-C      | intel/2023.2.0    | impi/2021.10.0          |
 | Miyabi-G      | gcc/11.4.1        | ompi/4.1.6              |
-| Fugaku(pre)   | compiler/2025.3.0 | mpi/2021.1.17           |
+| Fugaku(pre)   | compiler/2025.3.2 | mpi/2021.1.17           |
 | Fugaku(calc)  | gcc@12.2.0        | fujitsu-mpi@head-gcc12  |
 
 On Fugaku pre/post nodes, run the script to load modules. On compute nodes, load the Spack package. Details about how to load the compiler and MPI on Fugaku are described in the manual provided by RIKEN.
