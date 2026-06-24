@@ -18,39 +18,31 @@
         <img src="img/BuildWindows/03.png" width="80%">
     </p>    
 
-# Qt 6.2.4のインストール
+# Qt 6.11.0のインストール
 1. [ダウンロード](https://www.qt.io/ja-jp/download-open-source)
-
-1. Archiveのチェックを有効にする
-    <p align="center">
-        <img src="img/BuildWindows/04.png" width="80%">
-    </p>
 
 1. コンポーネントを選択する
     - Qt
-        - Qt 6.2.4
-            - MSVC 2019 64-bit
+        - Qt 6.11.0
+            - MSVC 2022 64-bit
             - Qt Debug Information Files
             - Additional Libraries
                 - Qt WebSockets
+    - Qt for Development
         - Build Tools
+            - Qt Creator X.X.X
+            - Qt Creator X.X.X CDB Debugger Support
             - CMake X.X.X
             - Ninja X.X.X
     - Qt Creator
-        - Qt Creator X.X.X
-        - CDB Debugger Support
         - Debug Symbols
         - Plugin Development
-
-    <p align="center">
-        <img src="img/BuildWindows/05.png" width="80%">
-    </p>
 
 1. インストール
 1. 環境変数を追加
     | 変数名 | 値 |
     |--------|-----|
-    | Path   | C:\Qt\6.2.4\msvc2019_64\bin |
+    | Path   | C:\Qt\6.11.0\msvc2022_64\bin |
 
 1. Qt Creatorの設定
     1. Qt Creatorを開く
@@ -59,7 +51,7 @@
             <img src="img/BuildWindows/16.png" width="80%">
         </p>
     1. キットを選択
-    1. Desktop Qt 6.2.4 MSVC2019を選択
+    1. Desktop Qt 6.11.0 MSVC2022を選択
     1. 使用しているコンパイラがMSVC2022のものが選択されていることを確認する
         <p align="center">
             <img src="img/BuildWindows/17.png" width="80%">

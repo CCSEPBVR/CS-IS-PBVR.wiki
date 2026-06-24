@@ -19,21 +19,17 @@ xcode-select --install
     source ~/.zshrc
     ```
 
-# Install Qt 6.2.4
+# Install Qt 6.11.0
 1. [Download](https://www.qt.io/ja-jp/download-open-source)
-
-1. Enable the Archive checkbox
-    <p align="center">
-        <img src="img/BuildMac/02.png" width="80%">
-    </p>
 
 1. Select Components
     - Qt
-        - Qt 6.2.4
-            - macOS
+        - Qt 6.11.0
+            - Desktop
             - Qt Debug Information Files
             - Additional Libraries
                 - Qt WebSockets
+    - Qt for Development
         - Build Tools
             - CMake X.X.X
             - Ninja X.X.X
@@ -44,7 +40,7 @@ xcode-select --install
 1. Install
 1. Add the following to ~/.zshrc
     ```
-    export PATH=/Path/To/Qt/6.2.4/macos/bin:$PATH
+    export PATH=/Path/To/Qt/6.11.0/macos/bin:$PATH
     ```
 1. Apply environment variables
     ```

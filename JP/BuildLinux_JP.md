@@ -14,21 +14,18 @@ Linuxでクライアントアプリケーションを実行するとクラッシ
 sudo apt install build-essential
 ```
 
-# Qt 6.2.4のインストール
+# Qt 6.11.0のインストール
 1. [ダウンロード](https://www.qt.io/ja-jp/download-open-source)
 
-1. Archiveのチェックを有効にする
-    <p align="center">
-        <img src="img/BuildLinux/01.png" width="80%">
-    </p>
 
 1. コンポーネントを選択する
     - Qt
-        - Qt 6.2.4
+        - Qt 6.11.0
             - Desktop gcc 64-bit
             - Qt Debug Information Files
             - Additional Libraries
                 - Qt WebSockets
+    - Qt for Development
         - Build Tools
             - CMake X.X.X
             - Ninja X.X.X
@@ -37,14 +34,10 @@ sudo apt install build-essential
         - Debug Symbols
         - Plugin Development
 
-    <p align="center">
-        <img src="img/BuildLinux/02.png" width="80%">
-    </p>
-
 1. インストール
 1. ~/.bashrcに追記
     ```
-    export PATH=/Path/To/Qt/6.2.4/gcc_64/bin:$PATH
+    export PATH=/Path/To/Qt/6.11.0/gcc_64/bin:$PATH
     ```
 1. 環境変数の適用
     ```

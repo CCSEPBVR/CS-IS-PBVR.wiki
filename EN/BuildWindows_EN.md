@@ -19,39 +19,31 @@
         <img src="img/BuildWindows/03.png" width="80%">
     </p>    
 
-# Install Qt 6.2.4
+# Install Qt 6.11.0
 1. [Download](https://www.qt.io/ja-jp/download-open-source)
-
-1. Enable the Archive checkbox
-    <p align="center">
-        <img src="img/BuildWindows/04.png" width="80%">
-    </p>
 
 1. Select Components
     - Qt
-        - Qt 6.2.4
-            - MSVC 2019 64-bit
+        - Qt 6.11.0
+            - MSVC 2022 64-bit
             - Qt Debug Information Files
             - Additional Libraries
                 - Qt WebSockets
+    - Qt for Development
         - Build Tools
+            - Qt Creator X.X.X
+            - Qt Creator X.X.X CDB Debugger Support
             - CMake X.X.X
             - Ninja X.X.X
     - Qt Creator
-        - Qt Creator X.X.X
-        - CDB Debugger Support
         - Debug Symbols
         - Plugin Development
-
-    <p align="center">
-        <img src="img/BuildWindows/05.png" width="80%">
-    </p>
 
 1. Install
 1. Add environment variable
     | Variable Name | Value |
     |--------|-----|
-    | Path   | C:\Qt\6.2.4\msvc2019_64\bin |
+    | Path   | C:\Qt\6.11.0\msvc2022_64\bin |
 
 1. Configure Qt Creator
     1. Open Qt Creator
@@ -60,7 +52,7 @@
             <img src="img/BuildWindows/16.png" width="80%">
         </p>
     1. Select Kits
-    1. Select **Desktop Qt 6.2.4 MSVC2019**
+    1. Select **Desktop Qt 6.11.0 MSVC2022**
     1. Confirm that the compiler in use is from **MSVC2022**
         <p align="center">
             <img src="img/BuildWindows/17.png" width="80%">

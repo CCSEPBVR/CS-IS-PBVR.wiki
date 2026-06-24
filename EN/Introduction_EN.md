@@ -158,7 +158,7 @@ The VR functionality of this application has been verified in the following envi
 
 - OS: Windows 11  
 - Compiler: MSVC 2022  
-- Qt: 6.2.4  
+- Qt: 6.11.0  
 
 Operation has been confirmed with the following HMDs:
 
