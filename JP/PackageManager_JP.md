@@ -121,7 +121,7 @@ spack install pbvr # パッケージのインストール
 | Aquarius       | intel/2024.0.0    | impi/2021.11.0          |
 | Miyabi-C       | intel/2023.2.0    | impi/2021.10.0          |
 | Miyabi-G       | gcc/11.4.1        | ompi/4.1.6              |
-| Fugaku(pre)    | compiler/2025.3.2 | mpi/2021.1.17           |
+| Fugaku(pre)    | compiler/2025.3.2 | mpi/2021.17             |
 | Fugaku(calc)   | gcc@12.2.0        | fujitsu-mpi@head-gcc12  |
 
 富岳のプリポストノードではモジュールをロードするためにスクリプトを実行する。計算ノードではSpackのパッケージをロードする。富岳におけるコンパイラおよびMPIのロード方法の詳細は、理研が提供しているマニュアルに記載している。
