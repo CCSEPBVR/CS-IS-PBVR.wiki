@@ -209,14 +209,29 @@ pbvr.conf では、各種変数の入力値を変更することで、インス�
     | PBVR_MAKE_KVSML_CONVERTER | 0 or 1 | KVSMLコンバータのサポートの有無 |
     | PBVR_SUPPORT_VTK | 0 or 1 | VTKサポートの有無（フィルタのみ） |
 
----
+* スパコンでのビルドに関する注意点
+
+    各スパコンでビルドできることを確認したコンパイラおよびMPIは以下の通り。
+
+    | System         | Compiler          | MPI                     |
+    |----------------|-------------------|-------------------------|
+    | SGI8600        | intel/2024.2.0    | mpt/2.29                |
+    | Odyssey        | gcc-toolset/10    | fjmpi/1.2.42            |
+    | Aquarius       | intel/2024.0.0    | impi/2021.11.0          |
+    | Miyabi-C       | intel/2023.2.0    | impi/2021.10.0          |
+    | Miyabi-G       | gcc/11.4.1        | ompi/4.1.6              |
+    | Fugaku(pre)    | compiler/2025.3.2 | mpi/2021.17             |
+    | Fugaku(calc)   | gcc@12.2.0        | fujitsu-mpi@head-gcc12  |
+
+* Odysseyおよび富岳でのビルドに関する注意点
+
+    Odysseyおよび富岳の計算ノード（calc）では、ログインノード上で富士通コンパイラと富士通MPIを使用してクロスコンパイルするのではなく、計算ノード上でgccコンパイラと富士通MPIを使用してネイティブコンパイルする必要があります。
 
 * PBVR_MACHINE の設定について  
 変数 `PBVR_MACHINE` では、コンパイル環境に応じて `arch/` ディレクトリ配下に格納されている Makefile の設定ファイルを指定する。使用するコンパイラ（gcc / Intel など）や並列化方式（逐次 / OpenMP / MPI+OpenMP）に応じて適切なファイルを選択する。
 
     | ファイル名 | 説明 |
     |------------|------|
-    | Makefile_machine_aquarius_mpi_omp | Aquarius環境でのMPI+OpenMP版コンパイルの設定 |
     | Makefile_machine_fujitsu | Fujitsuコンパイラによる逐次版コンパイルの設定 |
     | Makefile_machine_fujitsu_omp | FujitsuコンパイラによるOpenMP版コンパイルの設定 |
     | Makefile_machine_fujitsu_mpi_omp | FujitsuコンパイラによるMPI+OpenMP版コンパイルの設定 |
@@ -229,11 +244,15 @@ pbvr.conf では、各種変数の入力値を変更することで、インス�
     | Makefile_machine_intel_mpi_omp | IntelコンパイラによるMPI+OpenMP版コンパイルの設定 |
     | Makefile_machine_mac_gcc | macOS環境におけるgccによる逐次版コンパイルの設定 |
     | Makefile_machine_mac_gcc_omp | macOS環境におけるgccによるOpenMP版コンパイルの設定 |
-    | Makefile_machine_miyabi_c_mpi_omp | Miyabi-C環境でのMPI+OpenMP版コンパイルの設定 |
-    | Makefile_machine_miyabi_g_mpi_omp | Miyabi-G環境でのMPI+OpenMP版コンパイルの設定 |
     | Makefile_machine_s86 | s86環境での逐次版コンパイルの設定 |
     | Makefile_machine_s86_omp | s86環境でのOpenMP版コンパイルの設定 |
     | Makefile_machine_s86_mpi_omp | s86環境でのMPI+OpenMP版コンパイルの設定 |
+    | Makefile_machine_aquarius_mpi_omp | Aquarius環境でのMPI+OpenMP版コンパイルの設定 |
+    | Makefile_machine_odyssey_mpi_omp | Odyssey環境でのMPI+OpenMP版コンパイルの設定 |
+    | Makefile_machine_miyabi_c_mpi_omp | Miyabi-C環境でのMPI+OpenMP版コンパイルの設定 |
+    | Makefile_machine_miyabi_g_mpi_omp | Miyabi-G環境でのMPI+OpenMP版コンパイルの設定 |
+    | Makefile_machine_fugaku_calc_mpi_omp | 富岳計算ノード環境でのMPI+OpenMP版コンパイルの設定 |
+    | Makefile_machine_fugaku_prepost_mpi_omp | 富岳プリポストノード環境でのMPI+OpenMP版コンパイルの設定 |
 
 1. CS-IS-PBVR/Server/pbvr.confの編集(例)
     ```

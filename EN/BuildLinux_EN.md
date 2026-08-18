@@ -215,7 +215,23 @@ This file allows you to switch the build target (filter, server, converter, etc.
     | PBVR_MAKE_KVSML_CONVERTER | 0 or 1 | Enable / disable KVSML converter support |
     | PBVR_SUPPORT_VTK | 0 or 1 | Enable / disable VTK support (filter only) |
 
----
+* Notes on building for supercomputers
+
+    The following compiler and MPI combinations have been verified for building on each supercomputer.
+
+    | System        | Compiler          | MPI                    |
+    |---------------|-------------------|------------------------|
+    | SGI8600       | intel/2024.2.0    | mpt/2.29               |
+    | Odyssey       | gcc-toolset/10    | fjmpi/1.2.42           |
+    | Aquarius      | intel/2024.0.0    | impi/2021.11.0         |
+    | Miyabi-C      | intel/2023.2.0    | impi/2021.10.0         |
+    | Miyabi-G      | gcc/11.4.1        | ompi/4.1.6             |
+    | Fugaku (pre)  | compiler/2025.3.2 | mpi/2021.17            |
+    | Fugaku (calc) | gcc@12.2.0        | fujitsu-mpi@head-gcc12 |
+
+* Notes on building for Odyssey and Fugaku
+
+    When building for Odyssey and the Fugaku compute nodes (`calc`), use the gcc compiler and Fujitsu MPI to perform a native build on the compute node. Do not cross-compile on the login node using the Fujitsu compiler and Fujitsu MPI.
 
 * About PBVR_MACHINE  
 The variable `PBVR_MACHINE` specifies a Makefile configuration file located under the `arch/` directory according to the compilation environment.  
@@ -223,24 +239,27 @@ Select the appropriate file depending on the compiler (gcc / Intel, etc.) and pa
 
     | File Name | Description |
     |------------|------------|
-    | Makefile_machine_aquarius_mpi_omp | MPI+OpenMP build settings for Aquarius environment |
     | Makefile_machine_fujitsu | Sequential build settings using Fujitsu compiler |
-    | Makefile_machine_fujitsu_mpi_omp | MPI+OpenMP build settings using Fujitsu compiler |
     | Makefile_machine_fujitsu_omp | OpenMP build settings using Fujitsu compiler |
+    | Makefile_machine_fujitsu_mpi_omp | MPI+OpenMP build settings using Fujitsu compiler |
     | Makefile_machine_gcc | Sequential build settings using gcc |
-    | Makefile_machine_gcc_mpi_omp | MPI+OpenMP build settings using gcc |
     | Makefile_machine_gcc_omp | OpenMP build settings using gcc |
+    | Makefile_machine_gcc_mpi_omp | MPI+OpenMP build settings using gcc |
     | Makefile_machine_gcc_test | Test build settings using gcc |
     | Makefile_machine_intel | Sequential build settings using Intel compiler |
-    | Makefile_machine_intel_mpi_omp | MPI+OpenMP build settings using Intel compiler |
     | Makefile_machine_intel_omp | OpenMP build settings using Intel compiler |
+    | Makefile_machine_intel_mpi_omp | MPI+OpenMP build settings using Intel compiler |
     | Makefile_machine_mac_gcc | Sequential build settings using gcc on macOS |
     | Makefile_machine_mac_gcc_omp | OpenMP build settings using gcc on macOS |
-    | Makefile_machine_miyabi_c_mpi_omp | MPI+OpenMP build settings on Miyabi-C |
-    | Makefile_machine_miyabi_g_mpi_omp | MPI+OpenMP build settings on Miyabi-G |
     | Makefile_machine_s86 | Sequential build settings on s86 environment |
-    | Makefile_machine_s86_mpi_omp | MPI+OpenMP build settings on s86 environment |
     | Makefile_machine_s86_omp | OpenMP build settings on s86 environment |
+    | Makefile_machine_s86_mpi_omp | MPI+OpenMP build settings on s86 environment |
+    | Makefile_machine_aquarius_mpi_omp | MPI+OpenMP build settings for Aquarius environment |
+    | Makefile_machine_odyssey_mpi_omp | MPI+OpenMP build settings for Odyssey environment |
+    | Makefile_machine_miyabi_c_mpi_omp | MPI+OpenMP build settings for Miyabi-C environment |
+    | Makefile_machine_miyabi_g_mpi_omp | MPI+OpenMP build settings for Miyabi-G environment |
+    | Makefile_machine_fugaku_calc_mpi_omp | MPI+OpenMP build settings for Fugaku compute nodes |
+    | Makefile_machine_fugaku_prepost_mpi_omp | MPI+OpenMP build settings for Fugaku pre/post nodes |
 
 1. Edit CS-IS-PBVR/Server/pbvr.conf (Example)
     ```

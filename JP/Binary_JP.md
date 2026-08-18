@@ -99,3 +99,18 @@ open pbvr_client.app
 | Miyabi-G           | MPI+OpenMP | v3.x.x_Miyabi-G/InSituLib/[struct or unstruct]/libInSituPBVR.a          |
 | 富岳プリポストノード | MPI+OpenMP | v3.x.x_FugakuPrePost/InSituLib/[struct or unstruct]/libInSituPBVR.a     |
 | 富岳計算ノード      | MPI+OpenMP | v3.x.x_FugakuPrePost/InSituLib/[struct or unstruct]/libInSituPBVR.a     |
+
+### スパコンでサーバ・KVSMLコンバータ・フィルタ・粒子サンプラを使用する際の注意点
+
+バイナリを実行する際には、ビルド時に使用したコンパイラおよびMPIをロードする必要がある。<br>
+各スパコンでビルド時に使用したコンパイラおよびMPIは以下の通り。
+
+| System         | Compiler          | MPI                     |
+|----------------|-------------------|-------------------------|
+| SGI8600        | intel/2024.2.0    | mpt/2.29                |
+| Odyssey        | gcc-toolset/10    | fjmpi/1.2.42            |
+| Aquarius       | intel/2024.0.0    | impi/2021.11.0          |
+| Miyabi-C       | intel/2023.2.0    | impi/2021.10.0          |
+| Miyabi-G       | gcc/11.4.1        | ompi/4.1.6              |
+| Fugaku(pre)    | compiler/2025.3.2 | mpi/2021.17             |
+| Fugaku(calc)   | gcc@12.2.0        | fujitsu-mpi@head-gcc12  |
