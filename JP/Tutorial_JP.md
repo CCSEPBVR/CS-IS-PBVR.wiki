@@ -344,3 +344,32 @@ CCSEのWebページからダウンロードできる空気流体のサンプル�
 |<img src="img/Tutorial/24.png" width="80%">|<img src="img/Tutorial/25.png" width="80%">|
 |:-----------------------------------------:|:-----------------------------------------:|
 |     拡張無し                              |拡張あり                                    |
+
+#### NetCDFファイルへの対応
+
+データ形式を拡張したサーバでNetCDFファイルを使うことができるようになった。
+従来通りの方法ではないデータがあるため以下の通り説明する。
+
+- Generic, CF, MPAS NetCDFデータ
+    - 従来通りの方法で可視化することができる
+
+- POP NetCDFデータ
+    - 対応していない
+
+- CAM NetCDFデータ
+    - main fileとconnectivity fileを指定する必要がある
+    - main fileはボリュームデータ入力欄で指定する
+    - connectivity fileは初回導通時に表示されるダイアログで指定する
+
+        <img src="../img/Tutorial/27.png" width="30%">
+
+- SLAC NetCDFデータ
+    - mesh fileとmode fileを指定する必要がある
+    - mesh fileはボリュームデータ入力欄で指定する
+    - mode fileは初回導通時に表示されるダイアログで指定する
+
+        <img src="../img/Tutorial/26.png" width="30%">
+
+- UGRID NetCDFデータ
+    - ポリゴンデータのため対応していない
+    - KVSMLコンバータで変換を行いObjectEditorからデータを指定して可視化することができる

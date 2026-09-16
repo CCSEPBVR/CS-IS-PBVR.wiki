@@ -344,3 +344,32 @@ By replacing the time-step portion of the file name with an asterisk, the files 
 |<img src="img/Tutorial/24.png" width="80%">|<img src="img/Tutorial/25.png" width="80%">|
 |:-----------------------------------------:|:-----------------------------------------:|
 |     Without extension                     | With extension                            |
+
+#### NetCDF File Support
+
+NetCDF files can now be used with a server that has extended data format support.
+Because some datasets require a procedure different from the standard one, they are described below.
+
+- Generic, CF, and MPAS NetCDF data
+    - Can be visualized using the standard procedure.
+
+- POP NetCDF data
+    - Not supported.
+
+- CAM NetCDF data
+    - Both a main file and a connectivity file must be specified.
+    - Specify the main file in the volume data input field.
+    - Specify the connectivity file in the dialog displayed when the connection is established for the first time.
+
+        <img src="../img/Tutorial/27.png" width="30%">
+
+- SLAC NetCDF data
+    - Both a mesh file and a mode file must be specified.
+    - Specify the mesh file in the volume data input field.
+    - Specify the mode file in the dialog displayed when the connection is established for the first time.
+
+        <img src="../img/Tutorial/26.png" width="30%">
+
+- UGRID NetCDF data
+    - Not supported directly because it contains polygon data.
+    - It can be visualized by converting it with the KVSML Converter and specifying the converted data in the Object Editor.

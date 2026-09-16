@@ -33,6 +33,7 @@ The server program supports the following data formats:
 - Plot3D (ASCII, Binary)
 - AVS (ASCII, Binary)
 - STL (ASCII, Binary)
+- NetCDF (Binary only)
 
 <p align="center">
     <img src="img/Introduction/02.png" width="80%">

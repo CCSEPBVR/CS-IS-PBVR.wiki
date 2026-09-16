@@ -15,6 +15,7 @@ CS-PBVRはボリュームデータを可視化用粒子に変換するサーバ�
 - Plot3D（ASCII、バイナリ）
 - AVS（ASCII、バイナリ）
 - STL（ASCII、バイナリ）
+- NetCDF（バイナリのみ存在）
 <p align="center">
     <img src="img/Introduction/02.png" width="80%">
 </p>

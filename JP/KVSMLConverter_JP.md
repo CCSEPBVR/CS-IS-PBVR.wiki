@@ -8,7 +8,7 @@ KVSMLコンバータはCFDの出力として利用される様々なファイル
 -   C++17に対応したC++コンパイラ
 -   GNU Make (ただしCygwinは除く)またはVisual Studio nmake
 -   [CCSEPBVR/KVS](https://github.com/CCSEPBVR/KVS)
--   [VTK 9.2以降](https://gitlab.kitware.com/vtk/vtk)
+-   [VTK 9.3以降](https://gitlab.kitware.com/vtk/vtk)
 
 <!-- 
 ## 実行方法
@@ -187,6 +187,35 @@ Windowsの場合, 入力ファイルはシングルクォーテーションで�
     -   tetra_only_1_0000*_0000001_0000001_value.dat
 -   tetra_only_1.pfi
 -   tetra_only.pfl
+
+### NetCDFファイルの実行方法
+
+NetCDFファイルを変換することができるようになった。
+従来通りの方法ではないデータがあるため以下の通り説明する。
+
+- Generic, CF, MPAS, UGRID NetCDFデータ
+    - 従来通りの方法で可視化することができる
+
+- POP NetCDFデータ
+    - 対応していない
+
+- CAM NetCDFデータ
+    - main fileとconnectivity fileを指定する必要がある
+    - main fileは`<入力ファイル>`として指定する
+    - connectivity fileはプログラム実行後に以下のように入力を要求されるのでこのタイミングで入力する
+
+      ```
+      Enter the CAM connectivity file path:
+      ```
+
+- SLAC NetCDFデータ
+    - mesh fileとmode fileを指定する必要がある
+    - mesh fileは`<入力ファイル>`として指定する
+    - mode fileはプログラム実行後に以下のように入力を要求されるのでこのタイミングで入力する
+
+      ```
+      Enter the SLAC mode file path or wildcard:
+      ```
    
 ## サンプル一覧
 
@@ -217,26 +246,29 @@ Windowsの場合, 入力ファイルはシングルクォーテーションで�
 | VtuExample.cpp     | PointVtu2Kvsml         | 節点のみの VTU 形式ファイル読み込み                                    |
 | VtuExample.cpp     | LineVtu2Kvsml          | 線分のみの VTU 形式ファイル読み込み                                    |
 | VtuExample.cpp     | TriangleVtu2Kvsml      | 三角要素のみの VTU 形式ファイル読み込み                                |
+| NetcdfExample.cpp  | Netcdf2Kvsml           | 単一 NetCDF ファイル読み込み                                          |
+| NetcdfExample.cpp  | SeriesNetCDF2Kvsml     | 時系列 NetCDF ファイル読み込み                                        |
 
 ## 入力例一覧
 
 以下 Example/Input 以下に格納されています.
 
 | ディレクトリ名         | 概要                                                                                       |
-| ---------------------- | ------------------------------------------------------------------------------------------ |
+| ---------------------- | ---------------------------------------------------------------------------------------- |
 | Hex                    | 時系列六面体非構造格子                                                                     |
-| MultiBlock             | 複数のデータ型を格納したマルチブロック                                                     |
+| MultiBlock             | 複数のデータ型を格納したマルチブロック                                                       |
 | pbvr_sample_data       | [CCSEPBVR/pbvr_sample_data](https://github.com/CCSEPBVR/pbvr_sample_data) (外部リポジトリ) |
 | Polygon                | ポリゴンデータ                                                                             |
 | Pvts                   | 分散構造格子                                                                               |
-| Pvtu                   | 時系列分散混合要素非構造格子                                                               |
+| Pvtu                   | 時系列分散混合要素非構造格子                                                                |
 | Tetra                  | 時系列四面体非構造格子                                                                     |
-| TetraAndHex            | 時系列四面体と六面体混合非構造格子                                                         |
+| TetraAndHex            | 時系列四面体と六面体混合非構造格子                                                          |
 | Triangle               | 三角要素非構造格子                                                                         |
-| UnstructuredMultiBlock | 時系列混合要素非構造格子マルチブロック                                                     |
+| UnstructuredMultiBlock | 時系列混合要素非構造格子マルチブロック                                                       |
 | Vertex                 | 節点要素非構造格子                                                                         |
 | Vti                    | 時系列構造格子                                                                             |
-| VTKExamples            | [Kitware/vtk-examples](https://gitlab.kitware.com/vtk/vtk-examples) (外部リポジトリ)           |
+| VTKExamples            | [Kitware/vtk-examples](https://gitlab.kitware.com/vtk/vtk-examples) (外部リポジトリ)       |
+| VTKSampleData          | NetCDFデータ(Pythonスクリプトで作成)                                                        |
 
 
 ## リンク
