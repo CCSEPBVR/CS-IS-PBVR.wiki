@@ -361,14 +361,14 @@ CCSEのWebページからダウンロードできる空気流体のサンプル�
     - main fileはボリュームデータ入力欄で指定する
     - connectivity fileは初回導通時に表示されるダイアログで指定する
 
-        <img src="../img/Tutorial/27.png" width="30%">
+        <img src="img/Tutorial/27.png" width="30%">
 
 - SLAC NetCDFデータ
     - mesh fileとmode fileを指定する必要がある
     - mesh fileはボリュームデータ入力欄で指定する
     - mode fileは初回導通時に表示されるダイアログで指定する
 
-        <img src="../img/Tutorial/26.png" width="30%">
+        <img src="img/Tutorial/26.png" width="30%">
 
 - UGRID NetCDFデータ
     - ポリゴンデータのため対応していない

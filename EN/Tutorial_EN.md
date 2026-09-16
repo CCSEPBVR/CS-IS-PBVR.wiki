@@ -361,14 +361,14 @@ Because some datasets require a procedure different from the standard one, they 
     - Specify the main file in the volume data input field.
     - Specify the connectivity file in the dialog displayed when the connection is established for the first time.
 
-        <img src="../img/Tutorial/27.png" width="30%">
+        <img src="img/Tutorial/27.png" width="30%">
 
 - SLAC NetCDF data
     - Both a mesh file and a mode file must be specified.
     - Specify the mesh file in the volume data input field.
     - Specify the mode file in the dialog displayed when the connection is established for the first time.
 
-        <img src="../img/Tutorial/26.png" width="30%">
+        <img src="img/Tutorial/26.png" width="30%">
 
 - UGRID NetCDF data
     - Not supported directly because it contains polygon data.
