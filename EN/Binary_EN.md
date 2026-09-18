@@ -72,6 +72,16 @@ open pbvr_client.app
 ./pbvr_client.app/Contents/MacOS/pbvr_client
 ```
 
+### Notes for Running the Client on Linux
+
+If the screen appears completely black when running the client on Linux, set the following environment variables:
+
+```
+export QT_QPA_PLATFORM=xcb
+export QSG_RHI_BACKEND=opengl
+export QT_XCB_GL_INTEGRATION=xcb_egl
+```
+
 ---
 
 ## Server

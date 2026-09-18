@@ -43,6 +43,16 @@ open pbvr_client.app
 ./pbvr_client.app/Contents/MacOS/pbvr_client
 ```
 
+### Linux環境でクライアントを実行する際の注意点
+
+Linux環境でクライアントを実行する際に画面が真っ黒になる場合は以下の環境変数を設定する。
+
+```
+export QT_QPA_PLATFORM=xcb
+export QSG_RHI_BACKEND=opengl
+export QT_XCB_GL_INTEGRATION=xcb_egl
+```
+
 ## サーバ
 各環境のロードモジュールをPATHの通った適当なディレクトリにコピーすることにより利用することができる。ロードモジュールの構成は以下の通り。(**※v3.6.0以降からデーモンはサーバに統合されました。**)
 | 機種               | 並列化      | ディレクトリ名/ロードモジュール名        |
