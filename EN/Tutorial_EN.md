@@ -335,15 +335,23 @@ This section shows an example of visualizing scalar values on an arbitrary line 
     </p>
 
 ### How to Specify Files in the Client When Using a Server with Extended Data Format Support
+
 When using a server without extended data format support, a .pfi file is specified in the client Connect panel. When using a server with extended data format support, the data to visualize can be specified directly in the client Connect panel.
+
 |<img src="img/Tutorial/22.png" width="80%">|<img src="img/Tutorial/23.png" width="80%">|
 |:-----------------------------------------:|:-----------------------------------------:|
 |     Without extension                     | With extension                            |
 
 By replacing the time-step portion of the file name with an asterisk, the files can be treated as time-series files.
+
 |<img src="img/Tutorial/24.png" width="80%">|<img src="img/Tutorial/25.png" width="80%">|
 |:-----------------------------------------:|:-----------------------------------------:|
 |     Without extension                     | With extension                            |
+
+By default, only `.pfl` and `.pfi` files can be selected.
+Files with other extensions can be selected by choosing the option to display all files in the file selection dialog.
+
+<img src="img/Tutorial/28.png" width="20%">
 
 #### NetCDF File Support
 
