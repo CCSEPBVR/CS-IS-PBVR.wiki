@@ -110,6 +110,8 @@ git clone git@github.com:CCSEPBVR/CS-IS-PBVR.git
     ```
 1. Build
     ```
+    export KVS_CPP=g++  # For the gcc compiler (default)
+    export KVS_CPP=icpx # For the Intel compiler
     cd CS-IS-PBVR/KVS
     make -j$(nproc)
     make install
@@ -126,11 +128,25 @@ git clone git@github.com:CCSEPBVR/CS-IS-PBVR.git
     git clone https://github.com/uNetworking/uWebSockets.git
     ```
 1. Build
+
+    Use the following commands on Linux:
+
     ```
     cd uWebSockets
     git submodule update --init --recursive
     make -j$(nproc) WITH_OPENSSL=1
     ```
+
+    Use the following commands on supercomputers:
+
+    ```
+    cd uWebSockets
+    git submodule update --init --recursive
+    cd uSockets
+    make CC=gcc WITH_LTO=0 # For the gcc compiler
+    make CC=icx WITH_LTO=0 # For the Intel compiler
+    ```
+
 1. Add the following to ~/.bashrc
     ```
     export KVS_UWS_DIR=/Path/To/uWebSockets

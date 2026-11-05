@@ -109,6 +109,8 @@ git clone git@github.com:CCSEPBVR/CS-IS-PBVR.git
     ```
 1. ビルド
     ```
+    export KVS_CPP=g++  # gccコンパイラの場合(デフォルト)
+    export KVS_CPP=icpx # intelコンパイラの場合
     cd CS-IS-PBVR/KVS
     make -j$(nproc)
     make install
@@ -125,11 +127,25 @@ git clone git@github.com:CCSEPBVR/CS-IS-PBVR.git
     git clone https://github.com/uNetworking/uWebSockets.git
     ```
 1. ビルド
+
+    Linuxは以下のコマンド
+
     ```
     cd uWebSockets
     git submodule update --init --recursive
     make -j$(nproc) WITH_OPENSSL=1
     ```
+
+    スパコンは以下のコマンド
+
+    ```
+    cd uWebSockets
+    git submodule update --init --recursive
+    cd uSockets
+    make CC=gcc WITH_LTO=0 # gccコンパイラの場合
+    make CC=icx WITH_LTO=0 # intelコンパイラの場合
+    ```
+
 1. ~/.bashrcに追記
     ```
     export KVS_UWS_DIR=/Path/To/uWebSockets
