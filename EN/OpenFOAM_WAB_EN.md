@@ -125,7 +125,7 @@ mpirun -n 2 simpleFoam -parallel
 ### Running the Daemon
 Open a new tab, connect to the supercomputer, and run the following commands.
 ```
-module purge; module load gnu/9.5.0 openmpi/4.1.4
+module purge; module load gnu/12.4.0 openmpi/5.0.3
 cd /Path/To/CS-IS-PBVR/Server
 export VIS_PARAM_DIR=/Path/To/CS-IS-PBVR/Server/Example/C/gcc_mpi_omp/windAroundBuildings_v2206
 export PARTICLE_DIR=/Path/To/CS-IS-PBVR/Server/Example/C/gcc_mpi_omp/windAroundBuildings_v2206/particle_out
