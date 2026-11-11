@@ -15,9 +15,31 @@ This enables highly flexible and expressive visualization.
 </p>
 
 - **Number of Transfer Functions**: Specifies the maximum number of transfer functions that can be created  
-- **Export Button**: Saves the created transfer function to a file  
-- **Import Button**: Loads a transfer function file  
+- **Export Button**: Saves the created transfer function to a JSON file (`.json`)  
+- **Import Button**: Loads a transfer function JSON file (`.json`)  
 - **Apply Button**: Applies the created transfer function  
+
+## Converting Legacy tfe Files
+
+Use `Client/convert_tfe_to_json.py` to convert a legacy `.tfe` file to the current transfer function JSON format. Renaming the extension alone does not convert the file. This script does not support converting `.tf` files.
+
+### Preparation and Usage
+
+Python 3 is required. No additional packages are needed.
+
+The following examples use the `Client` directory in the source code as the working directory, with `input.tfe` placed in that directory.
+
+```text
+python convert_tfe_to_json.py input.tfe
+```
+
+When the output path is omitted, the script creates `input.json` in the input directory by replacing the input extension with `.json`. Use `-o` or `--output` to specify an output path.
+
+```text
+python convert_tfe_to_json.py input.tfe -o output.json
+```
+
+After conversion, load the JSON file using **Import** in the Transfer Function Editor, review the settings, and click **Apply**. To use it for the initial connection, specify the converted JSON file in **Transfer Function File Path** in [Communication](Communication_EN).
 
 ## Color Function Category
 - **Synthesizer**: Specifies the composition formula using color functions C1–C[N] ※1  

@@ -122,7 +122,8 @@ Edit `param.txt` stored in sample_data/fld as follows.
         <br>
         <em>After connection</em>
     </p>
-1. Specify the volume data (.pfi) and transfer function file (.tf/.tfe), and perform the initial connection
+1. Specify the volume data (.pfi) and transfer function file (.json), and perform the initial connection
+    - For a legacy `.tfe` file, follow [Converting Legacy tfe Files](TransferFunctionEditor_EN#converting-legacy-tfe-files) and select the converted JSON file.
 1. Press Apply in ObjectEditor
     <p align="center">
         <img src="img/Tutorial/06.png" width="80%">

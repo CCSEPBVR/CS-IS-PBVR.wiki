@@ -47,7 +47,8 @@ Communication is a panel that provides server connection settings, visualization
   - Supported extensions: `.pfi` `.pfl`
 - **Transfer Function File Path**
   - Specifies the transfer function file  
-  - Supported extensions: `.tfe` `.tf`
+  - Supported extension: `.json`
+  - Convert legacy `.tfe` files to JSON before selecting them; see [Converting Legacy tfe Files](TransferFunctionEditor_EN#converting-legacy-tfe-files)
 - **Browse (Volume Data)**
   - Selects a volume data file
 - **Browse (Transfer Function)**

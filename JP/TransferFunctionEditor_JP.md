@@ -12,9 +12,31 @@
 </p>
 
 - **Number of Transfer Functions**:作成可能な伝達関数の制限数を指定する。
-- **Exportボタン**:作成した伝達関数をファイルに保存する
-- **Importボタン**:作成した伝達関数ファイルを読み込む
+- **Exportボタン**:作成した伝達関数をJSONファイル（`.json`）に保存する
+- **Importボタン**:伝達関数のJSONファイル（`.json`）を読み込む
 - **Applyボタン**:作成した伝達関数ファイルを適用する
+
+## 旧形式のtfeファイルからの変換
+
+旧形式の `.tfe` ファイルは、`Client/convert_tfe_to_json.py` で現行の伝達関数JSONに変換して使用する。拡張子の変更だけでは変換できない。このスクリプトは `.tf` ファイルの変換には対応していない。
+
+### 準備と実行方法
+
+Python 3が必要であり、追加パッケージのインストールは不要である。
+
+以下は、ソースコードの `Client` ディレクトリを作業ディレクトリとし、同じ場所に `input.tfe` を配置した場合の例である。
+
+```text
+python convert_tfe_to_json.py input.tfe
+```
+
+出力先を省略すると、入力と同じディレクトリに、拡張子を `.json` に変更した `input.json` が作成される。出力先を指定する場合は `-o` または `--output` を使用する。
+
+```text
+python convert_tfe_to_json.py input.tfe -o output.json
+```
+
+変換後は、伝達関数エディタの **Import** でJSONファイルを読み込み、内容を確認して **Apply** で適用する。初回接続時に使用する場合は、[Communication](Communication_JP)の **Transfer Function File Path** に変換後のJSONファイルを指定する。
 
 ## Color Functionカテゴリ
 - **Synthesizer**:色関数C1~C[N]による合成式を指定する※1

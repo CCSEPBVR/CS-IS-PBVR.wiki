@@ -47,7 +47,8 @@ Communicationはサーバとの接続設定、可視化モード設定、サン�
   - 対応拡張子は `.pfi` `.pfl`
 - **Transfer Function File Path**
   - 転送関数ファイルを指定する  
-  - 対応拡張子は `.tfe` `.tf`
+  - 対応拡張子は `.json`
+  - 旧形式の `.tfe` は、[旧形式のtfeファイルからの変換](TransferFunctionEditor_JP#旧形式のtfeファイルからの変換)を参照してJSONに変換してから指定する
 - **Browse (Volume Data)**
   - ボリュームデータファイルを選択する
 - **Browse (Transfer Function)**

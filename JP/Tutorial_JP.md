@@ -122,7 +122,8 @@ sample_data/fldに格納されているparam.txtを以下のように編集す�
         <br>
         <em>接続後</em>
     </p>
-1. ボリュームデータ(.pfi)と伝達関数ファイル(.tf/.tfe)を指定して初回導通を行う
+1. ボリュームデータ(.pfi)と伝達関数ファイル(.json)を指定して初回導通を行う
+    - 旧形式の `.tfe` を使用する場合は、[旧形式のtfeファイルからの変換](TransferFunctionEditor_JP#旧形式のtfeファイルからの変換)に従ってJSONに変換し、変換後のファイルを指定する。
 1. ObjectEditorのApplyを押す
     <p align="center">
         <img src="img/Tutorial/06.png" width="80%">
