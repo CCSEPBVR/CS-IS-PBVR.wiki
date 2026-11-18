@@ -231,7 +231,7 @@ pbvr.conf では、各種変数の入力値を変更することで、インス�
 
     | System         | Compiler          | MPI                     |
     |----------------|-------------------|-------------------------|
-    | SGI8600        | intel/2024.2.0    | mpt/2.29                |
+    | SGI8600        | intel/2024.2.0    | mpt/2.33                |
     | Odyssey        | gcc-toolset/10    | fjmpi/1.2.42            |
     | Aquarius       | intel/2024.0.0    | impi/2021.11            |
     | Miyabi-C       | intel/2023.2.0    | impi/2021.10.0          |
