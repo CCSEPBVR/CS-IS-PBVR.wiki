@@ -55,12 +55,12 @@ Both samples can be compiled in [the same environment used to build the Server](
 
 ### Average
 <p align="center">
-<img src="img/EnsInSitu/平均.png" alt="average" width=60%>
+<img src="img/EnsInSitu/average.png" alt="average" width=60%>
 </p>
 
 Transfer function 
 <p align="center">
-<img src="img/EnsInSitu/平均 & 各アンサンブルのETF.png" alt="ETF" width=30%>
+<img src="img/EnsInSitu/etf_average_member.png" alt="ETF" width=30%>
 </p>
 
 | Category |  Function | Range Min | Range Max |
@@ -69,13 +69,13 @@ Transfer function
 
 ### Variance
 <p align="center">
-<img src="img/EnsInSitu/分散.png" alt="variance" width=60%>
+<img src="img/EnsInSitu/variance.png" alt="variance" width=60%>
 </p>
 
 
 Transfer function 
 <p align="center">
-<img src="img/EnsInSitu/分散のETF.png" alt="ETF" width=30%>
+<img src="img/EnsInSitu/etf_variance.png" alt="ETF" width=30%>
 </p>
 
 | Category |  Function | Range Min | Range Max |
@@ -84,12 +84,12 @@ Transfer function
 
 ### Coefficient of Variation
 <p align="center">
-<img src="img/EnsInSitu/変動係数.png" alt="coefficient of variation" width=60%>
+<img src="img/EnsInSitu/cov.png" alt="coefficient of variation" width=60%>
 </p>
 
 Transfer function 
 <p align="center">
-<img src="img/EnsInSitu/変動係数のETF.png" alt="ETF" width=30%>
+<img src="img/EnsInSitu/etf_cov.png" alt="ETF" width=30%>
 </p> 
 
 | Category |  Function | Range Min | Range Max |
@@ -103,7 +103,7 @@ The visualization parameters, common to all members, are as follows.
 
 Visualization parameters for each member
 <p align="center">
-<img src="img/EnsInSitu/平均 & 各アンサンブルのETF.png" alt="ETF" width=40%>
+<img src="img/EnsInSitu/etf_average_member.png" alt="ETF" width=40%>
 </p>
 
 

@@ -32,12 +32,12 @@
 
 f = log(q1) (幾何平均の対数化)
 <p align="center">
-<img src="img/EnsembleTransferFunctionEditor/スクリーンショット 2026-11-18 16.31.03.png" alt="workload" width=30%>
+<img src="img/EnsembleTransferFunctionEditor/log_geometric_mean.png" alt="workload" width=30%>
 </p>
 
 f = q1　かつLog10 Scale　チェックボックスON (算術平均の対数化)
 <p align="center">
-<img src="img/EnsembleTransferFunctionEditor/スクリーンショット 2026-11-18 16.31.07.png" alt="workload" width=30%>
+<img src="img/EnsembleTransferFunctionEditor/log_arithmetic_mean.png" alt="workload" width=30%>
 </p>
 
 

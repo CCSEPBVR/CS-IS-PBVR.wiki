@@ -56,12 +56,12 @@ MPI プロセス数はens_numの倍数であり、ランク群ごとに1メン�
 
 ### 平均
 <p align="center">
-<img src="img/EnsInSitu/平均.png" alt="workload" width=60%>
+<img src="img/EnsInSitu/average.png" alt="workload" width=60%>
 </p>
 
 Transfer function 
 <p align="center">
-<img src="img/EnsInSitu/平均 & 各アンサンブルのETF.png" alt="ETF" width=30%>
+<img src="img/EnsInSitu/etf_average_member.png" alt="ETF" width=30%>
 </p>
 
 | Category |  Function | Range Min | Range Max |
@@ -70,13 +70,13 @@ Transfer function
 
 ### 分散
 <p align="center">
-<img src="img/EnsInSitu/分散.png" alt="workload" width=60%>
+<img src="img/EnsInSitu/variance.png" alt="workload" width=60%>
 </p>
 
 
 Transfer function 
 <p align="center">
-<img src="img/EnsInSitu/分散のETF.png" alt="ETF" width=30%>
+<img src="img/EnsInSitu/etf_variance.png" alt="ETF" width=30%>
 </p>
 
 | Category |  Function | Range Min | Range Max |
@@ -85,12 +85,12 @@ Transfer function
 
 ### 変動係数
 <p align="center">
-<img src="img/EnsInSitu/変動係数.png" alt="workload" width=60%>
+<img src="img/EnsInSitu/cov.png" alt="workload" width=60%>
 </p>
 
 Transfer function 
 <p align="center">
-<img src="img/EnsInSitu/変動係数のETF.png" alt="ETF" width=30%>
+<img src="img/EnsInSitu/etf_cov.png" alt="ETF" width=30%>
 </p> 
 
 | Category |  Function | Range Min | Range Max |
@@ -104,7 +104,7 @@ Transfer function
 
 各メンバの可視化パラメータ図
 <p align="center">
-<img src="img/EnsInSitu/平均 & 各アンサンブルのETF.png" alt="ETF" width=40%>
+<img src="img/EnsInSitu/etf_average_member.png" alt="ETF" width=40%>
 </p>
 
 

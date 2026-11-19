@@ -32,12 +32,12 @@ Example: the average for f = log(q1) vs. f = q1 with Log10 Scale ON
 
 f = log(q1) (logarithm of the geometric mean)
 <p align="center">
-<img src="img/EnsembleTransferFunctionEditor/スクリーンショット 2026-11-18 16.31.03.png" alt="logarithm of the geometric mean" width=30%>
+<img src="img/EnsembleTransferFunctionEditor/log_geometric_mean.png" alt="logarithm of the geometric mean" width=30%>
 </p>
 
 f = q1 with the Log10 Scale check box ON (logarithm of the arithmetic mean)
 <p align="center">
-<img src="img/EnsembleTransferFunctionEditor/スクリーンショット 2026-11-18 16.31.07.png" alt="logarithm of the arithmetic mean" width=30%>
+<img src="img/EnsembleTransferFunctionEditor/log_arithmetic_mean.png" alt="logarithm of the arithmetic mean" width=30%>
 </p>
 
 
